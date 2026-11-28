@@ -1,0 +1,62 @@
+name: FlyLoop R28A genome validation
+on:
+  push:
+    branches: [experiment/flyloop-r28a-genome]
+    paths:
+      - 'neuroevolution/flyloop_r28a.py'
+      - 'neuroevolution/flyloop_r26d.py'
+      - 'tests/test_flyloop_r28a.py'
+      - '.github/workflows/flyloop-r28a.yml'
+  pull_request:
+    branches: [experiment/flyloop-r27b-inertial-reflex]
+permissions:
+  contents: read
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+  founder:
+    needs: validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        seed: [35100,35101,35102,35103,35104,35105,35106,35107,35108,35109,35110,35111,42100,42101,42102,42103,42104,42105,42106,42107,42108,42109,42110,42111]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m neuroevolution.flyloop_r28a --seed ${{ matrix.seed }} --out first
+      - run: python -m neuroevolution.flyloop_r28a --seed ${{ matrix.seed }} --out repeat
+      - run: diff -rq first repeat
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r28a-seed-${{ matrix.seed }}
+          path: first/
+          retention-days: 7
+  aggregate:
+    needs: founder
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: r28a-seed-*
+          path: shards
+      - run: python -m neuroevolution.flyloop_r28a --combine shards --out gene-bank.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r28a-gene-bank
+          path: gene-bank.json
+          retention-days: 7

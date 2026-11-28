@@ -32,9 +32,9 @@ def ordinary_command(base,prox,light,odor,vision,wl,wo,eye,arm):
     cap=braking.throttle_cap(vision,raw[1],arm) if arm in ('turn','constant') else 1.
     return (min(raw[0],cap),raw[1]),raw,cap,alpha
 
-def episode(genome,environment,index,arm,horizon=HORIZON,observer=None,reflex=None):
+def episode(genome,environment,index,arm,horizon=HORIZON,observer=None,reflex=None,brain_factory=None,motor=None):
     w=parent.world(environment,index,90,'adaptive_hot')
-    eye=r.CompoundEye();brain=r1.Circuit(genome,'recurrent')
+    eye=r.CompoundEye();brain=r1.Circuit(genome,'recurrent') if brain_factory is None else brain_factory()
     source=w.initial_food[0];plan=schedule(source,'renew10',horizon)
     w.micro_integrate=MethodType(ground_model.ground_integrate,w)
     distance=rotation=reverse=0.; flips=last_sign=0; peak_lat=0.
@@ -59,7 +59,7 @@ def episode(genome,environment,index,arm,horizon=HORIZON,observer=None,reflex=No
         vision=v.retina(w,eye,source)
         obs=w.perceive()
         base,_,_=brain.forward((obs[0],*eye.pooled(prox),*obs[4:]))
-        baseline,raw,cap,alpha=ordinary_command(base,prox,light,odor,vision,wl,wo,eye,arm)
+        baseline,raw,cap,alpha=(ordinary_command if motor is None else motor)(base,prox,light,odor,vision,wl,wo,eye,arm)
         for _ in range(r12.SUBSTEPS):
             if w.body.energy<=0 or w.body.integrity<=0:break
             supply()
