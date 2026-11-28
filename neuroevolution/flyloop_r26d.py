@@ -32,7 +32,7 @@ def ordinary_command(base,prox,light,odor,vision,wl,wo,eye,arm):
     cap=braking.throttle_cap(vision,raw[1],arm) if arm in ('turn','constant') else 1.
     return (min(raw[0],cap),raw[1]),raw,cap,alpha
 
-def episode(genome,environment,index,arm,horizon=HORIZON):
+def episode(genome,environment,index,arm,horizon=HORIZON,observer=None):
     w=parent.world(environment,index,90,'adaptive_hot')
     eye=r.CompoundEye();brain=r1.Circuit(genome,'recurrent')
     source=w.initial_food[0];plan=schedule(source,'renew10',horizon)
@@ -42,6 +42,7 @@ def episode(genome,environment,index,arm,horizon=HORIZON):
     cost=damage=gain=0.;outside=inside=0;departures=[];departed=False
     start=(w.body.x,w.body.y,w.body.heading)
     trace=[];min_cost=float('inf');max_cost=0.
+    if observer is not None:observer.begin(w.body)
     warm=0;post_meal_returns=0;meal_since_return=False;visual_weight_sum=0.;visible=0
     capped=0;near_active=False;near_exits=0
     def supply():
@@ -66,6 +67,7 @@ def episode(genome,environment,index,arm,horizon=HORIZON):
             old=(w.body.x,w.body.y,w.body.heading)
             food_before=bool(w.food)
             st=w.micro_integrate(cmd);tick+=1
+            if observer is not None:observer.observe(w.body,DT)
             capped+=int(baseline[0]<raw[0])
             visual_weight_sum+=alpha if alpha is not None else 0.
             visible+=int(sum(vision)>1e-9)
