@@ -1,0 +1,43 @@
+name: FlyLoop R28B inheritance
+on:
+  push:
+    branches: [experiment/flyloop-r28b-inheritance]
+    paths:
+      - 'neuroevolution/flyloop_r28b.py'
+      - 'tests/test_flyloop_r28b.py'
+      - '.github/workflows/flyloop-r28b.yml'
+  pull_request:
+    branches: [experiment/flyloop-r28a-genome]
+permissions:
+  contents: read
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+  inheritance:
+    needs: validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m neuroevolution.flyloop_r28b --out results/first.json > summary.json
+      - run: python -m neuroevolution.flyloop_r28b --out results/repeat.json > repeat-summary.json
+      - run: |
+          cmp results/first.json results/repeat.json
+          cmp summary.json repeat-summary.json
+          cat summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r28b-genealogy
+          path: |
+            results/first.json
+            summary.json
+          retention-days: 7
