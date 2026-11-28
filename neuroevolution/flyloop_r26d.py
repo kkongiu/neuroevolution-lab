@@ -42,7 +42,7 @@ def episode(genome,environment,index,arm,horizon=HORIZON,observer=None):
     cost=damage=gain=0.;outside=inside=0;departures=[];departed=False
     start=(w.body.x,w.body.y,w.body.heading)
     trace=[];min_cost=float('inf');max_cost=0.
-    if observer is not None:observer.begin(w.body)
+    if observer is not None:observer.begin(w.body.speed,w.body.heading,w.body.turn)
     warm=0;post_meal_returns=0;meal_since_return=False;visual_weight_sum=0.;visible=0
     capped=0;near_active=False;near_exits=0
     def supply():
@@ -67,7 +67,7 @@ def episode(genome,environment,index,arm,horizon=HORIZON,observer=None):
             old=(w.body.x,w.body.y,w.body.heading)
             food_before=bool(w.food)
             st=w.micro_integrate(cmd);tick+=1
-            if observer is not None:observer.observe(w.body,DT)
+            if observer is not None:observer.observe(w.body.speed,w.body.heading,w.body.turn,DT)
             capped+=int(baseline[0]<raw[0])
             visual_weight_sum+=alpha if alpha is not None else 0.
             visible+=int(sum(vision)>1e-9)
