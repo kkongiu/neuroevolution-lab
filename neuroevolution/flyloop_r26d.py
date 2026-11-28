@@ -32,7 +32,7 @@ def ordinary_command(base,prox,light,odor,vision,wl,wo,eye,arm):
     cap=braking.throttle_cap(vision,raw[1],arm) if arm in ('turn','constant') else 1.
     return (min(raw[0],cap),raw[1]),raw,cap,alpha
 
-def episode(genome,environment,index,arm,horizon=HORIZON,observer=None):
+def episode(genome,environment,index,arm,horizon=HORIZON,observer=None,reflex=None):
     w=parent.world(environment,index,90,'adaptive_hot')
     eye=r.CompoundEye();brain=r1.Circuit(genome,'recurrent')
     source=w.initial_food[0];plan=schedule(source,'renew10',horizon)
@@ -43,6 +43,7 @@ def episode(genome,environment,index,arm,horizon=HORIZON,observer=None):
     start=(w.body.x,w.body.y,w.body.heading)
     trace=[];min_cost=float('inf');max_cost=0.
     if observer is not None:observer.begin(w.body.speed,w.body.heading,w.body.turn)
+    if reflex is not None:reflex.begin(w.body.speed,w.body.heading,w.body.turn)
     warm=0;post_meal_returns=0;meal_since_return=False;visual_weight_sum=0.;visible=0
     capped=0;near_active=False;near_exits=0
     def supply():
@@ -64,10 +65,12 @@ def episode(genome,environment,index,arm,horizon=HORIZON,observer=None):
             supply()
             temp,sensors=c.thermal_sense(w,1.)
             cmd,urgency=c.protect(baseline,temp,sensors,'priority')
+            if reflex is not None:cmd=reflex.command(cmd,urgency>0 or bool(w.body.prev_collision))
             old=(w.body.x,w.body.y,w.body.heading)
             food_before=bool(w.food)
             st=w.micro_integrate(cmd);tick+=1
             if observer is not None:observer.observe(w.body.speed,w.body.heading,w.body.turn,DT)
+            if reflex is not None:reflex.observe(w.body.speed,w.body.heading,w.body.turn,DT,bool(st['collision']))
             capped+=int(baseline[0]<raw[0])
             visual_weight_sum+=alpha if alpha is not None else 0.
             visible+=int(sum(vision)>1e-9)
