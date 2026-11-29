@@ -69,7 +69,7 @@ def feed(agents,food,t):
         fed.add(a.individual.individual_id);food.remove(p);meals+=1
     return meals
 
-def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None,founder_override=None):
+def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None,founder_override=None,live_limit=None):
     rng=random.Random(seed*17311+env*7919)
     angle=rng.uniform(-math.pi,math.pi)
     center=(11.+4*math.cos(angle),11.+4*math.sin(angle));axis=(-math.sin(angle),math.cos(angle))
@@ -115,7 +115,8 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
         by_id={o.id:o for o in current}
         for ka,kb in m.choices(current):
             a,b=by_id[ka],by_id[kb]
-            if len(agents)>=limit:reason='safety_cap';break
+            if live_limit is None and len(agents)>=limit:reason='safety_cap';break
+            if live_limit is not None and len(by_id)>=live_limit:blocked_births+=1;continue
             pa,pb,c,event=m.reproduce(a,b,seed=env*100000+seed,index=len(births))
             where=placement(c,a,b,list(by_id.values()))
             if where is None:blocked_births+=1;continue
