@@ -1,0 +1,57 @@
+name: FlyLoop R29C deterministic selection
+on:
+  push:
+    branches: [experiment/flyloop-r29c-selection]
+  pull_request:
+    branches: [experiment/flyloop-r29b-food-spacing]
+permissions:
+  contents: read
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+  evolution:
+    needs: validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [2803,2804]
+        mode: [selected_clone,selected_mutation,neutral_mutation]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m neuroevolution.flyloop_r29c --seed ${{ matrix.seed }} --mode ${{ matrix.mode }} --approve-selection --out first.json
+      - run: python -m neuroevolution.flyloop_r29c --seed ${{ matrix.seed }} --mode ${{ matrix.mode }} --approve-selection --out repeat.json
+      - run: cmp first.json repeat.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: selection-${{ matrix.seed }}-${{ matrix.mode }}
+          path: first.json
+          retention-days: 7
+  aggregate:
+    needs: evolution
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: selection-*
+          path: shards
+      - run: python -m neuroevolution.flyloop_selection_summary --directory shards --out selection-summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: selection-summary
+          path: selection-summary.json
+          retention-days: 7
