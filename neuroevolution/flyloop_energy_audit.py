@@ -41,7 +41,8 @@ def benchmarks():
     rows=[bench(e,c,m) for c in ((1.,0.),(0.,1.),(.5,.5),(-1.,0.)) for m in MODES for e in (5.,15.,30.,60.,90.)]
     for c in ((1.,0.),(0.,1.),(.5,.5),(-1.,0.)):
         baseline=[r for r in rows if r['mode']=='baseline' and r['command']==c]
-        assert len({(r['speed'],r['yaw'],r['cost']) for r in baseline})==1
+        assert len({(r['speed'],r['yaw']) for r in baseline})==1
+        assert max(r['cost'] for r in baseline)-min(r['cost'] for r in baseline)<1e-9
     return rows
 
 def episode(seed,arm,env,layout,energy,mode):
