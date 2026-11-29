@@ -69,7 +69,7 @@ def feed(agents,food,t):
         fed.add(a.individual.individual_id);food.remove(p);meals+=1
     return meals
 
-def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None,founder_override=None):
+def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None,founder_override=None,observer=None):
     rng=random.Random(seed*17311+env*7919)
     angle=rng.uniform(-math.pi,math.pi)
     center=(11.+4*math.cos(angle),11.+4*math.sin(angle));axis=(-math.sin(angle),math.cos(angle))
@@ -133,6 +133,8 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
             births.append(dict(time=t,child=c.id,generation=c.individual.generation,parents=[ka,kb],
                 energy=c.energy,position=pos,event=event))
         peak=max(peak,len(by_id))
+        if observer is not None and end%4==0:
+            observer(dict(time=t,food=list(food),agents=[dict(id=k,x=o.position[0],y=o.position[1],energy=o.energy,heading=agents[k].w.body.heading,generation=o.individual.generation) for k,o in by_id.items()]))
         if end%20==0 or reason=='safety_cap':
             trace.append(dict(time=t,alive=len(by_id),positions={k:o.position for k,o in by_id.items()},
                 energy={k:o.energy for k,o in by_id.items()},births=len(births),deaths=len(deaths)))
