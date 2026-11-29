@@ -69,7 +69,7 @@ def feed(agents,food,t):
         fed.add(a.individual.individual_id);food.remove(p);meals+=1
     return meals
 
-def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION):
+def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None):
     rng=random.Random(seed*17311+env*7919)
     angle=rng.uniform(-math.pi,math.pi)
     center=(11.+4*math.cos(angle),11.+4*math.sin(angle));axis=(-math.sin(angle),math.cos(angle))
@@ -118,6 +118,8 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION):
             where=placement(c,a,b,list(by_id.values()))
             if where is None:blocked_births+=1;continue
             pos,heading=where
+            if birth_transform is not None:
+                c,event=birth_transform(a,b,c,event)
             for parent,after in ((a,pa),(b,pb)):
                 obj=agents[parent.id]
                 obj.parent_debit+=parent.energy-after.energy
@@ -140,7 +142,8 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION):
     cost=sum(a.cost for a in agents.values());gain=sum(a.gain for a in agents.values())
     total=sum(a.w.body.energy for a in agents.values())
     assert abs(initial-cost+gain-2*m.OVERHEAD*len(births)-total)<1e-6
-    assert all(not e['event']['mutations'] for e in births)
+    if birth_transform is None:
+        assert all(not e['event']['mutations'] for e in births)
     records=[dict(id=a.individual.individual_id,genome=a.individual.genome.fingerprint,
         generation=a.individual.generation,parents=a.individual.parents,born=a.born,death=a.death,
         age=a.state(a.death if a.death is not None else final_t).age,alive=a.state(final_t).alive,energy=a.w.body.energy,
