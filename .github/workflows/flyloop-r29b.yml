@@ -1,0 +1,57 @@
+name: FlyLoop R29B food spacing and timing
+on:
+  push:
+    branches: [experiment/flyloop-r29b-food-spacing]
+  pull_request:
+    branches: [experiment/flyloop-r29a-distributed-food]
+permissions:
+  contents: read
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+  audit:
+    needs: validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        seed: [35100,35101,35102,35103,35104,35105,42100,42101,42102,42103,42104,42105]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m neuroevolution.flyloop_r29b --seed ${{ matrix.seed }} --out first
+      - run: python -m neuroevolution.flyloop_r29b --seed ${{ matrix.seed }} --out repeat
+      - run: diff -rq first repeat
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r29b-${{ matrix.seed }}
+          path: first/
+          retention-days: 7
+  aggregate:
+    needs: audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: r29b-*
+          path: shards
+      - run: python -m neuroevolution.flyloop_r29b --combine shards --out r29b-summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r29b-summary
+          path: r29b-summary.json
+          retention-days: 7
