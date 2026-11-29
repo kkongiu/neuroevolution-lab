@@ -22,20 +22,23 @@ class Genome:
     fixed_cap:float=.60
     size_strength:float=1.5
     size_floor:float=.35
+    satiety_enabled:bool=False
+    satiety_threshold:float=50.
+    satiety_sensitivity:float=.12
     def __post_init__(self):
         if type(self.neural) is not tuple or len(self.neural)!=WEIGHT_COUNT or not all(type(x) in (int,float) and math.isfinite(x) for x in self.neural):
             raise ValueError("invalid neural coefficients")
-        if self.sensory not in SENSORY or self.brake not in BRAKES or type(self.inertial) is not bool:
+        if self.sensory not in SENSORY or self.brake not in BRAKES or type(self.inertial) is not bool or type(self.satiety_enabled) is not bool:
             raise ValueError("invalid categorical allele")
-        for x,lo,hi in ((self.turn_strength,0.,1.),(self.fixed_cap,0.,1.),(self.size_strength,0.,5.),(self.size_floor,0.,1.)):
+        for x,lo,hi in ((self.turn_strength,0.,1.),(self.fixed_cap,0.,1.),(self.size_strength,0.,5.),(self.size_floor,0.,1.),(self.satiety_threshold,10.,90.),(self.satiety_sensitivity,.03,.30)):
             if type(x) not in (float,int) or not math.isfinite(x) or not lo<=x<=hi:
                 raise ValueError("invalid braking allele")
     def encode(self):
-        return json.dumps(dict(schema=1,**asdict(self)),sort_keys=True,separators=(',',':'),allow_nan=False)
+        return json.dumps(dict(schema=2,**asdict(self)),sort_keys=True,separators=(',',':'),allow_nan=False)
     @classmethod
     def decode(cls,encoded):
         obj=json.loads(encoded)
-        if obj.pop('schema')!=1:raise ValueError("unsupported genome schema")
+        if obj.pop('schema') not in (1,2):raise ValueError("unsupported genome schema")
         obj['neural']=tuple(obj['neural'])
         return cls(**obj)
     @property
@@ -78,6 +81,14 @@ def motor(genome,base,prox,light,odor,vision,wl,wo,eye,arm):
     limit=cap(genome,vision,raw[1])
     return (min(raw[0],limit),raw[1]),raw,limit,alpha
 
+def motivation(genome,energy):
+    if not genome.satiety_enabled:return 1.
+    return 1./(1.+math.exp(genome.satiety_sensitivity*(energy-genome.satiety_threshold)))
+
+def activity(genome,cmd,energy):
+    f=motivation(genome,energy)
+    return tuple(x*f for x in cmd)
+
 def episode(genome,environment,index,horizon=aquarium.HORIZON,seed_label=0,arm_label=None):
     # Arm label only preserves legacy diagnostic bookkeeping; controller uses alleles.
     if arm_label is None:
@@ -85,7 +96,8 @@ def episode(genome,environment,index,horizon=aquarium.HORIZON,seed_label=0,arm_l
     return aquarium.episode(seed_label,environment,index,arm_label,horizon,
         reflex=GroundReflex() if genome.inertial else None,
         brain_factory=lambda:brain(genome),
-        motor=lambda *args:motor(genome,*args))
+        motor=lambda *args:motor(genome,*args),
+        activity=(lambda cmd,energy:activity(genome,cmd,energy)) if genome.satiety_enabled else None)
 
 def shard(seed,out):
     out=Path(out);out.mkdir(parents=True,exist_ok=True)
