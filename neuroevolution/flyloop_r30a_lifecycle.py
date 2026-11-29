@@ -143,8 +143,10 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION):
     assert all(not e['event']['mutations'] for e in births)
     records=[dict(id=a.individual.individual_id,genome=a.individual.genome.fingerprint,
         generation=a.individual.generation,parents=a.individual.parents,born=a.born,death=a.death,
-        age=a.state(final_t).age,alive=a.state(final_t).alive,energy=a.w.body.energy,
+        age=a.state(a.death if a.death is not None else final_t).age,alive=a.state(final_t).alive,energy=a.w.body.energy,
         meals=a.meals,cost=a.cost,gain=a.gain) for _,a in sorted(agents.items())]
+    for e in births:
+        assert all(e['time']-agents[p].born>=m.MATURITY-1e-9 for p in e['parents'])
     offspring=[r for r in records if r['generation']>0]
     mature=[r for r in offspring if (r['death'] if r['death'] is not None else final_t)-r['born']>=m.MATURITY]
     return dict(seed=seed,env=env,interval=interval,mode=mode,reason=reason,seconds=final_t,
