@@ -32,13 +32,13 @@ def ordinary_command(base,prox,light,odor,vision,wl,wo,eye,arm):
     cap=braking.throttle_cap(vision,raw[1],arm) if arm in ('turn','constant') else 1.
     return (min(raw[0],cap),raw[1]),raw,cap,alpha
 
-def episode(genome,environment,index,arm,horizon=HORIZON,observer=None,reflex=None,brain_factory=None,motor=None,initial_energy=90.,energy_audit=None):
+def episode(genome,environment,index,arm,horizon=HORIZON,observer=None,reflex=None,brain_factory=None,motor=None,initial_energy=90.,energy_audit=None,cost_policy=None):
     if not 0.<initial_energy<=100.:raise ValueError('invalid initial energy')
     if energy_audit is not None and reflex is not None:raise ValueError('energy audit isolates reflex-off physiology')
     w=parent.world(environment,index,initial_energy,'adaptive_hot')
     eye=r.CompoundEye();brain=r1.Circuit(genome,'recurrent') if brain_factory is None else brain_factory()
     source=w.initial_food[0];plan=schedule(source,'renew10',horizon)
-    w.micro_integrate=MethodType(ground_model.ground_integrate,w)
+    w.micro_integrate=MethodType(ground_model.ground_integrate,w) if cost_policy is None else lambda cmd:ground_model.ground_integrate(w,cmd,cost_policy)
     distance=rotation=reverse=0.; flips=last_sign=0; peak_lat=0.
     w.food=[];cursor=0;tick=0;births=0;meals=[];returns=[]
     cost=damage=gain=0.;outside=inside=0;departures=[];departed=False
