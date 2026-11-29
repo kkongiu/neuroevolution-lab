@@ -1,0 +1,21 @@
+name: R31A Evolution Ledger
+on:
+  push:
+    branches: [r31a-evolution-ledger]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ledger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m neuroevolution.flyloop_r31a --out ledger.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evolution-ledger
+          path: ledger.jsonl
