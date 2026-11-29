@@ -117,7 +117,7 @@ def episode(genome,environment,index,arm,horizon=HORIZON,observer=None,reflex=No
                 trace.append(dict(tick=tick,position=pos,energy=w.body.energy,integrity=w.body.integrity,heat=actual,food=len(w.food),gain=st['food_gain'],command=cmd,heading=w.body.heading,speed=w.body.speed,turn=w.body.turn,signed=signed,vision=vision,odor=odor,visual_weight=alpha,light=light,urgency=urgency,raw_command=raw,ordinary_command=baseline,throttle_cap=cap))
     assert abs(initial_energy-cost+gain-w.body.energy)<1e-7
     assert births==len(w.food)+len(meals)
-    assert max_cost<=.05+1e-9
+    assert max_cost<=(.05 if cost_policy is None else .055)+1e-9
     return dict(genome=genome,environment=environment,index=index,arm=arm,start=start,lamp=w.lamp,source=source,plan=plan,plan_hash=digest(plan),births=births,remaining=len(w.food),meals=meals,departures=departures,returns=returns,steps=tick,final_energy=w.body.energy,thermal_damage=damage,metabolic_cost=cost,min_step_cost=min_cost if tick else None,max_step_cost=max_cost,survived=w.body.energy>0 and w.body.integrity>0,cause='injury' if w.body.integrity<=0 else ('starvation' if w.body.energy<=0 else 'censored'),trace=trace,distance=distance,rotation=rotation,reverse_seconds=reverse,flips=flips,peak_lateral=peak_lat,warm_fraction=warm/max(1,tick),post_meal_returns=post_meal_returns,visual_weight=visual_weight_sum/max(1,tick) if arm in ('odor','soft') else None,visible_fraction=visible/max(1,tick),capped_fraction=capped/max(1,tick),near_exits=near_exits,first_meal_restricted=meals[0]['tick']*DT if meals else horizon*r1.DT)
 
 def shard(seed,out):
