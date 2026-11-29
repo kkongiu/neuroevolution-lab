@@ -1,0 +1,63 @@
+name: FlyLoop motor expenditure
+on:
+  push:
+    branches: [experiment/flyloop-r28b-motor-cost]
+    paths:
+      - 'neuroevolution/flyloop_motor_cost.py'
+      - 'neuroevolution/flyloop_r24b.py'
+      - 'neuroevolution/flyloop_r26d.py'
+      - 'tests/test_flyloop_motor_cost.py'
+      - '.github/workflows/flyloop-motor-cost.yml'
+  pull_request:
+    branches: [experiment/flyloop-r28b-energy-curves]
+permissions:
+  contents: read
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+  audit:
+    needs: validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        seed: [35100,35101,35102,35103,35104,35105,42100,42101,42102,42103,42104,42105]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m neuroevolution.flyloop_motor_cost --seed ${{ matrix.seed }} --out first
+      - run: python -m neuroevolution.flyloop_motor_cost --seed ${{ matrix.seed }} --out repeat
+      - run: diff -rq first repeat
+      - uses: actions/upload-artifact@v4
+        with:
+          name: motor-cost-${{ matrix.seed }}
+          path: first/
+          retention-days: 7
+  aggregate:
+    needs: audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: motor-cost-*
+          path: shards
+      - run: python -m neuroevolution.flyloop_motor_cost --combine shards --out motor-summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: motor-cost-summary
+          path: motor-summary.json
+          retention-days: 7

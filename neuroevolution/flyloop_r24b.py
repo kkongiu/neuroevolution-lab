@@ -19,14 +19,18 @@ def schedule(source,arm,horizon):
 def digest(plan):
     return hashlib.sha256(json.dumps(plan,separators=(',',':'),allow_nan=False).encode()).hexdigest()
 
-def ground_integrate(w,cmd):
+def ground_integrate(w,cmd,cost_policy=None):
     b=w.body; x,y,h=b.x,b.y,b.heading; energy=b.energy; integrity=b.integrity
     p=physics.State(x=x,y=y,heading=h,v=b.speed,omega=b.turn,
                     vx=b.speed*math.cos(h),vy=b.speed*math.sin(h))
     hit=0; touch=[0.]*8; intended=distance=0.
+    linear_work=yaw_work=0.
     for _ in range(10):
         ox,oy=p.x,p.y
-        physics.step(p,cmd,'ground',.005)
+        mechanics=physics.step(p,cmd,'ground',.005)
+        if cost_policy is not None:
+            linear_work+=abs(mechanics['force']*p.v)*.005
+            yaw_work+=abs(mechanics['torque']*p.omega)*.005
         intended+=math.hypot(p.x-ox,p.y-oy)
         if w.blocked(p.x,p.y):
             hit=1
@@ -46,7 +50,9 @@ def ground_integrate(w,cmd):
     w.blocked_fraction=r1.clamp(1-distance/intended,0.,1.) if intended>1e-9 else 0.
     w.injury=r1.clamp((integrity-b.integrity)/(r1.COLLISION_INJURY/r12.SUBSTEPS),0.,1.)
     b.energy=max(0.,b.energy-r1.ENERGY_PER_TICK/r12.SUBSTEPS)
-    b.energy-=min(b.energy,.025+.02*abs(b.speed)/r1.V_MAX)
+    extra=.025+.02*abs(b.speed)/r1.V_MAX if cost_policy is None else cost_policy(cmd,b.speed,linear_work,yaw_work)
+    if not math.isfinite(extra) or extra<0.:raise ValueError('invalid motor cost')
+    b.energy-=min(b.energy,extra)
     cost=energy-b.energy;gain=0.;consumed=None
     if b.energy>0 and b.integrity>0 and b.energy<95.:
         for i,point in enumerate(w.food):
