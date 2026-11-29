@@ -33,7 +33,7 @@ class CapacityReflex(inertial.GroundReflex):
         self.updates=before+int(applied!=request)
         return applied
 
-def episode(genome,env,layout,initial_energy=90.,cost_mode='work',horizon=aq.HORIZON,seed_label=0,arm_label=None,food_count=None):
+def episode(genome,env,layout,initial_energy=90.,cost_mode='work',horizon=aq.HORIZON,seed_label=0,arm_label=None,food_count=None,food_plan_factory=None):
     if arm_label is None:arm_label=genome.sensory
     audit=Audit()
     reflex=CapacityReflex() if genome.inertial else None
@@ -41,7 +41,7 @@ def episode(genome,env,layout,initial_energy=90.,cost_mode='work',horizon=aq.HOR
     result=aq.episode(seed_label,env,layout,arm_label,horizon,reflex=reflex,
         brain_factory=lambda:dna.brain(genome),motor=lambda *args:dna.motor(genome,*args),
         initial_energy=initial_energy,energy_audit=audit,cost_policy=costs.policy(cost_mode),
-        activity=gate,capacity_reflex=reflex is not None,food_count=food_count)
+        activity=gate,capacity_reflex=reflex is not None,food_count=food_count,food_plan_factory=food_plan_factory)
     assert sum(b['n'] for b in audit.bins)==result['steps']
     assert abs(sum(b['cost'] for b in audit.bins)-result['metabolic_cost'])<1e-7
     return result,audit.bins,reflex.updates if reflex is not None else 0
