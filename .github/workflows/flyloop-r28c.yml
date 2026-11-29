@@ -1,0 +1,21 @@
+name: FlyLoop R28C selection operators
+on:
+  push:
+    branches: [experiment/flyloop-r28c-deterministic-selection]
+    paths:
+      - 'neuroevolution/flyloop_r28c.py'
+      - 'tests/test_flyloop_r28c.py'
+      - '.github/workflows/flyloop-r28c.yml'
+  pull_request:
+    branches: [experiment/flyloop-r28b-inheritance]
+permissions:
+  contents: read
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
