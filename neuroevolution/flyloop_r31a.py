@@ -5,7 +5,7 @@ from dataclasses import asdict, replace
 from pathlib import Path
 from neuroevolution import flyloop_r30b as base
 
-def episode(seed, env, interval, arm, rep, horizon=base.HORIZON):
+def episode(seed, env, interval, arm, rep, horizon=base.HORIZON, live_limit=None):
     life = base.life
     enc = life.enc
     genomes = []
@@ -41,12 +41,12 @@ def episode(seed, env, interval, arm, rep, horizon=base.HORIZON):
     if arm not in base.ARMS:
         raise ValueError(arm)
     result = life.episode(seed, env, interval, 'pheromone', horizon=horizon,
-                          limit=base.LIMIT, birth_transform=hook)
+                          limit=base.LIMIT, birth_transform=hook, live_limit=live_limit)
     result.update(arm=arm, rep=rep, **base.pedigree(result))
     assert events == [b['child'] for b in result['births']]
     assert set(individuals) == {r['id'] for r in result['records']}
     ledger = dict(schema=1, context=dict(seed=seed, env=env, interval=interval,
-                  arm=arm, rep=rep, horizon=horizon), genomes=genomes,
+                  arm=arm, rep=rep, horizon=horizon, live_limit=live_limit), genomes=genomes,
                   individuals=individuals, births=result['births'],
                   deaths=result['deaths'], records=result['records'],
                   variants=result['variants'], carrier_tags=result['carrier_tags'])
