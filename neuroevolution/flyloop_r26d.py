@@ -32,9 +32,10 @@ def ordinary_command(base,prox,light,odor,vision,wl,wo,eye,arm):
     cap=braking.throttle_cap(vision,raw[1],arm) if arm in ('turn','constant') else 1.
     return (min(raw[0],cap),raw[1]),raw,cap,alpha
 
-def episode(genome,environment,index,arm,horizon=HORIZON,observer=None,reflex=None,brain_factory=None,motor=None,initial_energy=90.,energy_audit=None,cost_policy=None,activity=None):
+def episode(genome,environment,index,arm,horizon=HORIZON,observer=None,reflex=None,brain_factory=None,motor=None,initial_energy=90.,energy_audit=None,cost_policy=None,activity=None,capacity_reflex=False):
     if not 0.<initial_energy<=100.:raise ValueError('invalid initial energy')
-    if energy_audit is not None and reflex is not None:raise ValueError('energy audit isolates reflex-off physiology')
+    if energy_audit is not None and reflex is not None and not capacity_reflex:raise ValueError('energy audit requires capacity-aware reflex')
+    if capacity_reflex and (energy_audit is None or reflex is None):raise ValueError('capacity-aware reflex requires audit and reflex')
     w=parent.world(environment,index,initial_energy,'adaptive_hot')
     eye=r.CompoundEye();brain=r1.Circuit(genome,'recurrent') if brain_factory is None else brain_factory()
     source=w.initial_food[0];plan=schedule(source,'renew10',horizon)
@@ -69,10 +70,16 @@ def episode(genome,environment,index,arm,horizon=HORIZON,observer=None,reflex=No
             cmd,urgency=c.protect(baseline,temp,sensors,'priority')
             if activity is not None and urgency==0. and not w.body.prev_collision:
                 cmd=activity(cmd,w.body.energy)
-            if reflex is not None:cmd=reflex.command(cmd,urgency>0 or bool(w.body.prev_collision))
-            if energy_audit is not None:
+            bypass=urgency>0 or bool(w.body.prev_collision)
+            if capacity_reflex:
                 pre_energy=w.body.energy;requested=cmd
-                cmd=energy_audit.command(requested,pre_energy)
+                available=energy_audit.command(requested,pre_energy)
+                cmd=reflex.command_limited(available,energy_audit.capacity(pre_energy),bypass)
+            else:
+                if reflex is not None:cmd=reflex.command(cmd,bypass)
+                if energy_audit is not None:
+                    pre_energy=w.body.energy;requested=cmd
+                    cmd=energy_audit.command(requested,pre_energy)
             old=(w.body.x,w.body.y,w.body.heading)
             food_before=bool(w.food)
             st=w.micro_integrate(cmd);tick+=1
