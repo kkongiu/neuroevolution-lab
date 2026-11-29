@@ -12,3 +12,5 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m neuroevolution.flyloop_r33a
+
+      - run: python -m neuroevolution.flyloop_r33a2
