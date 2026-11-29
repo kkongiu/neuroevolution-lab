@@ -1,0 +1,174 @@
+name: FlyLoop R29D selection G50
+on:
+  pull_request:
+    branches: [experiment/flyloop-r29c-selection]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  pilot_gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - run: gh run watch 46276434732 --repo "$GITHUB_REPOSITORY" --exit-status --interval 30
+        env:
+          GH_TOKEN: ${{ github.token }}
+  validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+  g10:
+    needs: [pilot_gate, validation]
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [2803,2804]
+        mode: [selected_clone,selected_mutation,neutral_mutation]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: selection-${{ matrix.seed }}-${{ matrix.mode }}
+          path: input
+          run-id: 46276434732
+          github-token: ${{ github.token }}
+      - run: python -m neuroevolution.flyloop_r29d --seed ${{ matrix.seed }} --mode ${{ matrix.mode }} --end 10 --pilot input/first.json --out first.json
+      - run: python -m neuroevolution.flyloop_r29d --seed ${{ matrix.seed }} --mode ${{ matrix.mode }} --end 10 --pilot input/first.json --out repeat.json
+      - run: cmp first.json repeat.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: g10-${{ matrix.seed }}-${{ matrix.mode }}
+          path: first.json
+          retention-days: 14
+  g20:
+    needs: g10
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [2803,2804]
+        mode: [selected_clone,selected_mutation,neutral_mutation]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: g10-${{ matrix.seed }}-${{ matrix.mode }}
+          path: input
+      - run: python -m neuroevolution.flyloop_r29d --seed ${{ matrix.seed }} --mode ${{ matrix.mode }} --end 20 --previous input/first.json --out first.json
+      - run: python -m neuroevolution.flyloop_r29d --seed ${{ matrix.seed }} --mode ${{ matrix.mode }} --end 20 --previous input/first.json --out repeat.json
+      - run: cmp first.json repeat.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: g20-${{ matrix.seed }}-${{ matrix.mode }}
+          path: first.json
+          retention-days: 14
+  g30:
+    needs: g20
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [2803,2804]
+        mode: [selected_clone,selected_mutation,neutral_mutation]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: g20-${{ matrix.seed }}-${{ matrix.mode }}
+          path: input
+      - run: python -m neuroevolution.flyloop_r29d --seed ${{ matrix.seed }} --mode ${{ matrix.mode }} --end 30 --previous input/first.json --out first.json
+      - run: python -m neuroevolution.flyloop_r29d --seed ${{ matrix.seed }} --mode ${{ matrix.mode }} --end 30 --previous input/first.json --out repeat.json
+      - run: cmp first.json repeat.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: g30-${{ matrix.seed }}-${{ matrix.mode }}
+          path: first.json
+          retention-days: 14
+  g40:
+    needs: g30
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [2803,2804]
+        mode: [selected_clone,selected_mutation,neutral_mutation]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: g30-${{ matrix.seed }}-${{ matrix.mode }}
+          path: input
+      - run: python -m neuroevolution.flyloop_r29d --seed ${{ matrix.seed }} --mode ${{ matrix.mode }} --end 40 --previous input/first.json --out first.json
+      - run: python -m neuroevolution.flyloop_r29d --seed ${{ matrix.seed }} --mode ${{ matrix.mode }} --end 40 --previous input/first.json --out repeat.json
+      - run: cmp first.json repeat.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: g40-${{ matrix.seed }}-${{ matrix.mode }}
+          path: first.json
+          retention-days: 14
+  g50:
+    needs: g40
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [2803,2804]
+        mode: [selected_clone,selected_mutation,neutral_mutation]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: g40-${{ matrix.seed }}-${{ matrix.mode }}
+          path: input
+      - run: python -m neuroevolution.flyloop_r29d --seed ${{ matrix.seed }} --mode ${{ matrix.mode }} --end 50 --previous input/first.json --out first.json
+      - run: python -m neuroevolution.flyloop_r29d --seed ${{ matrix.seed }} --mode ${{ matrix.mode }} --end 50 --previous input/first.json --out repeat.json
+      - run: cmp first.json repeat.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: g50-${{ matrix.seed }}-${{ matrix.mode }}
+          path: first.json
+          retention-days: 14
+  aggregate:
+    needs: g50
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: g50-*
+          path: shards
+      - run: python -m neuroevolution.flyloop_g50_summary --directory shards --out g50-summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: g50-summary
+          path: g50-summary.json
+          retention-days: 30
