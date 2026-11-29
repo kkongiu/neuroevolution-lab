@@ -15,6 +15,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m neuroevolution.flyloop_r31a --out ledger.jsonl
+      - run: python -m neuroevolution.flyloop_r31b ledger.jsonl
       - uses: actions/upload-artifact@v4
         with:
           name: evolution-ledger
