@@ -1,0 +1,54 @@
+name: FlyLoop R30A4 resource sustainability
+on:
+  pull_request:
+    branches: [experiment/flyloop-r30a-live-offspring]
+permissions:
+  contents: read
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+  audit:
+    needs: validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [35100,35101,42100,42101]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m neuroevolution.flyloop_r30a_sustainability --seed ${{ matrix.seed }} --out first
+      - run: python -m neuroevolution.flyloop_r30a_sustainability --seed ${{ matrix.seed }} --out repeat
+      - run: diff -rq first repeat
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sustainability-${{ matrix.seed }}
+          path: first/
+          retention-days: 14
+  aggregate:
+    needs: audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: sustainability-*
+          path: shards
+      - run: python -m neuroevolution.flyloop_r30a_sustainability --combine shards --out sustainability-summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sustainability-summary
+          path: sustainability-summary.json
+          retention-days: 14
