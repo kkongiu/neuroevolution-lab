@@ -8,7 +8,7 @@ from neuroevolution import flyloop_r28b as genetics, flyloop_r28a as dna
 POPULATION=48
 PARENTS=12
 GENERATIONS=5
-# Each suite: all validated geometry/timing families, balanced reserve levels.
+# Each suite: all validated geometry/timing families, intentionally stress-weighted reserves.
 SCENARIOS=((10.,1,0,'regular'),(25.,2,60,'regular'),(10.,2,60,'alternating'),
     (25.,2,120,'regular'),(10.,2,120,'alternating'),(25.,2,180,'alternating'),
     (10.,2,180,'regular'),(90.,4,0,'regular'),(25.,4,0,'regular'),
@@ -93,7 +93,14 @@ def evaluate(population,contexts,cache):
         key=(h,contexts)
         if key not in cache:
             episodes=[life(x.genome,case) for case in contexts]
-            cache[key]=score(episodes)
+            aggregate=score(episodes)
+            for energy in (10.,25.,90.):
+                subset=[r for r,c in zip(episodes,contexts) if c[2]==energy]
+                if subset:aggregate[f'survival_E{int(energy)}']=sum(r['survived'] for r in subset)/len(subset)
+            for i,r in enumerate(episodes):
+                aggregate[f'case_{i}_survival']=int(r['survived'])
+                aggregate[f'case_{i}_energy']=r['final_energy']
+            cache[key]=aggregate
         scores[h]=cache[key]
     return scores
 
