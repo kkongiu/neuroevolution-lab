@@ -1,0 +1,62 @@
+name: FlyLoop energy motility audit
+on:
+  push:
+    branches: [experiment/flyloop-r28b-energy-audit]
+    paths:
+      - 'neuroevolution/flyloop_energy_audit.py'
+      - 'neuroevolution/flyloop_r26d.py'
+      - 'tests/test_flyloop_energy_audit.py'
+      - '.github/workflows/flyloop-energy-audit.yml'
+  pull_request:
+    branches: [experiment/flyloop-r28b-inheritance]
+permissions:
+  contents: read
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+  audit:
+    needs: validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        seed: [35100,35101,35102,35103,35104,35105,42100,42101,42102,42103,42104,42105]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m neuroevolution.flyloop_energy_audit --seed ${{ matrix.seed }} --out first
+      - run: python -m neuroevolution.flyloop_energy_audit --seed ${{ matrix.seed }} --out repeat
+      - run: diff -rq first repeat
+      - uses: actions/upload-artifact@v4
+        with:
+          name: energy-audit-${{ matrix.seed }}
+          path: first/
+          retention-days: 7
+  aggregate:
+    needs: audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: energy-audit-*
+          path: shards
+      - run: python -m neuroevolution.flyloop_energy_audit --combine shards --out energy-summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: energy-audit-summary
+          path: energy-summary.json
+          retention-days: 7
