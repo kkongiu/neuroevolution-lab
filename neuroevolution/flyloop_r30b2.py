@@ -62,11 +62,15 @@ def catalog(directory):
         for row in json.loads(p[0].read_text()):
             found.extend(reconstruct(row))
     assert len(found)==43
-    assert len({v['variant_id'] for v in found})==43
-    return sorted(found,key=lambda v:(-v['carriers'],v['variant_id']))
+    # Mutation IDs identify deterministic events within an aquarium. Identical
+    # birth keys/salts can recur across renewal intervals; scope occurrences.
+    for v in found:
+        v['occurrence_id']=g.fingerprint({k:v[k] for k in ('seed','env','interval','rep','variant_id')})
+    assert len({v['occurrence_id'] for v in found})==43
+    return sorted(found,key=lambda v:(-v['carriers'],v['occurrence_id']))
 
 def brief(v):
-    return {k:v[k] for k in ('variant_id','seed','env','interval','rep','locus','before','after',
+    return {k:v[k] for k in ('occurrence_id','variant_id','seed','env','interval','rep','locus','before','after',
         'born','generation','carriers','transmitted','final_carriers','origin_reproduced','max_generation')}
 
 def solo(genome,env,layout,energy):
@@ -117,9 +121,9 @@ def combine(directory,catalog_path):
         rows.extend(json.loads(p[0].read_text()))
     expected=json.loads(Path(catalog_path).read_text())
     assert len(rows)==len(expected)==43
-    assert {v['variant_id'] for v in rows}=={v['variant_id'] for v in expected}
-    rows.sort(key=lambda v:(-v['carriers'],v['variant_id']))
-    return dict(variants=rows,summary=[{k:v[k] for k in ('variant_id','locus','before','after','carriers','final_carriers','solo_delta','social_delta')} for v in rows])
+    assert {v['occurrence_id'] for v in rows}=={v['occurrence_id'] for v in expected}
+    rows.sort(key=lambda v:(-v['carriers'],v['occurrence_id']))
+    return dict(variants=rows,summary=[{k:v[k] for k in ('occurrence_id','variant_id','locus','before','after','carriers','final_carriers','solo_delta','social_delta')} for v in rows])
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--catalog-from');p.add_argument('--catalog')
