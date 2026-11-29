@@ -1,0 +1,33 @@
+name: FlyLoop R30A deterministic reproduction
+on:
+  pull_request:
+    branches: [experiment/flyloop-r29d-selection-g50]
+  push:
+    branches: [experiment/flyloop-r30a-reproduction]
+permissions:
+  contents: read
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+  bench:
+    needs: validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m neuroevolution.flyloop_r30a --out first.json
+      - run: python -m neuroevolution.flyloop_r30a --out repeat.json
+      - run: cmp first.json repeat.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r30a-reproduction
+          path: first.json
+          retention-days: 14
