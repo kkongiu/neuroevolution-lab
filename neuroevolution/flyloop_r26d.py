@@ -2,6 +2,7 @@
 from neuroevolution import flyloop_r26c as braking
 from neuroevolution import flyloop_r24b as ground_model, flyloop_r25b as v
 import random
+from neuroevolution import flyloop_food_field as fields
 from neuroevolution import flyloop_r24a as physics, flyloop_r12c as tactile
 from types import MethodType
 import argparse,gzip,hashlib,json,math
@@ -32,13 +33,13 @@ def ordinary_command(base,prox,light,odor,vision,wl,wo,eye,arm):
     cap=braking.throttle_cap(vision,raw[1],arm) if arm in ('turn','constant') else 1.
     return (min(raw[0],cap),raw[1]),raw,cap,alpha
 
-def episode(genome,environment,index,arm,horizon=HORIZON,observer=None,reflex=None,brain_factory=None,motor=None,initial_energy=90.,energy_audit=None,cost_policy=None,activity=None,capacity_reflex=False):
+def episode(genome,environment,index,arm,horizon=HORIZON,observer=None,reflex=None,brain_factory=None,motor=None,initial_energy=90.,energy_audit=None,cost_policy=None,activity=None,capacity_reflex=False,food_count=None):
     if not 0.<initial_energy<=100.:raise ValueError('invalid initial energy')
     if energy_audit is not None and reflex is not None and not capacity_reflex:raise ValueError('energy audit requires capacity-aware reflex')
     if capacity_reflex and (energy_audit is None or reflex is None):raise ValueError('capacity-aware reflex requires audit and reflex')
     w=parent.world(environment,index,initial_energy,'adaptive_hot')
     eye=r.CompoundEye();brain=r1.Circuit(genome,'recurrent') if brain_factory is None else brain_factory()
-    source=w.initial_food[0];plan=schedule(source,'renew10',horizon)
+    source=w.initial_food[0];plan=schedule(source,'renew10',horizon) if food_count is None else fields.plan(w,environment,index,horizon,food_count)
     w.micro_integrate=MethodType(ground_model.ground_integrate,w) if cost_policy is None else lambda cmd:ground_model.ground_integrate(w,cmd,cost_policy)
     distance=rotation=reverse=0.; flips=last_sign=0; peak_lat=0.
     w.food=[];cursor=0;tick=0;births=0;meals=[];returns=[]
@@ -52,14 +53,14 @@ def episode(genome,environment,index,arm,horizon=HORIZON,observer=None,reflex=No
     def supply():
         nonlocal cursor,births
         while cursor<len(plan) and plan[cursor][0]==tick:
-            w.food.append(source);cursor+=1;births+=1
+            w.food.append(plan[cursor][1]);cursor+=1;births+=1
     for t in range(horizon):
         if w.body.energy<=0 or w.body.integrity<=0:break
         supply()
         prox,light=eye.observe(w)
-        _,odor=b.odor(w,eye,False)
+        _,odor=b.odor(w,eye,False) if food_count is None else fields.odor(w,eye)
         wl,wo=b.weights('adaptive',1-w.body.energy/100.,.1)
-        vision=v.retina(w,eye,source)
+        vision=v.retina(w,eye,source) if food_count is None else fields.retina(w,eye)
         obs=w.perceive()
         base,_,_=brain.forward((obs[0],*eye.pooled(prox),*obs[4:]))
         baseline,raw,cap,alpha=(ordinary_command if motor is None else motor)(base,prox,light,odor,vision,wl,wo,eye,arm)
@@ -82,6 +83,7 @@ def episode(genome,environment,index,arm,horizon=HORIZON,observer=None,reflex=No
                     cmd=energy_audit.command(requested,pre_energy)
             old=(w.body.x,w.body.y,w.body.heading)
             food_before=bool(w.food)
+            food_sites=tuple(w.food) if food_count is not None else ()
             st=w.micro_integrate(cmd);tick+=1
             if energy_audit is not None:energy_audit.observe(pre_energy,requested,cmd,w.body.speed,w.body.turn,st)
             if observer is not None:observer.observe(w.body.speed,w.body.heading,w.body.turn,DT)
@@ -100,7 +102,7 @@ def episode(genome,environment,index,arm,horizon=HORIZON,observer=None,reflex=No
             peak_lat=max(peak_lat,abs(q.speed*q.turn))
             pos=(w.body.x,w.body.y)
             if food_before and st['consumed'] is None:
-                if math.dist(pos,source)<=1.:near_active=True
+                if (min(math.dist(pos,p) for p in food_sites) if food_count is not None else math.dist(pos,source))<=1.:near_active=True
                 elif near_active:near_exits+=1;near_active=False
             else:near_active=False
             actual=c.heat(w,*pos,1.)
@@ -116,7 +118,8 @@ def episode(genome,environment,index,arm,horizon=HORIZON,observer=None,reflex=No
             if outside>=20 and not departed:
                 departures.append(tick);departed=True;event=True
             if st['consumed'] is not None:
-                meals.append(dict(tick=tick,energy=w.body.energy,gain=st['food_gain'],speed=q.speed,bearing=v.bearing(w,source),position=pos,heading=q.heading))
+                meals.append(dict(tick=tick,energy=w.body.energy,gain=st['food_gain'],speed=q.speed,bearing=v.bearing(w,source if food_count is None else st['consumed']),position=pos,heading=q.heading))
+                if food_count is not None:meals[-1]['source']=st['consumed']
                 meal_since_return=True
                 event=True
             if inside>=20 and departed:
