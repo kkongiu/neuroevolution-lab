@@ -69,7 +69,7 @@ def feed(agents,food,t):
         fed.add(a.individual.individual_id);food.remove(p);meals+=1
     return meals
 
-def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None):
+def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None,founder_override=None):
     rng=random.Random(seed*17311+env*7919)
     angle=rng.uniform(-math.pi,math.pi)
     center=(11.+4*math.cos(angle),11.+4*math.sin(angle));axis=(-math.sin(angle),math.cos(angle))
@@ -79,9 +79,11 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
         g=replace(enc.dna.founder(seed,'turn',True),satiety_enabled=True,
             satiety_threshold=50.,satiety_sensitivity=.06)
         if i:g=replace(g,brake='constant')
+        genes=m.ReproductiveGenes()
+        if founder_override is not None and i==0:g,genes=founder_override
         individual=m.genetics.Individual(f'A-{i}',0,(),g)
         agents[individual.individual_id]=Agent(individual,env,0,pos,rng.uniform(-math.pi,math.pi),90.,
-            m.ReproductiveGenes(),-30.)
+            genes,-30.)
     initial=180.
     # Preserve source geometry and deterministic source order. Adjust only pulse interval.
     w=next(iter(agents.values())).w
