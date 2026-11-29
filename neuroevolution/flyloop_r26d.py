@@ -32,7 +32,7 @@ def ordinary_command(base,prox,light,odor,vision,wl,wo,eye,arm):
     cap=braking.throttle_cap(vision,raw[1],arm) if arm in ('turn','constant') else 1.
     return (min(raw[0],cap),raw[1]),raw,cap,alpha
 
-def episode(genome,environment,index,arm,horizon=HORIZON,observer=None,reflex=None,brain_factory=None,motor=None,initial_energy=90.,energy_audit=None,cost_policy=None):
+def episode(genome,environment,index,arm,horizon=HORIZON,observer=None,reflex=None,brain_factory=None,motor=None,initial_energy=90.,energy_audit=None,cost_policy=None,activity=None):
     if not 0.<initial_energy<=100.:raise ValueError('invalid initial energy')
     if energy_audit is not None and reflex is not None:raise ValueError('energy audit isolates reflex-off physiology')
     w=parent.world(environment,index,initial_energy,'adaptive_hot')
@@ -67,6 +67,8 @@ def episode(genome,environment,index,arm,horizon=HORIZON,observer=None,reflex=No
             supply()
             temp,sensors=c.thermal_sense(w,1.)
             cmd,urgency=c.protect(baseline,temp,sensors,'priority')
+            if activity is not None and urgency==0. and not w.body.prev_collision:
+                cmd=activity(cmd,w.body.energy)
             if reflex is not None:cmd=reflex.command(cmd,urgency>0 or bool(w.body.prev_collision))
             if energy_audit is not None:
                 pre_energy=w.body.energy;requested=cmd
