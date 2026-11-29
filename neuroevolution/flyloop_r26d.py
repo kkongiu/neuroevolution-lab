@@ -32,8 +32,10 @@ def ordinary_command(base,prox,light,odor,vision,wl,wo,eye,arm):
     cap=braking.throttle_cap(vision,raw[1],arm) if arm in ('turn','constant') else 1.
     return (min(raw[0],cap),raw[1]),raw,cap,alpha
 
-def episode(genome,environment,index,arm,horizon=HORIZON,observer=None,reflex=None,brain_factory=None,motor=None):
-    w=parent.world(environment,index,90,'adaptive_hot')
+def episode(genome,environment,index,arm,horizon=HORIZON,observer=None,reflex=None,brain_factory=None,motor=None,initial_energy=90.,energy_audit=None):
+    if not 0.<initial_energy<=100.:raise ValueError('invalid initial energy')
+    if energy_audit is not None and reflex is not None:raise ValueError('energy audit isolates reflex-off physiology')
+    w=parent.world(environment,index,initial_energy,'adaptive_hot')
     eye=r.CompoundEye();brain=r1.Circuit(genome,'recurrent') if brain_factory is None else brain_factory()
     source=w.initial_food[0];plan=schedule(source,'renew10',horizon)
     w.micro_integrate=MethodType(ground_model.ground_integrate,w)
@@ -66,9 +68,13 @@ def episode(genome,environment,index,arm,horizon=HORIZON,observer=None,reflex=No
             temp,sensors=c.thermal_sense(w,1.)
             cmd,urgency=c.protect(baseline,temp,sensors,'priority')
             if reflex is not None:cmd=reflex.command(cmd,urgency>0 or bool(w.body.prev_collision))
+            if energy_audit is not None:
+                pre_energy=w.body.energy;requested=cmd
+                cmd=energy_audit.command(requested,pre_energy)
             old=(w.body.x,w.body.y,w.body.heading)
             food_before=bool(w.food)
             st=w.micro_integrate(cmd);tick+=1
+            if energy_audit is not None:energy_audit.observe(pre_energy,requested,cmd,w.body.speed,w.body.turn,st)
             if observer is not None:observer.observe(w.body.speed,w.body.heading,w.body.turn,DT)
             if reflex is not None:reflex.observe(w.body.speed,w.body.heading,w.body.turn,DT,bool(st['collision']))
             capped+=int(baseline[0]<raw[0])
@@ -109,7 +115,7 @@ def episode(genome,environment,index,arm,horizon=HORIZON,observer=None,reflex=No
                 post_meal_returns+=int(meal_since_return);meal_since_return=False
             if tick%4==0 or event or loss>0 or w.body.energy<=0 or w.body.integrity<=0:
                 trace.append(dict(tick=tick,position=pos,energy=w.body.energy,integrity=w.body.integrity,heat=actual,food=len(w.food),gain=st['food_gain'],command=cmd,heading=w.body.heading,speed=w.body.speed,turn=w.body.turn,signed=signed,vision=vision,odor=odor,visual_weight=alpha,light=light,urgency=urgency,raw_command=raw,ordinary_command=baseline,throttle_cap=cap))
-    assert abs(90-cost+gain-w.body.energy)<1e-7
+    assert abs(initial_energy-cost+gain-w.body.energy)<1e-7
     assert births==len(w.food)+len(meals)
     assert max_cost<=.05+1e-9
     return dict(genome=genome,environment=environment,index=index,arm=arm,start=start,lamp=w.lamp,source=source,plan=plan,plan_hash=digest(plan),births=births,remaining=len(w.food),meals=meals,departures=departures,returns=returns,steps=tick,final_energy=w.body.energy,thermal_damage=damage,metabolic_cost=cost,min_step_cost=min_cost if tick else None,max_step_cost=max_cost,survived=w.body.energy>0 and w.body.integrity>0,cause='injury' if w.body.integrity<=0 else ('starvation' if w.body.energy<=0 else 'censored'),trace=trace,distance=distance,rotation=rotation,reverse_seconds=reverse,flips=flips,peak_lateral=peak_lat,warm_fraction=warm/max(1,tick),post_meal_returns=post_meal_returns,visual_weight=visual_weight_sum/max(1,tick) if arm in ('odor','soft') else None,visible_fraction=visible/max(1,tick),capped_fraction=capped/max(1,tick),near_exits=near_exits,first_meal_restricted=meals[0]['tick']*DT if meals else horizon*r1.DT)
