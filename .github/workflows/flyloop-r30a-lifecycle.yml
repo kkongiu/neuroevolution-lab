@@ -1,0 +1,32 @@
+name: FlyLoop R30A3 live offspring
+on:
+  pull_request:
+    branches: [experiment/flyloop-r30a-encounter]
+permissions:
+  contents: read
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+  lifecycle:
+    needs: validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m neuroevolution.flyloop_r30a_lifecycle --out first.json
+      - run: python -m neuroevolution.flyloop_r30a_lifecycle --out repeat.json
+      - run: cmp first.json repeat.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r30a-lifecycle
+          path: first.json
+          retention-days: 14
