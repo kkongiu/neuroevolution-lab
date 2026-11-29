@@ -1,0 +1,57 @@
+name: FlyLoop heritable satiety
+on:
+  push:
+    branches: [experiment/flyloop-r28b-satiety]
+  pull_request:
+    branches: [experiment/flyloop-r28b-motor-cost]
+permissions:
+  contents: read
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+  audit:
+    needs: validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        seed: [35100,35101,35102,35103,35104,35105,42100,42101,42102,42103,42104,42105]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m neuroevolution.flyloop_satiety --seed ${{ matrix.seed }} --out first
+      - run: python -m neuroevolution.flyloop_satiety --seed ${{ matrix.seed }} --out repeat
+      - run: diff -rq first repeat
+      - uses: actions/upload-artifact@v4
+        with:
+          name: satiety-${{ matrix.seed }}
+          path: first/
+          retention-days: 7
+  aggregate:
+    needs: audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: satiety-*
+          path: shards
+      - run: python -m neuroevolution.flyloop_satiety --combine shards --out satiety-summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: satiety-summary
+          path: satiety-summary.json
+          retention-days: 7

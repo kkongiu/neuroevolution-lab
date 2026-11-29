@@ -5,9 +5,9 @@ from pathlib import Path
 from neuroevolution import flyloop_r28a as dna
 
 # Experimental defaults, not biological calibration. Frozen before evaluation.
-CATEGORICAL={'sensory':dna.SENSORY,'brake':dna.BRAKES,'inertial':(False,True)}
+CATEGORICAL={'sensory':dna.SENSORY,'brake':dna.BRAKES,'inertial':(False,True),'satiety_enabled':(False,True)}
 CONTINUOUS={'turn_strength':(0.,1.,.05),'fixed_cap':(0.,1.,.05),
-            'size_strength':(0.,5.,.15),'size_floor':(0.,1.,.03)}
+            'size_strength':(0.,5.,.15),'size_floor':(0.,1.,.03),'satiety_threshold':(10.,90.,5.),'satiety_sensitivity':(.03,.30,.015)}
 LOCI=tuple(CATEGORICAL)+tuple(CONTINUOUS)
 @dataclass(frozen=True)
 class MutationPolicy:
