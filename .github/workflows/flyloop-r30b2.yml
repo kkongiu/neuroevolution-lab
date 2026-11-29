@@ -1,0 +1,79 @@
+name: FlyLoop R30B2 variant audit
+on:
+  pull_request:
+    branches: [experiment/flyloop-r30b-mutantfly]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+  catalog:
+    needs: validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: mutantfly-*
+          path: source
+          run-id: 46291852878
+          github-token: ${{ github.token }}
+      - run: python -m neuroevolution.flyloop_r30b2 --catalog-from source --out catalog.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: variant-catalog
+          path: catalog.json
+  audit:
+    needs: catalog
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [35100,35101,42100,42101]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: variant-catalog
+      - run: python -m neuroevolution.flyloop_r30b2 --catalog catalog.json --seed ${{ matrix.seed }} --out first.json
+      - run: python -m neuroevolution.flyloop_r30b2 --catalog catalog.json --seed ${{ matrix.seed }} --out repeat.json
+      - run: cmp first.json repeat.json
+      - run: mv first.json ${{ matrix.seed }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: variant-audit-${{ matrix.seed }}
+          path: ${{ matrix.seed }}.json
+  aggregate:
+    needs: audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: variant-catalog
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: variant-audit-*
+          path: shards
+      - run: python -m neuroevolution.flyloop_r30b2 --catalog catalog.json --combine shards --out variant-summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: variant-summary
+          path: variant-summary.json
