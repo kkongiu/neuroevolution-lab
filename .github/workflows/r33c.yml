@@ -1,0 +1,24 @@
+name: R33C Ecology
+on:
+  push:
+    branches: [r33c-ecology]
+    paths:
+      - neuroevolution/flyloop_r33c.py
+      - .github/workflows/r33c.yml
+  workflow_dispatch:
+jobs:
+  ecology:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m neuroevolution.flyloop_r33c
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r33c-ecology
+          path: ecology.json
+          retention-days: 7
