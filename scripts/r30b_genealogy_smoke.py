@@ -20,14 +20,20 @@ def audit(r):
         for parent in event["parents"]:
             assert parent in by_id, "missing parent"
             assert by_id[parent]["generation"] < record["generation"], "invalid generation"
+    def check_ancestors(organism_id, active, complete):
+        if organism_id in active:
+            raise AssertionError("ancestry cycle")
+        if organism_id in complete:
+            return
+        active.add(organism_id)
+        for parent in by_id[organism_id]["parents"]:
+            assert parent in by_id, "missing ancestor"
+            check_ancestors(parent, active, complete)
+        active.remove(organism_id)
+        complete.add(organism_id)
+    complete = set()
     for record in records:
-        seen = set()
-        stack = list(record["parents"])
-        while stack:
-            parent = stack.pop()
-            assert parent not in seen, "repeated ancestor or cycle"
-            seen.add(parent)
-            stack.extend(by_id[parent]["parents"])
+        check_ancestors(record["id"], set(), complete)
     return {"records":len(records),"births":len(births),"max_generation":r["max_generation"]}
 
 def main():
