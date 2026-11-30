@@ -1,0 +1,22 @@
+name: R32 Clock and Population Diagnostic
+on:
+  push:
+    branches: [r32-free-evolution]
+    paths:
+      - neuroevolution/flyloop_r32_diagnostic.py
+      - .github/workflows/r32-diagnostic.yml
+  workflow_dispatch:
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m neuroevolution.flyloop_r32_diagnostic
+      - uses: actions/upload-artifact@v4
+        with:
+          name: diagnostic
+          path: diagnostic.json
