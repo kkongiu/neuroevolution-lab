@@ -70,7 +70,7 @@ def feed(agents,food,t):
         fed.add(a.individual.individual_id);food.remove(p);meals+=1
     return meals
 
-def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None,founder_override=None,live_limit=None,physical_seconds=False,observer=None,predators=0,rare=False):
+def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None,founder_override=None,live_limit=None,physical_seconds=False,observer=None,predators=0,rare=False,prey_count=2,food_multiplier=1):
     if physical_seconds:
         ticks=round(horizon/DT)
         assert abs(ticks*DT-horizon)<1e-8
@@ -90,14 +90,22 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
         individual=m.genetics.Individual(f'A-{i}',0,(),g)
         agents[individual.individual_id]=Agent(individual,env,0,pos,rng.uniform(-math.pi,math.pi),90.,
             genes,-30.)
+    for i in range(2,prey_count):
+        pos=(8.+(i-2)%5*2.,3.+(i-2)//5*2.)
+        if any(math.dist(pos,a.state(0).position)<.6 for a in agents.values()):
+            pos=next((x,y) for x in range(8,21,2) for y in range(3,21,2) if all(math.dist((x,y),a.state(0).position)>=.6 for a in agents.values()))
+        g=replace(enc.dna.founder(seed,'turn',True),satiety_enabled=True,satiety_threshold=50.,satiety_sensitivity=.06)
+        if i%2:g=replace(g,brake='constant')
+        k=f'A-{i}'
+        agents[k]=Agent(m.genetics.Individual(k,0,(),g),env,0,pos,rng.uniform(-math.pi,math.pi),90.,m.ReproductiveGenes(),-30.)
     species={k:'prey' for k in agents}
     for i in range(predators):
-        pos=(3.+i*2.,3.)
+        pos=(3.,3.+i*2.)
         g=replace(enc.dna.founder(seed,'turn',True),satiety_enabled=True,satiety_threshold=50.,satiety_sensitivity=.06)
         k=f'P-{i}'
         agents[k]=Agent(m.genetics.Individual(k,0,(),g),env,0,pos,rng.uniform(-math.pi,math.pi),90.,m.ReproductiveGenes(threshold=75.,cooldown=50.),-30.)
         species[k]='predator'
-    initial=180.+90.*predators
+    initial=90.*(prey_count+predators)
     predation_loss=0.;attacks=0;transfers={k:0. for k in agents}
     population=[]
     # Preserve source geometry and deterministic source order. Adjust only pulse interval.
@@ -111,7 +119,7 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
         live=[a for _,a in sorted(agents.items()) if a.state(t).alive]
         if not live:reason='extinction';break
         while cursor<len(plan) and plan[cursor][0]==tick:
-            food.append(plan[cursor][1]);cursor+=1;supplied+=1
+            food.extend([plan[cursor][1]]*food_multiplier);cursor+=1;supplied+=food_multiplier
         snapshot=tuple(a.state(t) for a in live)
         if tick%4==0:
             for a in live:
