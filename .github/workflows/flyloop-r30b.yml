@@ -60,3 +60,22 @@ jobs:
           name: mutantfly-summary
           path: mutantfly-summary.json
           retention-days: 14
+  genealogy-archive:
+    needs: validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: mutantfly-summary
+          path: archived
+          run-id: 46483564293
+          github-token: ${{ github.token }}
+      - run: python -m neuroevolution.flyloop_r30b_lineage_gate archived/mutantfly-summary.json --experiment R30B-46483564293 --out genealogy-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: genealogy-audit
+          path: genealogy-audit.json
