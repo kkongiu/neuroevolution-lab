@@ -1,0 +1,23 @@
+name: R32F Spatial food access
+on:
+  push:
+    branches: [r32d-clock-audit]
+    paths:
+      - neuroevolution/flyloop_r32f.py
+      - .github/workflows/r32f.yml
+  workflow_dispatch:
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m neuroevolution.flyloop_r32f
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spatial-audit
+          path: spatial-audit.json
+          retention-days: 7
