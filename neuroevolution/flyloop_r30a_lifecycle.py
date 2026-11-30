@@ -69,7 +69,7 @@ def feed(agents,food,t):
         fed.add(a.individual.individual_id);food.remove(p);meals+=1
     return meals
 
-def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None,founder_override=None,live_limit=None,physical_seconds=False):
+def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None,founder_override=None,live_limit=None,physical_seconds=False,observer=None):
     if physical_seconds:
         ticks=round(horizon/DT)
         assert abs(ticks*DT-horizon)<1e-8
@@ -105,6 +105,8 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
         snapshot=tuple(a.state(t) for a in live)
         if tick%4==0:
             for a in live:a.decide(food,snapshot,t,mode)
+        if observer is not None and tick%20==0:
+            observer(t,tuple(food),tuple((o.id,o.position,o.energy) for o in snapshot))
         old={a.individual.individual_id:a.state(t).position for a in live}
         steps=[a.move_at(t) for a in live]
         hit=separate(live,old);contacts+=len(hit)
