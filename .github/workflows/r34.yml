@@ -1,0 +1,31 @@
+name: R34 Coevolution
+on:
+  push:
+    branches: [r34-coevolution]
+    paths:
+      - neuroevolution/flyloop_r34.py
+      - .github/workflows/r34.yml
+  workflow_dispatch:
+jobs:
+  ecosystem:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        seed: [35100,42101]
+        env: [48200,48301]
+        predators: [0,2,4,6]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m neuroevolution.flyloop_r34 --seed ${{ matrix.seed }} --env ${{ matrix.env }} --predators ${{ matrix.predators }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ecosystem-${{ matrix.seed }}-${{ matrix.env }}-${{ matrix.predators }}
+          path: coevolution.json
+          retention-days: 7
