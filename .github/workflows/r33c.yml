@@ -9,12 +9,13 @@ on:
 jobs:
   ecology:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - run: python -m neuroevolution.flyloop_r33c_regression
       - run: python -m neuroevolution.flyloop_r33c
       - uses: actions/upload-artifact@v4
         if: always()
