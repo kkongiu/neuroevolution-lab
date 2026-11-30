@@ -1,0 +1,23 @@
+name: R32D Clock equivalence
+on:
+  push:
+    branches: [r32d-clock-audit]
+    paths:
+      - neuroevolution/flyloop_r32d.py
+      - .github/workflows/r32d.yml
+  workflow_dispatch:
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m neuroevolution.flyloop_r32d
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clock-audit
+          path: clock-audit.json
+          retention-days: 7
