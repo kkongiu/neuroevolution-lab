@@ -69,7 +69,7 @@ def feed(agents,food,t):
         fed.add(a.individual.individual_id);food.remove(p);meals+=1
     return meals
 
-def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None,founder_override=None,live_limit=None,physical_seconds=False,observer=None):
+def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None,founder_override=None,live_limit=None,physical_seconds=False,observer=None,predators=0):
     if physical_seconds:
         ticks=round(horizon/DT)
         assert abs(ticks*DT-horizon)<1e-8
@@ -89,7 +89,17 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
         individual=m.genetics.Individual(f'A-{i}',0,(),g)
         agents[individual.individual_id]=Agent(individual,env,0,pos,rng.uniform(-math.pi,math.pi),90.,
             genes,-30.)
-    initial=180.
+    species={k:'prey' for k in agents}
+    attacks=[];last_attack={}
+    for i in range(predators):
+        k=f'P-{i}'
+        pos=(4.+i*2.,4.)
+        g=replace(enc.dna.founder(seed,'turn',True),satiety_enabled=True,satiety_threshold=50.,satiety_sensitivity=.06)
+        individual=m.genetics.Individual(k,0,(),g)
+        agents[k]=Agent(individual,env,0,pos,rng.uniform(-math.pi,math.pi),90.,
+            m.ReproductiveGenes(threshold=75.,cooldown=50.),-30.)
+        species[k]='predator'
+    initial=180.+90.*predators
     # Preserve source geometry and deterministic source order. Adjust only pulse interval.
     w=next(iter(agents.values())).w
     base=enc.fields.plan(w,env,0,horizon*10//interval,4)
@@ -104,13 +114,28 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
             food.append(plan[cursor][1]);cursor+=1;supplied+=1
         snapshot=tuple(a.state(t) for a in live)
         if tick%4==0:
-            for a in live:a.decide(food,snapshot,t,mode)
+            for a in live:
+                k=a.individual.individual_id
+                own=tuple(o for o in snapshot if species[o.id]==species[k])
+                targets=food if species[k]=='prey' else [o.position for o in snapshot if species[o.id]=='prey']
+                a.decide(targets,own,t,mode)
         if observer is not None and tick%20==0:
             observer(t,tuple(food),tuple((o.id,o.position,o.energy) for o in snapshot))
         old={a.individual.individual_id:a.state(t).position for a in live}
         steps=[a.move_at(t) for a in live]
         hit=separate(live,old);contacts+=len(hit)
-        meals+=feed(live,food,t)
+        meals+=feed([a for a in live if species[a.individual.individual_id]=='prey'],food,t)
+        for a in live:
+            k=a.individual.individual_id
+            if species[k]!='predator' or a.w.body.energy>=60 or not a.state(t).alive or t-last_attack.get(k,-100.)<2.:continue
+            targets=[b for b in live if species[b.individual.individual_id]=='prey' and b.state(t).alive and math.dist(a.state(t).position,b.state(t).position)<=.8]
+            if not targets:continue
+            b=min(targets,key=lambda b:(math.dist(a.state(t).position,b.state(t).position),b.individual.individual_id))
+            debit=min(6.,b.w.body.energy,(100-a.w.body.energy)/.75)
+            a.w.body.energy+=.75*debit;a.gain+=.75*debit
+            b.w.body.energy-=debit;b.gain-=debit
+            last_attack[k]=t
+            attacks.append(dict(time=t,predator=k,prey=b.individual.individual_id,debit=debit,loss=.25*debit))
         for a,st in zip(live,steps):
             k=a.individual.individual_id
             a.finish(old[k],st,k in hit)
@@ -120,7 +145,7 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
         end=tick+1;t=end*DT
         current=[a.state(t) for _,a in sorted(agents.items()) if a.state(t).alive]
         by_id={o.id:o for o in current}
-        for ka,kb in m.choices(current):
+        for ka,kb in (pair for kind in ('prey','predator') for pair in m.choices([o for o in current if species[o.id]==kind])):
             a,b=by_id[ka],by_id[kb]
             if live_limit is None and len(agents)>=limit:reason='safety_cap';break
             if live_limit is not None and len(by_id)>=live_limit:blocked_births+=1;continue
@@ -137,7 +162,7 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
                 by_id[parent.id]=after
             child=Agent(c.individual,env,0,pos,heading,c.energy,c.genes,t)
             assert c.id not in agents
-            agents[c.id]=child;by_id[c.id]=child.state(t)
+            agents[c.id]=child;by_id[c.id]=child.state(t);species[c.id]=species[ka]
             births.append(dict(time=t,child=c.id,generation=c.individual.generation,parents=[ka,kb],
                 energy=c.energy,position=pos,event=event))
         peak=max(peak,len(by_id))
@@ -162,7 +187,8 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
         assert all(e['time']-agents[p].born>=m.MATURITY-1e-9 for p in e['parents'])
     offspring=[r for r in records if r['generation']>0]
     mature=[r for r in offspring if (r['death'] if r['death'] is not None else final_t)-r['born']>=m.MATURITY]
-    return dict(seed=seed,env=env,interval=interval,mode=mode,reason=reason,seconds=final_t,
+    extra=dict(species=species,attacks=attacks) if predators else {}
+    return dict(**extra,seed=seed,env=env,interval=interval,mode=mode,reason=reason,seconds=final_t,
         births=births,deaths=deaths,records=records,trace=trace,peak=peak,
         alive=sum(r['alive'] for r in records),offspring_fed=sum(r['meals']>0 for r in offspring),
         offspring_mature=len(mature),offspring_reproduced=len({p for e in births for p in e['parents'] if agents[p].individual.generation>0}),
