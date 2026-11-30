@@ -1,0 +1,24 @@
+name: R33C Predator pressure
+on:
+  push:
+    branches: [r33b-coexistence]
+    paths:
+      - neuroevolution/flyloop_r33c.py
+      - .github/workflows/r33c.yml
+  workflow_dispatch:
+jobs:
+  pressure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m neuroevolution.flyloop_r33c
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pressure
+          path: pressure.json
+          retention-days: 7
