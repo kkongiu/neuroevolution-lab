@@ -69,7 +69,12 @@ def feed(agents,food,t):
         fed.add(a.individual.individual_id);food.remove(p);meals+=1
     return meals
 
-def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None,founder_override=None,live_limit=None):
+def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None,founder_override=None,live_limit=None,physical_seconds=False):
+    if physical_seconds:
+        ticks=round(horizon/DT)
+        assert abs(ticks*DT-horizon)<1e-8
+        horizon=math.ceil(ticks/4)
+    else:ticks=horizon*4
     rng=random.Random(seed*17311+env*7919)
     angle=rng.uniform(-math.pi,math.pi)
     center=(11.+4*math.cos(angle),11.+4*math.sin(angle));axis=(-math.sin(angle),math.cos(angle))
@@ -88,10 +93,10 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
     # Preserve source geometry and deterministic source order. Adjust only pulse interval.
     w=next(iter(agents.values())).w
     base=enc.fields.plan(w,env,0,horizon*10//interval,4)
-    plan=tuple((t*interval//10,p,q) for t,p,q in base if t*interval//10<horizon*4)
+    plan=tuple((t*interval//10,p,q) for t,p,q in base if t*interval//10<ticks)
     food=[];cursor=0;births=[];deaths=[];trace=[];blocked_births=0;contacts=0
     end=0;reason='horizon';peak=2;supplied=0;meals=0
-    for tick in range(horizon*4):
+    for tick in range(ticks):
         t=tick*DT;end=tick
         live=[a for _,a in sorted(agents.items()) if a.state(t).alive]
         if not live:reason='extinction';break
