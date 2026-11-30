@@ -1,7 +1,5 @@
 name: R32 Free Evolution
 on:
-  push:
-    branches: [r32-free-evolution]
   workflow_dispatch:
 permissions:
   contents: read
