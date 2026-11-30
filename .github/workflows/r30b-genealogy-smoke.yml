@@ -1,0 +1,27 @@
+name: R30B real genealogy smoke
+on:
+  push:
+    branches:
+      - experiment/flyloop-r30b-mutantfly
+    paths:
+      - 'scripts/r30b_genealogy_smoke.py'
+      - '.github/workflows/r30b-genealogy-smoke.yml'
+  workflow_dispatch:
+jobs:
+  genealogy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Real episode, JSON roundtrip and ancestry audit
+        run: python scripts/r30b_genealogy_smoke.py --out results/genealogy-smoke --horizon 2400
+      - name: Preserve evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r30b-genealogy-smoke
+          path: results/genealogy-smoke/
+          if-no-files-found: warn
