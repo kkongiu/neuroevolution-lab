@@ -5,6 +5,8 @@ on:
     paths:
       - neuroevolution/flyloop_ecology_matched.py
       - .github/workflows/ecology-matched.yml
+  pull_request:
+    branches: [r33b-coexistence]
   workflow_dispatch:
 permissions:
   contents: read
