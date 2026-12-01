@@ -1,0 +1,27 @@
+name: Long crossed selection
+on:
+  pull_request:
+    branches: [r33c-ecology]
+    paths:
+      - neuroevolution/flyloop_ecology_selection_long.py
+      - .github/workflows/ecology-selection-long.yml
+jobs:
+  selection:
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [35100, 42101, 53102]
+        env: [48200, 48301, 48402]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m neuroevolution.flyloop_ecology_selection_long --seed ${{ matrix.seed }} --env ${{ matrix.env }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: selection-${{ matrix.seed }}-${{ matrix.env }}
+          path: selection-*.json
