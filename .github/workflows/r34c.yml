@@ -1,0 +1,24 @@
+name: R34C Spider Coevolution
+on:
+  push:
+    branches: [r34c-spider-coevolution]
+    paths: ['.github/workflows/r34c.yml', 'neuroevolution/flyloop_r34c.py']
+  workflow_dispatch:
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m neuroevolution.flyloop_r34c
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r34c-spider-telemetry
+          path: |
+            telemetry-r34c-*.jsonl
+            ecosystem-r34c-*.json
+          retention-days: 7
