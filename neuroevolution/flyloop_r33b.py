@@ -74,7 +74,7 @@ PREDATOR_CAP=85.
 def predation_debit(predator_energy,prey_energy):
     return max(0.,min(6.*DT,prey_energy,(PREDATOR_CAP-predator_energy)/.75))
 
-def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None,founder_override=None,live_limit=None,physical_seconds=False,observer=None,predators=0,rare=False,prey_count=2,food_multiplier=1,checkpoint=None):
+def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None,founder_override=None,live_limit=None,physical_seconds=False,observer=None,predators=0,rare=False,prey_count=2,food_multiplier=1,checkpoint=None,predator_genome_transform=None):
     if physical_seconds:
         ticks=round(horizon/DT)
         assert abs(ticks*DT-horizon)<1e-8
@@ -106,6 +106,7 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
     for i in range(predators):
         pos=(3.,3.+i*2.)
         g=replace(enc.dna.founder(seed,'turn',True),satiety_enabled=True,satiety_threshold=50.,satiety_sensitivity=.06)
+        if predator_genome_transform is not None:g=predator_genome_transform(g,i)
         k=f'P-{i}'
         agents[k]=Agent(m.genetics.Individual(k,0,(),g),env,0,pos,rng.uniform(-math.pi,math.pi),90.,m.ReproductiveGenes(threshold=75.,cooldown=50.),-30.)
         species[k]='predator'
