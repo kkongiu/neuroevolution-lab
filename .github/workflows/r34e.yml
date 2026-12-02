@@ -1,0 +1,27 @@
+name: R34E Neural Counterfactual
+on:
+  push:
+    branches: [r34e-neural-control]
+    paths: ['.github/workflows/r34e.yml','neuroevolution/flyloop_r34e.py']
+  workflow_dispatch:
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [42101, 42102, 42103, 42104]
+        arm: [control, variant]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m neuroevolution.flyloop_r34e --seed ${{ matrix.seed }} --arm ${{ matrix.arm }} --out result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r34e-${{ matrix.seed }}-${{ matrix.arm }}
+          path: result.json
+          retention-days: 7
