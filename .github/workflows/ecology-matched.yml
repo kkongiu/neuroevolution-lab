@@ -1,12 +1,12 @@
 name: Matched ecology diagnostic
 on:
   push:
-    branches: [r33c-ecology]
+    branches: [diagnostic/ecology-matched]
     paths:
       - neuroevolution/flyloop_ecology_matched.py
       - .github/workflows/ecology-matched.yml
   pull_request:
-    branches: [r33b-coexistence]
+    branches: [r33c-ecology]
   workflow_dispatch:
 permissions:
   contents: read

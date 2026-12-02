@@ -1,0 +1,22 @@
+name: Allele diagnostic
+on:
+  pull_request:
+    branches: [r33c-ecology]
+    paths:
+      - neuroevolution/flyloop_ecology_alleles.py
+      - .github/workflows/ecology-alleles.yml
+jobs:
+  alleles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m neuroevolution.flyloop_ecology_alleles
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: allele-audit
+          path: allele-audit.json

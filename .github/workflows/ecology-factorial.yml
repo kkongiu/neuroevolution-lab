@@ -1,0 +1,26 @@
+name: Factorial ecology diagnostic
+on:
+  pull_request:
+    branches: [r33c-ecology]
+    paths:
+      - neuroevolution/flyloop_ecology_factorial.py
+      - .github/workflows/ecology-factorial.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  factorial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m neuroevolution.flyloop_ecology_factorial
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: factorial-ecology
+          path: factorial-ecology.json
+          retention-days: 14
