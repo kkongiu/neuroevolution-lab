@@ -70,7 +70,11 @@ def feed(agents,food,t):
         fed.add(a.individual.individual_id);food.remove(p);meals+=1
     return meals
 
-def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None,founder_override=None,live_limit=None,physical_seconds=False,observer=None,predators=0,rare=False,prey_count=2,food_multiplier=1):
+PREDATOR_CAP=85.
+def predation_debit(predator_energy,prey_energy):
+    return max(0.,min(6.*DT,prey_energy,(PREDATOR_CAP-predator_energy)/.75))
+
+def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None,founder_override=None,live_limit=None,physical_seconds=False,observer=None,predators=0,rare=False,prey_count=2,food_multiplier=1,checkpoint=None):
     if physical_seconds:
         ticks=round(horizon/DT)
         assert abs(ticks*DT-horizon)<1e-8
@@ -135,12 +139,12 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
         meals+=feed([a for a in live if species[a.individual.individual_id]=='prey'],food,t)
         for a in live:
             k=a.individual.individual_id
-            if species[k]!='predator' or not a.state(t).alive or a.w.body.energy>=60.:continue
+            if species[k]!='predator' or not a.state(t).alive or a.w.body.energy>=PREDATOR_CAP:continue
             candidates=[b for b in live if species[b.individual.individual_id]=='prey' and b.state(t).alive and math.dist(a.state(t).position,b.state(t).position)<=.8]
             if not candidates:continue
             b=min(candidates,key=lambda b:(math.dist(a.state(t).position,b.state(t).position),b.individual.individual_id))
             q=b.individual.individual_id
-            debit=min(6.*DT,b.w.body.energy,(60.-a.w.body.energy)/.75)
+            debit=predation_debit(a.w.body.energy,b.w.body.energy)
             a.w.body.energy+=.75*debit;b.w.body.energy-=debit
             transfers[k]+=.75*debit;transfers[q]-=debit
             predation_loss+=.25*debit;attacks+=1
@@ -181,10 +185,13 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
             population.append(dict(time=t,prey=sum(species[k]=="prey" for k in by_id),predator=sum(species[k]=="predator" for k in by_id)))
             trace.append(dict(time=t,alive=len(by_id),positions={k:o.position for k,o in by_id.items()},
                 energy={k:o.energy for k,o in by_id.items()},births=len(births),deaths=len(deaths)))
+        if checkpoint is not None and end%1200==0:
+            checkpoint(dict(time=t,population=population[-1],births=len(births),deaths=len(deaths),loss=predation_loss))
         if reason=='safety_cap':break
     final_t=end*DT
     for a in agents.values():
-        assert abs(a.initial_energy-a.cost+a.gain-a.parent_debit+transfers[a.individual.individual_id]-a.w.body.energy)<1e-7
+        residual=a.initial_energy-a.cost+a.gain-a.parent_debit+transfers[a.individual.individual_id]-a.w.body.energy
+        assert abs(residual)<1e-7, dict(id=a.individual.individual_id,residual=residual,initial=a.initial_energy,cost=a.cost,gain=a.gain,parent_debit=a.parent_debit,transfer=transfers[a.individual.individual_id],energy=a.w.body.energy)
     assert supplied==len(food)+meals==len(food)+sum(a.meals for a in agents.values())
     cost=sum(a.cost for a in agents.values());gain=sum(a.gain for a in agents.values())
     total=sum(a.w.body.energy for a in agents.values())
