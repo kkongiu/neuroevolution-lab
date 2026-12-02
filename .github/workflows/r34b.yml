@@ -1,0 +1,24 @@
+name: R34B Physiology
+on:
+  push:
+    branches: [r34b-physiology]
+    paths: ['.github/workflows/r34b.yml','neuroevolution/flyloop_r34b.py']
+  workflow_dispatch:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m neuroevolution.flyloop_r34b
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: physiology
+          path: |
+            telemetry-*.jsonl
+            ecosystem-*.json
+          retention-days: 7
