@@ -20,14 +20,15 @@ def main():
     p.add_argument('--seed',type=int,required=True)
     p.add_argument('--arm',choices=('control','variant'),required=True)
     p.add_argument('--out',required=True)
+    p.add_argument('--horizon',type=int,default=300)
     a=p.parse_args()
     hook=perturb if a.arm=='variant' else None
-    r=sim.episode(a.seed,48301,2,'pheromone',horizon=300,
+    r=sim.episode(a.seed,48301,2,'pheromone',horizon=a.horizon,
         physical_seconds=True,live_limit=48,predators=4,
         rare=False,prey_count=12,food_multiplier=6,
         predator_genome_transform=hook)
     records=r['records']
-    summary=dict(seed=a.seed,arm=a.arm,seconds=r['seconds'],reason=r['reason'],
+    summary=dict(seed=a.seed,arm=a.arm,horizon=a.horizon,seconds=r['seconds'],reason=r['reason'],
         initial_spiders=4,initial_flies=12,variant_locus='neural:357',
         variant_delta=DELTA,
         spider_alive=sum(x['alive'] for x in records if r['species'][x['id']]=='predator'),
