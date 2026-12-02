@@ -1,0 +1,29 @@
+name: R34E Overnight Replication
+on:
+  push:
+    branches: [r34e-neural-control]
+    paths: ['.github/workflows/r34e-overnight.yml']
+  workflow_dispatch:
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        seed: [42101, 42102, 42103, 42104, 42105, 42106, 42107, 42108]
+        arm: [control, variant]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run 20 virtual minute ecosystem
+        run: python -m neuroevolution.flyloop_r34e --seed ${{ matrix.seed }} --arm ${{ matrix.arm }} --horizon 1200 --out result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r34e-overnight-${{ matrix.seed }}-${{ matrix.arm }}
+          path: result.json
+          retention-days: 14
