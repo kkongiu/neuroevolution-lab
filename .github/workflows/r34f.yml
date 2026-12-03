@@ -1,0 +1,27 @@
+name: R34F-A Genetic Competition
+on:
+  push:
+    branches: [r34f-genetic-competition]
+    paths: ['.github/workflows/r34f.yml']
+  workflow_dispatch:
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [42101, 42102, 42103, 42104]
+        arm: [control, variant]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run matched competition
+        run: python -m neuroevolution.flyloop_r34f --seed ${{ matrix.seed }} --arm ${{ matrix.arm }} --horizon 300
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r34f-${{ matrix.seed }}-${{ matrix.arm }}
+          path: result.json
+          retention-days: 14
