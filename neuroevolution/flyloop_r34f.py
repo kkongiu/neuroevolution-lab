@@ -9,10 +9,11 @@ def main():
     p.add_argument('--seed',type=int,required=True)
     p.add_argument('--arm',choices=['control','variant'],required=True)
     p.add_argument('--horizon',type=int,default=300)
+    p.add_argument('--energy-floor',action='store_true')
     a=p.parse_args()
     result=sim.episode(a.seed,48301,2,'pheromone',horizon=a.horizon,
         physical_seconds=True,live_limit=48,predators=4,rare=False,
-        prey_count=12,food_multiplier=6,
+        prey_count=12,food_multiplier=6,predator_energy_floor=a.energy_floor,
         predator_genome_transform=perturb if a.arm=='variant' else None)
     species=result['species']
     predators=[r for r in result['records'] if species[r['id']]=='predator']
@@ -58,7 +59,9 @@ def main():
                 ancestry=ancestry[r['id']][founder],born_s=r['born'],death_s=r['death'],
                 mature=reached_maturity(r),first_birth_s=first_birth_by_parent.get(r['id']),
                 alive_at_stop=r['alive']) for r in offspring])
-    summary=dict(genealogy_stages=stages,maturity_seconds=sim.m.MATURITY,seed=a.seed,arm=a.arm,seconds=result['seconds'],reason=result['reason'],
+    summary=dict(energy_floor=a.energy_floor,energy_topup=result['energy_topup'],
+        energy_topup_individuals=result['energy_topup_individuals'],energy_topup_ticks=result['energy_topup_ticks'],
+        blocked_births=result['blocked_births'],contacts=result['contacts'],genealogy_stages=stages,maturity_seconds=sim.m.MATURITY,seed=a.seed,arm=a.arm,seconds=result['seconds'],reason=result['reason'],
         spider_births=sum(species[b['child']]=='predator' for b in result['births']),
         spider_alive=sum(r['alive'] for r in predators),
         fly_alive=sum(r['alive'] for r in result['records'] if species[r['id']]=='prey'),
