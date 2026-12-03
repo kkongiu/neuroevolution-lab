@@ -74,7 +74,7 @@ PREDATOR_CAP=85.
 def predation_debit(predator_energy,prey_energy):
     return max(0.,min(6.*DT,prey_energy,(PREDATOR_CAP-predator_energy)/.75))
 
-def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None,founder_override=None,live_limit=None,physical_seconds=False,observer=None,predators=0,rare=False,prey_count=2,food_multiplier=1,checkpoint=None,predator_genome_transform=None):
+def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None,founder_override=None,live_limit=None,physical_seconds=False,observer=None,predators=0,rare=False,prey_count=2,food_multiplier=1,checkpoint=None,predator_genome_transform=None,predator_energy_floor=False):
     if physical_seconds:
         ticks=round(horizon/DT)
         assert abs(ticks*DT-horizon)<1e-8
@@ -119,12 +119,30 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
     plan=tuple((t*interval//10,p,q) for t,p,q in base if t*interval//10<ticks)
     food=[];cursor=0;births=[];deaths=[];trace=[];blocked_births=0;contacts=0
     end=0;reason='horizon';peak=len(agents);supplied=0;meals=0
+    energy_topup={}
+    topup_ticks=0
+    def topup(a,t):
+        nonlocal topup_ticks
+        if not predator_energy_floor:
+            return
+        k=a.individual.individual_id
+        body=a.w.body
+        if species[k]!='predator' or body.energy<=0 or body.integrity<=0 or t-a.born<m.MATURITY-1e-9:
+            return
+        floor=max(a.genes.threshold,m.MIN_RESERVE+a.genes.investment+m.OVERHEAD)+0.01
+        extra=max(0.,floor-body.energy)
+        if extra:
+            body.energy+=extra
+            energy_topup[k]=energy_topup.get(k,0.)+extra
+            topup_ticks+=1
     for tick in range(ticks):
         t=tick*DT;end=tick
         live=[a for _,a in sorted(agents.items()) if a.state(t).alive]
         if not live:reason='extinction';break
         while cursor<len(plan) and plan[cursor][0]==tick:
             food.extend([plan[cursor][1]]*food_multiplier);cursor+=1;supplied+=food_multiplier
+        if predator_energy_floor:
+            for a in live:topup(a,t)
         snapshot=tuple(a.state(t) for a in live)
         if tick%4==0:
             for a in live:
@@ -152,6 +170,7 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
         for a,st in zip(live,steps):
             k=a.individual.individual_id
             a.finish(old[k],st,k in hit)
+            if predator_energy_floor:topup(a,t+DT)
             if not a.state(t+DT).alive:
                 a.death=t+DT;deaths.append(dict(id=k,time=t+DT,energy=a.w.body.energy,
                     cause='injury' if a.w.body.integrity<=0 else 'energy_depletion'))
@@ -191,12 +210,12 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
         if reason=='safety_cap':break
     final_t=end*DT
     for a in agents.values():
-        residual=a.initial_energy-a.cost+a.gain-a.parent_debit+transfers[a.individual.individual_id]-a.w.body.energy
+        residual=a.initial_energy-a.cost+a.gain-a.parent_debit+transfers[a.individual.individual_id]+energy_topup.get(a.individual.individual_id,0.)-a.w.body.energy
         assert abs(residual)<1e-7, dict(id=a.individual.individual_id,residual=residual,initial=a.initial_energy,cost=a.cost,gain=a.gain,parent_debit=a.parent_debit,transfer=transfers[a.individual.individual_id],energy=a.w.body.energy)
     assert supplied==len(food)+meals==len(food)+sum(a.meals for a in agents.values())
     cost=sum(a.cost for a in agents.values());gain=sum(a.gain for a in agents.values())
     total=sum(a.w.body.energy for a in agents.values())
-    assert abs(initial-cost+gain-predation_loss-2*m.OVERHEAD*len(births)-total)<1e-6
+    assert abs(initial-cost+gain+sum(energy_topup.values())-predation_loss-2*m.OVERHEAD*len(births)-total)<1e-6
     if birth_transform is None and not rare:
         assert all(not e['event']['mutations'] for e in births)
     records=[dict(id=a.individual.individual_id,genome=a.individual.genome.fingerprint,
@@ -212,7 +231,7 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
         alive=sum(r['alive'] for r in records),offspring_fed=sum(r['meals']>0 for r in offspring),
         offspring_mature=len(mature),offspring_reproduced=len({p for e in births for p in e['parents'] if agents[p].individual.generation>0}),
         max_generation=max(r['generation'] for r in records),blocked_births=blocked_births,
-        contacts=contacts,supplied=supplied,meals=meals,cost=cost,gain=gain,energy=total)
+        contacts=contacts,energy_topup=sum(energy_topup.values()),energy_topup_individuals=len(energy_topup),energy_topup_ticks=topup_ticks,supplied=supplied,meals=meals,cost=cost,gain=gain,energy=total)
 
 def run():
     rows=[episode(s,e,i,m0) for s in SEEDS for e in CONTEXTS for i in INTERVALS for m0 in MODES]
