@@ -1,0 +1,86 @@
+name: R34F-A Survival versus Mating Gate
+on:
+  push:
+    branches: [r34f-genetic-competition]
+    paths: ['.github/workflows/r34f-a-energy-split.yml']
+  workflow_dispatch:
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [42201, 42206, 42209, 42214]
+        arm: [control, variant]
+        energy: [survival, mating-gate]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m py_compile neuroevolution/flyloop_r30a.py neuroevolution/flyloop_r33b.py neuroevolution/flyloop_r34f.py
+      - name: Verify mating-gate behavior in isolation
+        run: |
+          python - <<'PY'
+          from neuroevolution import flyloop_r30a as m
+          from dataclasses import replace
+          g=m.ReproductiveGenes(threshold=75.,cooldown=50.)
+          one,two=m.genetics.founders()[:2]
+          a=m.Organism(one,g,(0.,0.),50.,40.)
+          b=m.Organism(two,g,(0.6,0.),50.,40.)
+          assert not m.choices([a,b])
+          assert m.choices([a,b],use_gene_threshold=False)
+          pa,pb,child,_=m.reproduce(a,b,seed=1,index=0,use_gene_threshold=False)
+          assert pa.energy==pb.energy==35. and child.genes.threshold==75.
+          assert not m.choices([replace(a,energy=m.MIN_RESERVE),b],use_gene_threshold=False)
+          assert not m.choices([replace(a,refractory=1.),b],use_gene_threshold=False)
+          PY
+      - name: Run matched habitat and founder condition
+        env:
+          ENERGY_TREATMENT: ${{ matrix.energy }}
+        run: |
+          args=()
+          if [[ "$ENERGY_TREATMENT" == survival ]]; then args=(--survival-floor); else args=(--mating-gate-only); fi
+          python -m neuroevolution.flyloop_r34f --seed ${{ matrix.seed }} --arm ${{ matrix.arm }} --horizon 1800 "${args[@]}"
+      - name: Verify isolation and count first offspring outcomes
+        run: |
+          python - <<'PY'
+          import json, math
+          from pathlib import Path
+          row=json.loads(Path("result.json").read_text())
+          assert row["survival_floor"] != row["mating_gate_only"] and not row["energy_floor"]
+          if row["mating_gate_only"]:
+              assert row["energy_topup_ticks"] == 0 and row["energy_topup"] == 0
+          else:
+              assert row["threshold_bypass_births"] == 0
+          direct=sorted((r for r in row["genealogy_stages"]["P-0"]["individuals"] if "P-0" in r["parents"]),key=lambda r:(r["born_s"],r["id"]))
+          outcomes=dict(before_maturity=0,reproduced=0,died_after_maturity=0,alive_without_birth=0,censored=0)
+          for r in direct[:3]:
+              mature=r["born_s"]+row["maturity_seconds"]
+              deadline=mature+120
+              death,first=r["death_s"],r["first_birth_s"]
+              if death is not None and death < mature-1e-8:
+                  outcomes["before_maturity"]+=1
+              elif first is not None and first <= deadline+1e-8:
+                  outcomes["reproduced"]+=1
+              elif death is not None and death <= deadline+1e-8:
+                  outcomes["died_after_maturity"]+=1
+              elif row["seconds"]+1e-8 >= deadline:
+                  outcomes["alive_without_birth"]+=1
+              else:
+                  outcomes["censored"]+=1
+          assert sum(outcomes.values())==min(3,len(direct))
+          keys=("seed","arm","survival_floor","mating_gate_only","threshold_bypass_births","seconds","reason","energy_topup","energy_topup_individuals","energy_topup_ticks","blocked_births","contacts","spider_births","spider_alive")
+          summary={k:row[k] for k in keys}
+          summary.update(direct_births=len(direct),direct_reproduced_total=sum(r["first_birth_s"] is not None for r in direct),cohort=outcomes)
+          Path("energy-summary.json").write_text(json.dumps(summary,indent=2))
+          print("R34F_ENERGY_SPLIT "+json.dumps(summary),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r34f-energy-split-${{ matrix.seed }}-${{ matrix.arm }}-${{ matrix.energy }}
+          path: |
+            result.json
+            energy-summary.json
+          retention-days: 14
