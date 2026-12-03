@@ -1,0 +1,84 @@
+name: R34F-A Reproduction Budget Sensitivity
+on:
+  push:
+    branches: [r34f-genetic-competition]
+    paths: ['.github/workflows/r34f-a-energy-sensitivity.yml']
+  workflow_dispatch:
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [42201, 42206, 42209, 42214]
+        arm: [control, variant]
+        budget: [cost, reserve]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m py_compile neuroevolution/flyloop_r30a.py neuroevolution/flyloop_r33b.py neuroevolution/flyloop_r34f.py
+      - name: Verify contact budget and energy transfer in isolation
+        run: |
+          python - <<'PY'
+          from neuroevolution import flyloop_r30a as m
+          from dataclasses import replace
+          g=m.ReproductiveGenes(threshold=75.,cooldown=50.)
+          one,two=m.genetics.founders()[:2]
+          a=m.Organism(one,g,(0.,0.),29.,40.)
+          b=m.Organism(two,g,(0.6,0.),29.,40.)
+          assert not m.choices([a,b],use_gene_threshold=False)
+          for kwargs,after in [(dict(overhead=2.),15.),(dict(reserve=12.),14.)]:
+              assert m.choices([a,b],use_gene_threshold=False,**kwargs)
+              assert not m.choices([a,b],**kwargs)
+              assert not m.choices([replace(a,refractory=1.),b],use_gene_threshold=False,**kwargs)
+              assert not m.choices([replace(a,position=(5.,0.)),b],use_gene_threshold=False,**kwargs)
+              pa,pb,child,_=m.reproduce(a,b,seed=1,index=0,use_gene_threshold=False,**kwargs)
+              assert pa.energy==pb.energy==after and child.energy==24. and child.genes.threshold==75.
+          PY
+      - name: Run matched habitat and founder condition
+        env:
+          REPRO_BUDGET: ${{ matrix.budget }}
+        run: |
+          python -m neuroevolution.flyloop_r34f --seed ${{ matrix.seed }} --arm ${{ matrix.arm }} --horizon 1800 --mating-gate-only --reproduction-budget "$REPRO_BUDGET"
+      - name: Verify isolation and count first offspring outcomes
+        run: |
+          python - <<'PY'
+          import json, math
+          from pathlib import Path
+          row=json.loads(Path("result.json").read_text())
+          assert row["mating_gate_only"] and not row["energy_floor"] and not row["survival_floor"]
+          assert row["energy_topup_ticks"] == row["energy_topup"] == 0
+          assert (row["reproduction_cost"],row["reproduction_reserve"])=={"cost":(2.,15.),"reserve":(3.,12.)}[row["reproduction_budget"]]
+          direct=sorted((r for r in row["genealogy_stages"]["P-0"]["individuals"] if "P-0" in r["parents"]),key=lambda r:(r["born_s"],r["id"]))
+          outcomes=dict(before_maturity=0,reproduced=0,died_after_maturity=0,alive_without_birth=0,censored=0)
+          for r in direct[:3]:
+              mature=r["born_s"]+row["maturity_seconds"]
+              deadline=mature+120
+              death,first=r["death_s"],r["first_birth_s"]
+              if death is not None and death < mature-1e-8:
+                  outcomes["before_maturity"]+=1
+              elif first is not None and first <= deadline+1e-8:
+                  outcomes["reproduced"]+=1
+              elif death is not None and death <= deadline+1e-8:
+                  outcomes["died_after_maturity"]+=1
+              elif row["seconds"]+1e-8 >= deadline:
+                  outcomes["alive_without_birth"]+=1
+              else:
+                  outcomes["censored"]+=1
+          assert sum(outcomes.values())==min(3,len(direct))
+          keys=("seed","arm","reproduction_budget","reproduction_cost","reproduction_reserve","relaxed_budget_births","survival_floor","mating_gate_only","threshold_bypass_births","seconds","reason","energy_topup","energy_topup_individuals","energy_topup_ticks","blocked_births","contacts","spider_births","spider_alive")
+          summary={k:row[k] for k in keys}
+          summary.update(direct_births=len(direct),direct_reproduced_total=sum(r["first_birth_s"] is not None for r in direct),cohort=outcomes)
+          Path("energy-summary.json").write_text(json.dumps(summary,indent=2))
+          print("R34F_BUDGET_SENSITIVITY "+json.dumps(summary),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r34f-budget-sensitivity-${{ matrix.seed }}-${{ matrix.arm }}-${{ matrix.budget }}
+          path: |
+            result.json
+            energy-summary.json
+          retention-days: 14
