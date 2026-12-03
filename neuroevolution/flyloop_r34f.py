@@ -22,12 +22,13 @@ def main():
         if species[child]!='predator':continue
         parents=birth['parents']
         ancestry[child]={f'P-{i}':sum(ancestry[parent].get(f'P-{i}',0) for parent in parents)/2 for i in range(4)}
+    # Unrelated founders have sparse ancestry maps: a missing share is zero.
     lineage={}
     for i in range(4):
         founder=f'P-{i}'
         lineage[founder]=dict(
-            descendants=sum(ancestry[r['id']][founder] for r in predators if r['id']!=founder),
-            alive_descendants=sum(ancestry[r['id']][founder] for r in predators if r['id']!=founder and r['alive']),
+            descendants=sum(ancestry[r['id']].get(founder, 0.0) for r in predators if r['id']!=founder),
+            alive_descendants=sum(ancestry[r['id']].get(founder, 0.0) for r in predators if r['id']!=founder and r['alive']),
             founder_alive=next(r['alive'] for r in predators if r['id']==founder))
     summary=dict(seed=a.seed,arm=a.arm,seconds=result['seconds'],reason=result['reason'],
         spider_births=sum(species[b['child']]=='predator' for b in result['births']),
