@@ -1,0 +1,78 @@
+name: R34F-A Long Horizon
+on:
+  push:
+    branches: [r34f-genetic-competition]
+    paths: ['.github/workflows/r34f-a-long.yml']
+  workflow_dispatch:
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        # Primary metric (variant minus control): lineage['P-0']['alive_descendants'].
+        # Secondary metrics: spider_births, spider_alive, fly_alive.
+        seed: [42201, 42202, 42203, 42204, 42205, 42206, 42207, 42208, 42209, 42210, 42211, 42212, 42213, 42214, 42215, 42216]
+        arm: [control, variant]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run matched competition
+        run: python -m neuroevolution.flyloop_r34f --seed ${{ matrix.seed }} --arm ${{ matrix.arm }} --horizon 1800
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r34f-long-${{ matrix.seed }}-${{ matrix.arm }}
+          path: result.json
+          retention-days: 14
+  summarize:
+    runs-on: ubuntu-latest
+    needs: compare
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: r34f-long-*
+          path: paired-results
+      - name: Summarize matched pairs
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          seeds = range(42201, 42217)
+          expected = {(seed, arm) for seed in seeds for arm in ("control", "variant")}
+          files = sorted(Path("paired-results").glob("*/result.json"))
+          data = [json.loads(p.read_text()) for p in files]
+          rows = {(r["seed"], r["arm"]): r for r in data}
+          assert len(data) == 32 and set(rows) == expected
+          def score(row):
+              return row["lineage"]["P-0"]["alive_descendants"]
+          pairs = []
+          metrics = ("spider_births", "spider_alive", "fly_alive")
+          for seed in seeds:
+              c, v = rows[seed, "control"], rows[seed, "variant"]
+              pairs.append(dict(seed=seed, control=score(c), variant=score(v),
+                                delta=score(v)-score(c), seconds=[c["seconds"], v["seconds"]],
+                                reasons=[c["reason"], v["reason"]],
+                                secondary={k:[c[k],v[k]] for k in metrics}))
+          summary = dict(pairs=pairs, mean_control=sum(p["control"] for p in pairs)/16,
+                         mean_variant=sum(p["variant"] for p in pairs)/16,
+                         mean_delta=sum(p["delta"] for p in pairs)/16,
+                         wins=sum(p["delta"]>0 for p in pairs),
+                         ties=sum(p["delta"]==0 for p in pairs),
+                         losses=sum(p["delta"]<0 for p in pairs),
+                         secondary={k:[sum(p["secondary"][k][i] for p in pairs)
+                                       for i in range(2)] for k in metrics})
+          Path("paired-summary.json").write_text(json.dumps(summary, indent=2))
+          print("R34F_LONG_SUMMARY " + json.dumps(summary), flush=True)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+              print("### Founder P-0: living descendant contribution", file=out)
+              print(f"Mean paired difference: {summary['mean_delta']:+.4f}; "
+                    f"wins/ties/losses: {summary['wins']}/{summary['ties']}/{summary['losses']}", file=out)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r34f-long-summary
+          path: paired-summary.json
+          retention-days: 14
