@@ -17,9 +17,18 @@ def main():
     species=result['species']
     predators=[r for r in result['records'] if species[r['id']]=='predator']
     ancestry={f'P-{i}':{f'P-{i}':1.0} for i in range(4)}
-    for birth in result['births']:
+    spider_births=[b for b in result['births'] if species[b['child']]=='predator']
+    first_birth_by_parent={}
+    for birth in spider_births:
+        for parent in birth['parents']:
+            first_birth_by_parent.setdefault(parent,birth['time'])
+    horizon_end=result['seconds']
+    def age_at_exit(r):
+        return (r['death'] if r['death'] is not None else horizon_end)-r['born']
+    def reached_maturity(r):
+        return age_at_exit(r)>=sim.m.MATURITY-1e-9
+    for birth in spider_births:
         child=birth['child']
-        if species[child]!='predator':continue
         parents=birth['parents']
         ancestry[child]={f'P-{i}':sum(ancestry[parent].get(f'P-{i}',0) for parent in parents)/2 for i in range(4)}
     # Unrelated founders have sparse ancestry maps: a missing share is zero.
@@ -30,7 +39,26 @@ def main():
             descendants=sum(ancestry[r['id']].get(founder, 0.0) for r in predators if r['id']!=founder),
             alive_descendants=sum(ancestry[r['id']].get(founder, 0.0) for r in predators if r['id']!=founder and r['alive']),
             founder_alive=next(r['alive'] for r in predators if r['id']==founder))
-    summary=dict(seed=a.seed,arm=a.arm,seconds=result['seconds'],reason=result['reason'],
+    stages={}
+    for founder in ancestry.keys() & {'P-0','P-1','P-2','P-3'}:
+        founder_record=next(r for r in predators if r['id']==founder)
+        offspring=[r for r in predators if r['id']!=founder and ancestry[r['id']].get(founder,0.0)>0]
+        maturity_mass=sum(ancestry[r['id']][founder] for r in offspring if reached_maturity(r))
+        reproduced_mass=sum(ancestry[r['id']][founder] for r in offspring if r['id'] in first_birth_by_parent)
+        assert 0<=reproduced_mass<=maturity_mass<=lineage[founder]['descendants']
+        stages[founder]=dict(
+            founder_death_s=founder_record['death'],
+            founder_first_birth_s=first_birth_by_parent.get(founder),
+            direct_births=sum(founder in b['parents'] for b in spider_births),
+            born_mass=lineage[founder]['descendants'],
+            mature_mass=maturity_mass,
+            reproduced_mass=reproduced_mass,
+            alive_mass=lineage[founder]['alive_descendants'],
+            individuals=[dict(id=r['id'],generation=r['generation'],parents=r['parents'],
+                ancestry=ancestry[r['id']][founder],born_s=r['born'],death_s=r['death'],
+                mature=reached_maturity(r),first_birth_s=first_birth_by_parent.get(r['id']),
+                alive_at_stop=r['alive']) for r in offspring])
+    summary=dict(genealogy_stages=stages,maturity_seconds=sim.m.MATURITY,seed=a.seed,arm=a.arm,seconds=result['seconds'],reason=result['reason'],
         spider_births=sum(species[b['child']]=='predator' for b in result['births']),
         spider_alive=sum(r['alive'] for r in predators),
         fly_alive=sum(r['alive'] for r in result['records'] if species[r['id']]=='prey'),
