@@ -13,11 +13,17 @@ def main():
     modes.add_argument('--energy-floor',action='store_true')
     modes.add_argument('--survival-floor',action='store_true')
     modes.add_argument('--mating-gate-only',action='store_true')
+    p.add_argument('--reproduction-budget',choices=['default','cost','reserve'],default='default')
     a=p.parse_args()
+    if a.reproduction_budget!='default' and not a.mating_gate_only:
+        p.error('sensitivity uses a common contact-gate bypass')
+    cost=2. if a.reproduction_budget=='cost' else sim.m.OVERHEAD
+    reserve=12. if a.reproduction_budget=='reserve' else sim.m.MIN_RESERVE
     result=sim.episode(a.seed,48301,2,'pheromone',horizon=a.horizon,
         physical_seconds=True,live_limit=48,predators=4,rare=False,
         prey_count=12,food_multiplier=6,predator_energy_floor=a.energy_floor,
         predator_survival_floor=a.survival_floor,predator_mating_gate_only=a.mating_gate_only,
+        predator_reproduction_cost=cost,predator_reproduction_reserve=reserve,
         predator_genome_transform=perturb if a.arm=='variant' else None)
     species=result['species']
     predators=[r for r in result['records'] if species[r['id']]=='predator']
@@ -64,7 +70,8 @@ def main():
                 mature=reached_maturity(r),first_birth_s=first_birth_by_parent.get(r['id']),
                 alive_at_stop=r['alive']) for r in offspring])
     summary=dict(energy_floor=a.energy_floor,survival_floor=a.survival_floor,mating_gate_only=a.mating_gate_only,
-        threshold_bypass_births=result['threshold_bypass_births'],energy_topup=result['energy_topup'],
+        reproduction_budget=a.reproduction_budget,reproduction_cost=cost,reproduction_reserve=reserve,
+        relaxed_budget_births=result['relaxed_budget_births'],threshold_bypass_births=result['threshold_bypass_births'],energy_topup=result['energy_topup'],
         energy_topup_individuals=result['energy_topup_individuals'],energy_topup_ticks=result['energy_topup_ticks'],
         blocked_births=result['blocked_births'],contacts=result['contacts'],genealogy_stages=stages,maturity_seconds=sim.m.MATURITY,seed=a.seed,arm=a.arm,seconds=result['seconds'],reason=result['reason'],
         spider_births=sum(species[b['child']]=='predator' for b in result['births']),
