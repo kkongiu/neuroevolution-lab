@@ -1,0 +1,72 @@
+name: R34F-A Adult Energy Diagnostic
+on:
+  push:
+    branches: [r34f-genetic-competition]
+    paths: ['.github/workflows/r34f-a-energy.yml']
+  workflow_dispatch:
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [42201, 42206, 42209, 42214]
+        arm: [control, variant]
+        energy: [natural, floor]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m py_compile neuroevolution/flyloop_r33b.py neuroevolution/flyloop_r34f.py
+      - name: Run matched habitat and founder condition
+        env:
+          ENERGY_TREATMENT: ${{ matrix.energy }}
+        run: |
+          args=()
+          if [[ "$ENERGY_TREATMENT" == floor ]]; then args=(--energy-floor); fi
+          python -m neuroevolution.flyloop_r34f --seed ${{ matrix.seed }} --arm ${{ matrix.arm }} --horizon 1800 "${args[@]}"
+      - name: Verify unchanged natural arm and count first offspring outcomes
+        run: |
+          python - <<'PY'
+          import json, math
+          from pathlib import Path
+          baselines={"42201/control":[1800,7,0.5,0],"42201/variant":[1800,14,0.5,0],"42206/variant":[1800,38,25.75,1.25],"42214/variant":[1800,4,0.75,0],"42206/control":[359.1,4,1,0],"42214/control":[1800,5,1,0.5],"42209/variant":[1800,4,0.5,0],"42209/control":[1800,33,10.5,0.5]}
+          row=json.loads(Path("result.json").read_text())
+          p0=row["lineage"]["P-0"]
+          if not row["energy_floor"]:
+              assert row["energy_topup_ticks"] == 0 and row["energy_topup"] == 0
+              actual=[row["seconds"],row["spider_births"],p0["descendants"],p0["alive_descendants"]]
+              expected=baselines[f"{row['seed']}/{row['arm']}"]
+              assert all(math.isclose(a,b,abs_tol=1e-8,rel_tol=0) for a,b in zip(actual,expected)), (actual,expected)
+          direct=sorted((r for r in row["genealogy_stages"]["P-0"]["individuals"] if "P-0" in r["parents"]),key=lambda r:(r["born_s"],r["id"]))
+          outcomes=dict(before_maturity=0,reproduced=0,died_after_maturity=0,alive_without_birth=0,censored=0)
+          for r in direct[:3]:
+              mature=r["born_s"]+row["maturity_seconds"]
+              deadline=mature+120
+              death,first=r["death_s"],r["first_birth_s"]
+              if death is not None and death < mature-1e-8:
+                  outcomes["before_maturity"]+=1
+              elif first is not None and first <= deadline+1e-8:
+                  outcomes["reproduced"]+=1
+              elif death is not None and death <= deadline+1e-8:
+                  outcomes["died_after_maturity"]+=1
+              elif row["seconds"]+1e-8 >= deadline:
+                  outcomes["alive_without_birth"]+=1
+              else:
+                  outcomes["censored"]+=1
+          assert sum(outcomes.values())==min(3,len(direct))
+          keys=("seed","arm","energy_floor","seconds","reason","energy_topup","energy_topup_individuals","energy_topup_ticks","blocked_births","contacts","spider_births","spider_alive")
+          summary={k:row[k] for k in keys}
+          summary.update(direct_births=len(direct),direct_reproduced_total=sum(r["first_birth_s"] is not None for r in direct),cohort=outcomes)
+          Path("energy-summary.json").write_text(json.dumps(summary,indent=2))
+          print("R34F_ENERGY "+json.dumps(summary),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r34f-energy-${{ matrix.seed }}-${{ matrix.arm }}-${{ matrix.energy }}
+          path: |
+            result.json
+            energy-summary.json
+          retention-days: 14
