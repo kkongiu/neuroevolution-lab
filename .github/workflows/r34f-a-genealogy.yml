@@ -1,0 +1,44 @@
+name: R34F-A Genealogy Diagnostics
+on:
+  push:
+    branches: [r34f-genetic-competition]
+    paths: ['.github/workflows/r34f-a-genealogy.yml']
+  workflow_dispatch:
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        # Diagnostic selection, not an independent replication: three discordant seeds and one tie.
+        seed: [42201, 42206, 42209, 42214]
+        arm: [control, variant]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m py_compile neuroevolution/flyloop_r34f.py
+      - name: Replay without changing simulation settings
+        run: python -m neuroevolution.flyloop_r34f --seed ${{ matrix.seed }} --arm ${{ matrix.arm }} --horizon 1800
+      - name: Verify identical baseline and export stages
+        run: |
+          python - <<'PY'
+          import json, math
+          from pathlib import Path
+          expected = {"42201/control":[1800,7,0.5,0],"42201/variant":[1800,14,0.5,0],"42206/variant":[1800,38,25.75,1.25],"42214/variant":[1800,4,0.75,0],"42206/control":[359.1,4,1,0],"42214/control":[1800,5,1,0.5],"42209/variant":[1800,4,0.5,0],"42209/control":[1800,33,10.5,0.5]}
+          row = json.loads(Path("result.json").read_text())
+          p0 = row["lineage"]["P-0"]
+          key = f"{row['seed']}/{row['arm']}"
+          actual = [row["seconds"], row["spider_births"], p0["descendants"], p0["alive_descendants"]]
+          assert all(math.isclose(a, b, rel_tol=0, abs_tol=1e-8) for a,b in zip(actual,expected[key])), (actual,expected[key])
+          stages = row["genealogy_stages"]["P-0"]
+          compact = {k:v for k,v in stages.items() if k != "individuals"}
+          print("R34F_GENEALOGY " + json.dumps(dict(seed=row["seed"],arm=row["arm"],seconds=row["seconds"],reason=row["reason"],**compact)))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r34f-genealogy-${{ matrix.seed }}-${{ matrix.arm }}
+          path: result.json
+          retention-days: 14
