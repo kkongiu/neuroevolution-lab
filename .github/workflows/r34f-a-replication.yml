@@ -1,0 +1,29 @@
+name: R34F-A Paired Replication
+on:
+  push:
+    branches: [r34f-genetic-competition]
+    paths: ['.github/workflows/r34f-a-replication.yml']
+  workflow_dispatch:
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        # Primary metric (variant minus control): lineage['P-0']['alive_descendants'].
+        # Secondary metrics: spider_births, spider_alive, fly_alive.
+        seed: [42201, 42202, 42203, 42204, 42205, 42206, 42207, 42208, 42209, 42210, 42211, 42212, 42213, 42214, 42215, 42216]
+        arm: [control, variant]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run matched competition
+        run: python -m neuroevolution.flyloop_r34f --seed ${{ matrix.seed }} --arm ${{ matrix.arm }} --horizon 300
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r34f-rep-${{ matrix.seed }}-${{ matrix.arm }}
+          path: result.json
+          retention-days: 14
