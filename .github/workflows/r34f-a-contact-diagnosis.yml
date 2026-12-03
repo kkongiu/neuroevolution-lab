@@ -1,0 +1,124 @@
+name: R34F-A Matched Contact Diagnosis
+on:
+  push:
+    branches: [r34f-genetic-competition]
+    paths: ['.github/workflows/r34f-a-contact-diagnosis.yml']
+  workflow_dispatch:
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario:
+          - {seed: 42201, arm: control}
+          - {seed: 42201, arm: variant}
+          - {seed: 42209, arm: control}
+        budget: [default, cost]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Replay without changing model decisions
+        env:
+          SEED: ${{ matrix.scenario.seed }}
+          ARM: ${{ matrix.scenario.arm }}
+          BUDGET: ${{ matrix.budget }}
+        run: |
+          python - <<'PY'
+          import json,math,os,sys
+          from collections import Counter
+          from pathlib import Path
+          from neuroevolution import flyloop_r34f as run
+          sim=run.sim
+          m=sim.m
+          selected={}
+          counts={}
+          maximum={}
+          original_init=sim.Agent.__init__
+          original_choices=m.choices
+          original_placement=sim.placement
+          def track_init(self,individual,*args,**kwargs):
+              original_init(self,individual,*args,**kwargs)
+              if 'P-0' in individual.parents and len(selected)<3:
+                  k=individual.individual_id
+                  selected[k]=self.born
+                  counts[k]=Counter()
+                  maximum[k]=0.
+          def track_choices(population,**kwargs):
+              pairs=original_choices(population,**kwargs)
+              if kwargs.get('use_gene_threshold',True):
+                  return pairs
+              reserve=kwargs.get('reserve',m.MIN_RESERVE)
+              cost=kwargs.get('overhead',m.OVERHEAD)
+              paired={i for pair in pairs for i in pair}
+              def ready(x):
+                  return x.age>=m.MATURITY and x.refractory==0
+              def has_budget(x):
+                  return x.energy>=reserve+x.genes.investment+cost
+              for a in population:
+                  if a.id not in selected or not m.MATURITY<=a.age<m.MATURITY+120:
+                      continue
+                  c=counts[a.id]
+                  c['alive_ticks']+=1
+                  maximum[a.id]=max(maximum[a.id],a.energy)
+                  near=[b for b in population if b.id!=a.id and math.dist(a.position,b.position)<=m.CONTACT]
+                  ready_near=[b for b in near if ready(b)]
+                  funded_near=[b for b in ready_near if has_budget(b)]
+                  c['contact_ticks']+=bool(near)
+                  c['ready_partner_ticks']+=bool(ready_near)
+                  c['funded_partner_ticks']+=bool(funded_near)
+                  c['self_energy_ready_ticks']+=has_budget(a)
+                  if not near: reason='no_contact'
+                  elif not ready(a): reason='own_cooldown'
+                  elif not has_budget(a): reason='own_energy'
+                  elif not ready_near: reason='partner_immature_or_cooldown'
+                  elif not funded_near: reason='partner_energy'
+                  elif not any(m.compatible(a,b,**kwargs) for b in funded_near): reason='signal'
+                  elif a.id not in paired: reason='not_mutual_choice'
+                  else: reason='mutual_choice'
+                  c[reason]+=1
+              return pairs
+          def track_placement(child,a,b,live):
+              res=original_placement(child,a,b,live)
+              for o in (a,b):
+                  if o.id in counts and m.MATURITY<=o.age<m.MATURITY+120:
+                      counts[o.id]['placement_ok' if res is not None else 'placement_blocked']+=1
+              return res
+          sim.Agent.__init__=track_init
+          m.choices=track_choices
+          sim.placement=track_placement
+          seed=int(os.environ['SEED'])
+          arm=os.environ['ARM']
+          budget=os.environ['BUDGET']
+          sys.argv=['diagnose','--seed',str(seed),'--arm',arm,'--horizon','1800','--mating-gate-only','--reproduction-budget',budget]
+          run.main()
+          row=json.loads(Path('result.json').read_text())
+          assert row['energy_topup_ticks']==0 and row['energy_topup']==0
+          direct=sorted((r for r in row['genealogy_stages']['P-0']['individuals'] if 'P-0' in r['parents']),key=lambda r:(r['born_s'],r['id']))[:3]
+          assert set(selected)=={c['id'] for c in direct}
+          states=[]
+          for x in direct:
+              k=x['id']
+              mature=x['born_s']+m.MATURITY
+              first=x['first_birth_s']
+              death=x['death_s']
+              states.append(dict(id=k,born=x['born_s'],first_birth=first,death=death,peak_energy=maximum[k],
+                  reproduced_in_window=first is not None and mature-1e-8<=first<=mature+120+1e-8,counters=dict(counts[k])))
+          expected={(42201,'control','default'):(5,0),(42201,'control','cost'):(41,1),
+                    (42201,'variant','default'):(4,0),(42201,'variant','cost'):(6,1),
+                    (42209,'control','default'):(12,1),(42209,'control','cost'):(9,0)}
+          assert (row['spider_births'],sum(x['reproduced_in_window'] for x in states))==expected[seed,arm,budget]
+          summary=dict(seed=seed,arm=arm,budget=budget,tick_seconds=sim.DT,children=states,spider_births=row['spider_births'])
+          print('R34F_CONTACT_DIAG '+json.dumps(summary),flush=True)
+          Path('contact-diagnosis.json').write_text(json.dumps(summary,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r34f-contact-${{ matrix.scenario.seed }}-${{ matrix.scenario.arm }}-${{ matrix.budget }}
+          path: |
+            contact-diagnosis.json
+            result.json
+          retention-days: 14
