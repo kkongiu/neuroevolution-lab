@@ -46,12 +46,13 @@ class Organism:
         return dict(individual=self.individual.record(),genes=asdict(self.genes),
             position=self.position,energy=self.energy,age=self.age,refractory=self.refractory,integrity=self.integrity)
 
-def available(o):
+def available(o, *, use_gene_threshold=True):
+    threshold=o.genes.threshold if use_gene_threshold else 0.
     return (o.alive and o.age>=MATURITY and o.refractory==0 and
-        o.energy>=max(o.genes.threshold,MIN_RESERVE+o.genes.investment+OVERHEAD))
+        o.energy>=max(threshold,MIN_RESERVE+o.genes.investment+OVERHEAD))
 
-def signal(receiver,emitter):
-    if receiver.id==emitter.id or not receiver.alive or not available(emitter):return 0.
+def signal(receiver,emitter, *, use_gene_threshold=True):
+    if receiver.id==emitter.id or not receiver.alive or not available(emitter,use_gene_threshold=use_gene_threshold):return 0.
     return min(1.,receiver.genes.sensitivity*emitter.genes.emission*
                max(0.,1.-math.dist(receiver.position,emitter.position)/RANGE))
 
@@ -65,25 +66,25 @@ def sectors(receiver,others,heading,angles):
         out.append(max((signal(probe,o) for o in others),default=0.))
     return tuple(out)
 
-def compatible(a,b):
-    return (a.id!=b.id and available(a) and available(b) and
+def compatible(a,b, *, use_gene_threshold=True):
+    return (a.id!=b.id and available(a,use_gene_threshold=use_gene_threshold) and available(b,use_gene_threshold=use_gene_threshold) and
         math.dist(a.position,b.position)<=CONTACT and
-        min(signal(a,b),signal(b,a))>=SIGNAL_MIN)
+        min(signal(a,b,use_gene_threshold=use_gene_threshold),signal(b,a,use_gene_threshold=use_gene_threshold))>=SIGNAL_MIN)
 
-def choices(population):
+def choices(population, *, use_gene_threshold=True):
     """Local preference by sensed signal, then distance; stable id only resolves exact ties.
     Accept only mutual first choice; no external fitness score or forced pairing."""
     if len({o.id for o in population})!=len(population):raise ValueError('duplicate id')
     preferred={}
     for a in population:
-        options=[b for b in population if compatible(a,b)]
+        options=[b for b in population if compatible(a,b,use_gene_threshold=use_gene_threshold)]
         if options:
-            b=min(options,key=lambda b:(-signal(a,b),math.dist(a.position,b.position),b.id))
+            b=min(options,key=lambda b:(-signal(a,b,use_gene_threshold=use_gene_threshold),math.dist(a.position,b.position),b.id))
             preferred[a.id]=b.id
     return tuple(sorted((a,b) for a,b in preferred.items() if a<b and preferred.get(b)==a))
 
-def reproduce(a,b,seed,index):
-    if not compatible(a,b):raise ValueError('incompatible pair')
+def reproduce(a,b,seed,index, *, use_gene_threshold=True):
+    if not compatible(a,b,use_gene_threshold=use_gene_threshold):raise ValueError('incompatible pair')
     a,b=sorted((a,b),key=lambda o:o.id)
     generation=max(a.individual.generation,b.individual.generation)+1
     child,event=genetics.birth(a.individual,b.individual,generation=generation,
