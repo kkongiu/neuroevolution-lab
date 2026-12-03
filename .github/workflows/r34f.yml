@@ -2,7 +2,7 @@ name: R34F-A Genetic Competition
 on:
   push:
     branches: [r34f-genetic-competition]
-    paths: ['.github/workflows/r34f.yml']
+    paths: ['.github/workflows/r34f.yml', 'neuroevolution/flyloop_r34f.py']
   workflow_dispatch:
 jobs:
   compare:
