@@ -74,7 +74,7 @@ PREDATOR_CAP=85.
 def predation_debit(predator_energy,prey_energy):
     return max(0.,min(6.*DT,prey_energy,(PREDATOR_CAP-predator_energy)/.75))
 
-def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None,founder_override=None,live_limit=None,physical_seconds=False,observer=None,predators=0,rare=False,prey_count=2,food_multiplier=1,checkpoint=None,predator_genome_transform=None,predator_energy_floor=False):
+def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None,founder_override=None,live_limit=None,physical_seconds=False,observer=None,predators=0,rare=False,prey_count=2,food_multiplier=1,checkpoint=None,predator_genome_transform=None,predator_energy_floor=False,predator_survival_floor=False,predator_mating_gate_only=False):
     if physical_seconds:
         ticks=round(horizon/DT)
         assert abs(ticks*DT-horizon)<1e-8
@@ -121,15 +121,16 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
     end=0;reason='horizon';peak=len(agents);supplied=0;meals=0
     energy_topup={}
     topup_ticks=0
+    threshold_bypass_births=0
     def topup(a,t):
         nonlocal topup_ticks
-        if not predator_energy_floor:
+        if not (predator_energy_floor or predator_survival_floor):
             return
         k=a.individual.individual_id
         body=a.w.body
-        if species[k]!='predator' or body.energy<=0 or body.integrity<=0 or t-a.born<m.MATURITY-1e-9:
+        if species[k]!='predator' or (body.energy<=0 and not predator_survival_floor) or body.integrity<=0 or t-a.born<m.MATURITY-1e-9:
             return
-        floor=max(a.genes.threshold,m.MIN_RESERVE+a.genes.investment+m.OVERHEAD)+0.01
+        floor=(m.MIN_RESERVE if predator_survival_floor else max(a.genes.threshold,m.MIN_RESERVE+a.genes.investment+m.OVERHEAD)+0.01)
         extra=max(0.,floor-body.energy)
         if extra:
             body.energy+=extra
@@ -141,7 +142,7 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
         if not live:reason='extinction';break
         while cursor<len(plan) and plan[cursor][0]==tick:
             food.extend([plan[cursor][1]]*food_multiplier);cursor+=1;supplied+=food_multiplier
-        if predator_energy_floor:
+        if predator_energy_floor or predator_survival_floor:
             for a in live:topup(a,t)
         snapshot=tuple(a.state(t) for a in live)
         if tick%4==0:
@@ -170,21 +171,28 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
         for a,st in zip(live,steps):
             k=a.individual.individual_id
             a.finish(old[k],st,k in hit)
-            if predator_energy_floor:topup(a,t+DT)
+            if predator_energy_floor or predator_survival_floor:topup(a,t+DT)
             if not a.state(t+DT).alive:
                 a.death=t+DT;deaths.append(dict(id=k,time=t+DT,energy=a.w.body.energy,
                     cause='injury' if a.w.body.integrity<=0 else 'energy_depletion'))
         end=tick+1;t=end*DT
         current=[a.state(t) for _,a in sorted(agents.items()) if a.state(t).alive]
         by_id={o.id:o for o in current}
-        pairs=[pair for sp in ("prey","predator") for pair in m.choices([o for o in current if species[o.id]==sp])]
+        # Gate-only does not alter movement, pre-contact cues, energy, or genes.
+        pairs=[pair for sp in ("prey","predator") for pair in m.choices(
+            [o for o in current if species[o.id]==sp],
+            use_gene_threshold=not (sp=="predator" and predator_mating_gate_only))]
+
         for ka,kb in pairs:
             a,b=by_id[ka],by_id[kb]
             if live_limit is None and len(agents)>=limit:reason='safety_cap';break
             if live_limit is not None and len(by_id)>=live_limit:blocked_births+=1;continue
-            pa,pb,c,event=m.reproduce(a,b,seed=env*100000+seed,index=len(births))
+            gate=not (species[ka]=='predator' and predator_mating_gate_only)
+            pa,pb,c,event=m.reproduce(a,b,seed=env*100000+seed,index=len(births),use_gene_threshold=gate)
             where=placement(c,a,b,list(by_id.values()))
             if where is None:blocked_births+=1;continue
+            if not gate and not (m.available(a) and m.available(b)):
+                threshold_bypass_births+=1
             pos,heading=where
             if birth_transform is not None:
                 c,event=birth_transform(a,b,c,event)
@@ -231,7 +239,7 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
         alive=sum(r['alive'] for r in records),offspring_fed=sum(r['meals']>0 for r in offspring),
         offspring_mature=len(mature),offspring_reproduced=len({p for e in births for p in e['parents'] if agents[p].individual.generation>0}),
         max_generation=max(r['generation'] for r in records),blocked_births=blocked_births,
-        contacts=contacts,energy_topup=sum(energy_topup.values()),energy_topup_individuals=len(energy_topup),energy_topup_ticks=topup_ticks,supplied=supplied,meals=meals,cost=cost,gain=gain,energy=total)
+        contacts=contacts,energy_topup=sum(energy_topup.values()),energy_topup_individuals=len(energy_topup),energy_topup_ticks=topup_ticks,threshold_bypass_births=threshold_bypass_births,supplied=supplied,meals=meals,cost=cost,gain=gain,energy=total)
 
 def run():
     rows=[episode(s,e,i,m0) for s in SEEDS for e in CONTEXTS for i in INTERVALS for m0 in MODES]
