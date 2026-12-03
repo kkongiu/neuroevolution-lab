@@ -54,8 +54,8 @@ def main():
     for founder in ancestry.keys() & {'P-0','P-1','P-2','P-3'}:
         founder_record=next(r for r in predators if r['id']==founder)
         offspring=[r for r in predators if r['id']!=founder and ancestry[r['id']].get(founder,0.0)>0]
-        maturity_mass=sum(ancestry[r['id']][founder] for r in offspring if reached_maturity(r))
-        reproduced_mass=sum(ancestry[r['id']][founder] for r in offspring if r['id'] in first_birth_by_parent)
+        maturity_mass=sum(ancestry[r['id']].get(founder,0.0) for r in offspring if reached_maturity(r))
+        reproduced_mass=sum(ancestry[r['id']].get(founder,0.0) for r in offspring if r['id'] in first_birth_by_parent)
         assert 0<=reproduced_mass<=maturity_mass<=lineage[founder]['descendants']
         stages[founder]=dict(
             founder_death_s=founder_record['death'],
@@ -66,7 +66,7 @@ def main():
             reproduced_mass=reproduced_mass,
             alive_mass=lineage[founder]['alive_descendants'],
             individuals=[dict(id=r['id'],generation=r['generation'],parents=r['parents'],
-                ancestry=ancestry[r['id']][founder],born_s=r['born'],death_s=r['death'],
+                ancestry=ancestry[r['id']].get(founder,0.0),born_s=r['born'],death_s=r['death'],
                 mature=reached_maturity(r),first_birth_s=first_birth_by_parent.get(r['id']),
                 alive_at_stop=r['alive']) for r in offspring])
     summary=dict(energy_floor=a.energy_floor,survival_floor=a.survival_floor,mating_gate_only=a.mating_gate_only,
