@@ -74,7 +74,7 @@ PREDATOR_CAP=85.
 def predation_debit(predator_energy,prey_energy):
     return max(0.,min(6.*DT,prey_energy,(PREDATOR_CAP-predator_energy)/.75))
 
-def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None,founder_override=None,live_limit=None,physical_seconds=False,observer=None,predators=0,rare=False,prey_count=2,food_multiplier=1,checkpoint=None,predator_genome_transform=None,predator_energy_floor=False,predator_survival_floor=False,predator_mating_gate_only=False):
+def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None,founder_override=None,live_limit=None,physical_seconds=False,observer=None,predators=0,rare=False,prey_count=2,food_multiplier=1,checkpoint=None,predator_genome_transform=None,predator_energy_floor=False,predator_survival_floor=False,predator_mating_gate_only=False,predator_reproduction_cost=m.OVERHEAD,predator_reproduction_reserve=m.MIN_RESERVE):
     if physical_seconds:
         ticks=round(horizon/DT)
         assert abs(ticks*DT-horizon)<1e-8
@@ -122,6 +122,8 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
     energy_topup={}
     topup_ticks=0
     threshold_bypass_births=0
+    relaxed_budget_births=0
+    predator_reproduction_births=0
     def topup(a,t):
         nonlocal topup_ticks
         if not (predator_energy_floor or predator_survival_floor):
@@ -178,21 +180,26 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
         end=tick+1;t=end*DT
         current=[a.state(t) for _,a in sorted(agents.items()) if a.state(t).alive]
         by_id={o.id:o for o in current}
-        # Gate-only does not alter movement, pre-contact cues, energy, or genes.
+        # Treatments alter only the contact decision and transaction; pre-contact cues are unchanged.
+        def budget(sp):
+            return dict(reserve=predator_reproduction_reserve,overhead=predator_reproduction_cost) if sp=='predator' else {}
         pairs=[pair for sp in ("prey","predator") for pair in m.choices(
             [o for o in current if species[o.id]==sp],
-            use_gene_threshold=not (sp=="predator" and predator_mating_gate_only))]
+            use_gene_threshold=not (sp=="predator" and predator_mating_gate_only),**budget(sp))]
 
         for ka,kb in pairs:
             a,b=by_id[ka],by_id[kb]
             if live_limit is None and len(agents)>=limit:reason='safety_cap';break
             if live_limit is not None and len(by_id)>=live_limit:blocked_births+=1;continue
             gate=not (species[ka]=='predator' and predator_mating_gate_only)
-            pa,pb,c,event=m.reproduce(a,b,seed=env*100000+seed,index=len(births),use_gene_threshold=gate)
+            pa,pb,c,event=m.reproduce(a,b,seed=env*100000+seed,index=len(births),use_gene_threshold=gate,**budget(species[ka]))
             where=placement(c,a,b,list(by_id.values()))
             if where is None:blocked_births+=1;continue
             if not gate and not (m.available(a) and m.available(b)):
                 threshold_bypass_births+=1
+            if species[ka]=='predator':
+                predator_reproduction_births+=1
+                if not m.compatible(a,b,use_gene_threshold=gate):relaxed_budget_births+=1
             pos,heading=where
             if birth_transform is not None:
                 c,event=birth_transform(a,b,c,event)
@@ -223,7 +230,8 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
     assert supplied==len(food)+meals==len(food)+sum(a.meals for a in agents.values())
     cost=sum(a.cost for a in agents.values());gain=sum(a.gain for a in agents.values())
     total=sum(a.w.body.energy for a in agents.values())
-    assert abs(initial-cost+gain+sum(energy_topup.values())-predation_loss-2*m.OVERHEAD*len(births)-total)<1e-6
+    transaction_loss=2*(m.OVERHEAD*(len(births)-predator_reproduction_births)+predator_reproduction_cost*predator_reproduction_births)
+    assert abs(initial-cost+gain+sum(energy_topup.values())-predation_loss-transaction_loss-total)<1e-6
     if birth_transform is None and not rare:
         assert all(not e['event']['mutations'] for e in births)
     records=[dict(id=a.individual.individual_id,genome=a.individual.genome.fingerprint,
@@ -239,7 +247,7 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
         alive=sum(r['alive'] for r in records),offspring_fed=sum(r['meals']>0 for r in offspring),
         offspring_mature=len(mature),offspring_reproduced=len({p for e in births for p in e['parents'] if agents[p].individual.generation>0}),
         max_generation=max(r['generation'] for r in records),blocked_births=blocked_births,
-        contacts=contacts,energy_topup=sum(energy_topup.values()),energy_topup_individuals=len(energy_topup),energy_topup_ticks=topup_ticks,threshold_bypass_births=threshold_bypass_births,supplied=supplied,meals=meals,cost=cost,gain=gain,energy=total)
+        contacts=contacts,energy_topup=sum(energy_topup.values()),energy_topup_individuals=len(energy_topup),energy_topup_ticks=topup_ticks,threshold_bypass_births=threshold_bypass_births,relaxed_budget_births=relaxed_budget_births,supplied=supplied,meals=meals,cost=cost,gain=gain,energy=total)
 
 def run():
     rows=[episode(s,e,i,m0) for s in SEEDS for e in CONTEXTS for i in INTERVALS for m0 in MODES]
