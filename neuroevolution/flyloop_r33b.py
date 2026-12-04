@@ -59,6 +59,16 @@ def placement(child,a,b,live):
             return p,angle
     return None
 
+def random_birth_position(rng,blocked,live,tries=80):
+    """Sample a free location independent of prey and food positions."""
+    offsets=((0.,0.),)+tuple((.3*math.cos(i*math.pi/4),.3*math.sin(i*math.pi/4)) for i in range(8))
+    for _ in range(tries):
+        p=(rng.uniform(.3,21.7),rng.uniform(.3,21.7))
+        if any(blocked(p[0]+x,p[1]+y) for x,y in offsets):continue
+        if any(math.dist(p,o.position)<.6-1e-10 for o in live):continue
+        return p
+    return None
+
 def feed(agents,food,t):
     fed=set();meals=0
     for p in list(food):
@@ -80,12 +90,16 @@ def food_pulse_sites(origin, sites, units, layout):
         raise ValueError('Distributed layout requires five units and four known sources')
     return (origin,origin)+tuple(p for p in sites if p!=origin)
 
-def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None,founder_override=None,live_limit=None,physical_seconds=False,observer=None,predators=0,rare=False,prey_count=2,food_multiplier=1,checkpoint=None,predator_genome_transform=None,predator_energy_floor=False,predator_survival_floor=False,predator_mating_gate_only=False,predator_reproduction_cost=m.OVERHEAD,predator_reproduction_reserve=m.MIN_RESERVE,food_layout='clustered', initial_predator=None, hunt_observer=None):
+def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None,founder_override=None,live_limit=None,physical_seconds=False,observer=None,predators=0,rare=False,prey_count=2,food_multiplier=1,checkpoint=None,predator_genome_transform=None,predator_energy_floor=False,predator_survival_floor=False,predator_mating_gate_only=False,predator_reproduction_cost=m.OVERHEAD,predator_reproduction_reserve=m.MIN_RESERVE,food_layout='clustered', initial_predator=None, hunt_observer=None, random_birth_species=()):
     if physical_seconds:
         ticks=round(horizon/DT)
         assert abs(ticks*DT-horizon)<1e-8
         horizon=math.ceil(ticks/4)
     else:ticks=horizon*4
+    if any(sp not in ('prey','predator') for sp in random_birth_species):
+        raise ValueError('Unknown species for randomized births')
+    birth_rng={sp:random.Random((seed+1)*10000019+(env+1)*7919+salt)
+               for sp,salt in (('prey',1723),('predator',7219)) if sp in random_birth_species}
     rng=random.Random(seed*17311+env*7919)
     angle=rng.uniform(-math.pi,math.pi)
     center=(11.+4*math.cos(angle),11.+4*math.sin(angle));axis=(-math.sin(angle),math.cos(angle))
@@ -223,7 +237,12 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
             if live_limit is not None and len(by_id)>=live_limit:blocked_births+=1;continue
             gate=not (species[ka]=='predator' and predator_mating_gate_only)
             pa,pb,c,event=m.reproduce(a,b,seed=env*100000+seed,index=len(births),use_gene_threshold=gate,**budget(species[ka]))
+            sp=species[ka]
             where=placement(c,a,b,list(by_id.values()))
+            if sp in birth_rng:
+                loc=random_birth_position(birth_rng[sp],w.blocked,by_id.values())
+                direction=where[1] if where is not None else math.atan2(b.position[1]-a.position[1],b.position[0]-a.position[0])+math.pi/2
+                where=None if loc is None else (loc,direction)
             if where is None:blocked_births+=1;continue
             if not gate and not (m.available(a) and m.available(b)):
                 threshold_bypass_births+=1
