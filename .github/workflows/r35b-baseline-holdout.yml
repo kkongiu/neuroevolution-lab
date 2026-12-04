@@ -1,0 +1,82 @@
+name: R35B Baseline Coexistence Holdout
+on:
+  push:
+    branches: [r34f-genetic-competition]
+    paths: ['.github/workflows/r35b-baseline-holdout.yml']
+  workflow_dispatch:
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [42301, 42302, 42303, 42304, 42305, 42306, 42307, 42308]
+        food: [5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate food level five on unseen seeds
+        env:
+          SEED: ${{ matrix.seed }}
+          FOOD: ${{ matrix.food }}
+        run: |
+          python - <<'PY'
+          import json, os, statistics
+          from pathlib import Path
+          from neuroevolution import flyloop_r33b as sim
+          seed=int(os.environ['SEED'])
+          food=int(os.environ['FOOD'])
+          horizon=1800
+          cap=48
+          row=sim.episode(seed,48301,2,'pheromone',horizon=horizon,physical_seconds=True,
+                         live_limit=cap,predators=4,prey_count=12,rare=False,food_multiplier=food)
+          assert row['energy_topup_ticks']==row['energy_topup']==row['threshold_bypass_births']==row['relaxed_budget_births']==0
+          by_id={x['id']:x for x in row['records']}
+          names=('prey','predator')
+          pop=row['population']
+          late=[r for r in pop if r['time']>=1200]
+          middle=[r for r in pop if 600<=r['time']<1200]
+          tail_cap=sum(sum(x[k] for k in names)>=cap for x in late)/max(1,len(late))
+          ecology={}
+          for kind in names:
+              members=[x for x in by_id.values() if row['species'][x['id']]==kind]
+              births=[x for x in row['births'] if row['species'][x['child']]==kind]
+              late_births=[x for x in births if x['time']>=1200]
+              late_parents={p for x in late_births for p in x['parents'] if by_id[p]['generation']>0}
+              late_g2_parents={p for p in late_parents if by_id[p]['generation']>=2}
+              mid=statistics.median(r[kind] for r in middle) if middle else 0
+              end=statistics.median(r[kind] for r in late) if late else 0
+              late_min=min((x[kind] for x in late),default=0)
+              last_alive=sum(x['alive'] for x in members)
+              first_zero=next((x['time'] for x in pop if x[kind]==0),None)
+              mature=[x for x in members if x['generation']>0 and x['age']>=sim.m.MATURITY-1e-8]
+              ecology[kind]=dict(births=len(births),mature_offspring=len(mature),last_alive=last_alive,
+                  mid_median=mid,end_median=end,late_min=late_min,first_zero_s=first_zero,
+                  late_births=len(late_births),late_nonfounder_parents=len(late_parents),
+                  late_g2plus_parents=len(late_g2_parents),max_generation=max(x['generation'] for x in members),
+                  replacement_in_late_window=bool(late_g2_parents),noncollapse=bool(last_alive and first_zero is None),
+                  median_steady=bool(mid>0 and 0.5*mid<=end<=2*mid))
+          checks=dict(full_horizon=row['seconds']>=horizon-1e-6,
+                  both_species_persist=all(x['noncollapse'] for x in ecology.values()),
+                  late_multigeneration_turnover=all(x['replacement_in_late_window'] for x in ecology.values()),
+                  no_large_median_shift=all(x['median_steady'] for x in ecology.values()),
+                  cap_not_dominant=bool(late) and tail_cap<=.05)
+          result=dict(seed=seed,food=food,simulated_seconds=row['seconds'],reason=row['reason'],
+                      food_units_supplied=row['supplied'],population_cap=cap,peak=row['peak'],
+                      late_share_at_population_cap=tail_cap,blocked_births=row['blocked_births'],
+                      ecology=ecology,checks=checks,candidate=all(checks.values()))
+          print('R35B_EQUILIBRIUM '+json.dumps(result,sort_keys=True),flush=True)
+          Path('equilibrium.json').write_text(json.dumps(result,indent=2))
+          if result['candidate']:
+              Path('demography.json').write_text(json.dumps({k:row[k] for k in ('population','records','births','deaths','species')},separators=(',',':')))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r35b-equilibrium-${{ matrix.seed }}-${{ matrix.food }}
+          path: |
+            equilibrium.json
+            demography.json
+          retention-days: 3
