@@ -1,0 +1,121 @@
+name: R35E Young Spider Founder Environment
+on:
+  push:
+    branches: [r34f-genetic-competition]
+    paths: ['.github/workflows/r35e-maturity-transplant.yml']
+  workflow_dispatch:
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [42306, 42307, 42308]
+        layout: [clustered, distributed]
+    env:
+      SEED: ${{ matrix.seed }}
+      LAYOUT: ${{ matrix.layout }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Smoke test and compare the first two eligible young spiders
+        run: |
+          python - <<'PY'
+          from copy import deepcopy
+          import json, os
+          from neuroevolution import flyloop_r33b as sim
+
+          seed=int(os.environ['SEED'])
+          layout=os.environ['LAYOUT']
+          kw=dict(physical_seconds=True,live_limit=48,predators=4,
+                  prey_count=12,rare=False,food_multiplier=5,food_layout=layout)
+          episode=lambda **options: sim.episode(seed,48301,2,'pheromone',**kw,**options)
+          window=120
+          total=1800
+
+          def snapshot(a,t):
+              o=a.state(t)
+              return dict(individual=o.individual,genes=o.genes,age=o.age,
+                          energy=o.energy,integrity=o.integrity,refractory=o.refractory,
+                          brain=deepcopy(a.brain))
+
+          def metrics():
+              return dict(proximity_steps=0,first_proximity_s=None,energy_from_prey=0.,
+                          first_energy_s=None,alive_steps=0,first_reproduction_s=None)
+
+          def observed(m,t,near,energy):
+              if near:
+                  m['proximity_steps']+=1
+                  if m['first_proximity_s'] is None:m['first_proximity_s']=round(t,4)
+              if energy>1e-8 and m['first_energy_s'] is None:
+                  m['first_energy_s']=round(t,4)
+              m['energy_from_prey']=round(energy,8)
+
+          def first_birth(row,key,start):
+              return next((round(b['time']-start,4) for b in row['births']
+                           if key in b['parents'] and start<b['time']<=start+window+1e-8),None)
+
+          def transplanted(subject,horizon):
+              m=metrics()
+              def observer(stage,t,data,sp,transfers):
+                  if stage=='start':
+                      found=next((x for x in data if x.individual.individual_id=='P-0'),None)
+                      if found is None:return ()
+                      if t==0:
+                          o=found.state(t)
+                          assert o.energy==subject['energy'] and o.age==subject['age']
+                          assert o.integrity==subject['integrity'] and o.genes==subject['genes']
+                      m['alive_steps']+=1
+                      return ('P-0',)
+                  observed(m,t,'P-0' in data,transfers['P-0'])
+              row=episode(horizon=horizon,initial_predator=subject,hunt_observer=observer)
+              assert row['energy_topup_ticks']==0
+              m['first_reproduction_s']=first_birth(row,'P-0',0)
+              m['observed_alive_s']=round(m.pop('alive_steps')*sim.DT,4)
+              m['food_supplied']=row['supplied']
+              return m
+
+          smoke={}
+          def capture(stage,t,data,sp,tr):
+              if stage=='start' and t==0:
+                  smoke['sample']=snapshot(next(a for a in data if a.individual.individual_id=='P-0'),t)
+              return ()
+          smoke_control=episode(horizon=2,hunt_observer=capture)
+          assert transplanted(smoke['sample'],2)['food_supplied']==smoke_control['supplied']
+          print('R35E_SMOKE_OK',flush=True)
+
+          selected={}
+          def observer(stage,t,data,sp,tr):
+              if stage=='start':
+                  if t<=total-window and len(selected)<2:
+                      for a in data:
+                          k=a.individual.individual_id
+                          if sp[k]!='predator' or a.individual.generation!=2 or k in selected:
+                              continue
+                          if t-a.born>=sim.m.MATURITY-1e-8:
+                              selected[k]=(t,snapshot(a,t),tr[k],metrics())
+                              if len(selected)==2:break
+                  alive={a.individual.individual_id for a in data}
+                  focal=tuple(k for k,(start,_,_,_) in selected.items()
+                              if k in alive and t<start+window-1e-8)
+                  for k in focal:selected[k][3]['alive_steps']+=1
+                  return focal
+              for k,(start,_,base,m) in selected.items():
+                  if t<start+window-1e-8:
+                      observed(m,t-start,k in data,tr[k]-base)
+
+          row=episode(horizon=total,hunt_observer=observer)
+          assert row['energy_topup_ticks']==0 and row['scheduled_food_units']==4500
+          data=[]
+          for k,(start,subject,_,native) in selected.items():
+              native['first_reproduction_s']=first_birth(row,k,start)
+              native['observed_alive_s']=round(native.pop('alive_steps')*sim.DT,4)
+              data.append(dict(donor=k,maturity_time_s=start,initial_energy=subject['energy'],
+                               native=native,founder_world=transplanted(subject,window)))
+          print('R35E_TRANSPLANT '+json.dumps(dict(seed=seed,layout=layout,subjects=data,
+                                                selection='first_two_mature_G2',
+                                                observation_seconds=window),sort_keys=True),flush=True)
+          PY
