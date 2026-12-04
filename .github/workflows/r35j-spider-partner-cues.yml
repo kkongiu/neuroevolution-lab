@@ -1,0 +1,64 @@
+name: R35J Matched Spider Partner Cue Ablation
+on:
+  push:
+    branches: [r34f-genetic-competition]
+    paths: ['.github/workflows/r35j-spider-partner-cues.yml']
+  workflow_dispatch:
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [42301, 42302, 42303, 42304, 42305, 42306, 42307, 42308]
+        ordinal: [1, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Replay identical births with or without the focal spider's mate cues
+        env:
+          SEED: ${{ matrix.seed }}
+          ORDINAL: ${{ matrix.ordinal }}
+        run: |
+          python - <<'PY'
+          import hashlib, json, os
+          from neuroevolution import flyloop_r33b as sim
+          seed=int(os.environ['SEED'])
+          ordinal=int(os.environ['ORDINAL'])
+          def digest(x):
+              return hashlib.sha256(json.dumps(x,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+          def run(muted):
+              row=sim.episode(seed,48301,2,'pheromone',horizon=1800,physical_seconds=True,
+                             live_limit=48,predators=4,prey_count=12,rare=False,food_multiplier=5,
+                             food_layout='clustered',random_birth_species=('prey','predator'),
+                             predator_birth_radius=2.5,focal_spider_birth=ordinal,
+                             mute_focal_partner_cues=muted)
+              assert row['scheduled_food_units']==4500 and row['energy_topup_ticks']==0
+              assert row['energy_topup']==row['threshold_bypass_births']==row['relaxed_budget_births']==0
+              f=row['focal']
+              if f is None:return None
+              k=f['id'];born=f['born']
+              record=next(x for x in row['records'] if x['id']==k)
+              meal=row['first_prey_gain_s'].get(k)
+              first_parent=next((x['time'] for x in row['births'] if k in x['parents']),None)
+              window_end=born+150
+              return dict(id=k,born=born,position=f['position'],starting_energy=f['energy'],
+                          start_digest=digest(f),end=row['seconds'],eligible=(row['seconds']>=window_end-1e-8 or record['death'] is not None),
+                          juvenile_digest=digest([s for s in row['trace'] if born<=s['time']<born+30-1e-8]),
+                          first_meal_age=None if meal is None else round(meal-born,6),
+                          fed_30s=meal is not None and meal<=born+30+1e-8,
+                          alive_30s=record['age']>=30-1e-8,
+                          death_age=None if record['death'] is None else round(record['death']-born,6),
+                          cue_decisions=row['focal_cue_decisions'],
+                          first_parent_age=None if first_parent is None else round(first_parent-born,6),
+                          parent_by_150=first_parent is not None and first_parent<=window_end+1e-8)
+          on,off=run(False),run(True)
+          assert (on is None)==(off is None)
+          if on is not None:
+              assert on['start_digest']==off['start_digest'],(on,off)
+              assert off['cue_decisions']==0
+          print('R35J_SPIDER_CUES '+json.dumps(dict(seed=seed,ordinal=ordinal,on=on,off=off),sort_keys=True),flush=True)
+          PY
