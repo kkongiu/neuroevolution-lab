@@ -59,11 +59,17 @@ def placement(child,a,b,live):
             return p,angle
     return None
 
-def random_birth_position(rng,blocked,live,tries=80):
+def random_birth_position(rng,blocked,live,tries=80,center=None,radius=None):
     """Sample a free location independent of prey and food positions."""
     offsets=((0.,0.),)+tuple((.3*math.cos(i*math.pi/4),.3*math.sin(i*math.pi/4)) for i in range(8))
     for _ in range(tries):
-        p=(rng.uniform(.3,21.7),rng.uniform(.3,21.7))
+        if center is None:
+            p=(rng.uniform(.3,21.7),rng.uniform(.3,21.7))
+        else:
+            r=radius*math.sqrt(rng.random())
+            theta=rng.uniform(-math.pi,math.pi)
+            p=(center[0]+r*math.cos(theta),center[1]+r*math.sin(theta))
+            if not all(.3<=v<=21.7 for v in p):continue
         if any(blocked(p[0]+x,p[1]+y) for x,y in offsets):continue
         if any(math.dist(p,o.position)<.6-1e-10 for o in live):continue
         return p
@@ -90,7 +96,7 @@ def food_pulse_sites(origin, sites, units, layout):
         raise ValueError('Distributed layout requires five units and four known sources')
     return (origin,origin)+tuple(p for p in sites if p!=origin)
 
-def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None,founder_override=None,live_limit=None,physical_seconds=False,observer=None,predators=0,rare=False,prey_count=2,food_multiplier=1,checkpoint=None,predator_genome_transform=None,predator_energy_floor=False,predator_survival_floor=False,predator_mating_gate_only=False,predator_reproduction_cost=m.OVERHEAD,predator_reproduction_reserve=m.MIN_RESERVE,food_layout='clustered', initial_predator=None, hunt_observer=None, random_birth_species=()):
+def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None,founder_override=None,live_limit=None,physical_seconds=False,observer=None,predators=0,rare=False,prey_count=2,food_multiplier=1,checkpoint=None,predator_genome_transform=None,predator_energy_floor=False,predator_survival_floor=False,predator_mating_gate_only=False,predator_reproduction_cost=m.OVERHEAD,predator_reproduction_reserve=m.MIN_RESERVE,food_layout='clustered', initial_predator=None, hunt_observer=None, random_birth_species=(),predator_birth_radius=None):
     if physical_seconds:
         ticks=round(horizon/DT)
         assert abs(ticks*DT-horizon)<1e-8
@@ -98,6 +104,9 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
     else:ticks=horizon*4
     if any(sp not in ('prey','predator') for sp in random_birth_species):
         raise ValueError('Unknown species for randomized births')
+    if predator_birth_radius is not None and (not math.isfinite(predator_birth_radius) or predator_birth_radius<=0 or 'predator' not in random_birth_species):
+        raise ValueError('A positive finite radius requires randomized predator births')
+    first_prey_gain_s={}
     birth_rng={sp:random.Random((seed+1)*10000019+(env+1)*7919+salt)
                for sp,salt in (('prey',1723),('predator',7219)) if sp in random_birth_species}
     rng=random.Random(seed*17311+env*7919)
@@ -212,6 +221,7 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
             debit=predation_debit(a.w.body.energy,b.w.body.energy)
             a.w.body.energy+=.75*debit;b.w.body.energy-=debit
             transfers[k]+=.75*debit;transfers[q]-=debit
+            if debit>0 and k not in first_prey_gain_s:first_prey_gain_s[k]=t+DT
             predation_loss+=.25*debit;attacks+=1
         if focus:hunt_observer('contact',t,near,species,transfers)
         for a,st in zip(live,steps):
@@ -240,7 +250,9 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
             sp=species[ka]
             where=placement(c,a,b,list(by_id.values()))
             if sp in birth_rng:
-                loc=random_birth_position(birth_rng[sp],w.blocked,by_id.values())
+                radius=predator_birth_radius if sp=='predator' else None
+                center=tuple((u+v)/2 for u,v in zip(a.position,b.position)) if radius is not None else None
+                loc=random_birth_position(birth_rng[sp],w.blocked,by_id.values(),center=center,radius=radius)
                 direction=where[1] if where is not None else math.atan2(b.position[1]-a.position[1],b.position[0]-a.position[0])+math.pi/2
                 where=None if loc is None else (loc,direction)
             if where is None:blocked_births+=1;continue
@@ -292,7 +304,7 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
     offspring=[r for r in records if r['generation']>0]
     mature=[r for r in offspring if (r['death'] if r['death'] is not None else final_t)-r['born']>=m.MATURITY]
     return dict(species=species,population=population,attacks=attacks,predation_loss=predation_loss,transfers=transfers,seed=seed,env=env,interval=interval,mode=mode,reason=reason,seconds=final_t,
-        births=births,deaths=deaths,records=records,trace=trace,peak=peak,
+        births=births,deaths=deaths,records=records,trace=trace,peak=peak,first_prey_gain_s=first_prey_gain_s,
         alive=sum(r['alive'] for r in records),offspring_fed=sum(r['meals']>0 for r in offspring),
         offspring_mature=len(mature),offspring_reproduced=len({p for e in births for p in e['parents'] if agents[p].individual.generation>0}),
         max_generation=max(r['generation'] for r in records),blocked_births=blocked_births,
