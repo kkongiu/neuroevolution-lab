@@ -83,8 +83,8 @@ jobs:
               if stage=='start' and t==0:
                   smoke['sample']=snapshot(next(a for a in data if a.individual.individual_id=='P-0'),t)
               return ()
-          smoke_control=episode(horizon=2,hunt_observer=capture)
-          assert transplanted(smoke['sample'],2)['food_supplied']==smoke_control['supplied']
+          smoke_control=episode(horizon=120,hunt_observer=capture)
+          assert transplanted(smoke['sample'],120)['food_supplied']==smoke_control['supplied']
           print('R35E_SMOKE_OK',flush=True)
 
           selected={}
