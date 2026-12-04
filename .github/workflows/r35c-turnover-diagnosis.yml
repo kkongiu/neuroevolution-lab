@@ -1,0 +1,123 @@
+name: R35C Level Five Predator Turnover Diagnosis
+on:
+  push:
+    branches: [r34f-genetic-competition]
+    paths: ['.github/workflows/r35c-turnover-diagnosis.yml']
+  workflow_dispatch:
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [42308, 42306]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Observe predator offspring without changing the model
+        env:
+          SEED: ${{ matrix.seed }}
+        run: |
+          python - <<'PY'
+          import json, math, os, statistics
+          from collections import Counter, defaultdict
+          from pathlib import Path
+          from neuroevolution import flyloop_r33b as sim
+          m=sim.m
+          seed=int(os.environ['SEED'])
+          predators={}
+          birth={}
+          data=defaultdict(Counter)
+          peak=defaultdict(float)
+          original_init=sim.Agent.__init__
+          original_choices=m.choices
+          original_place=sim.placement
+          def tracked_init(self,individual,*args,**kwargs):
+              original_init(self,individual,*args,**kwargs)
+              k=individual.individual_id
+              if k.startswith('P-') or any(p in predators for p in individual.parents):
+                  predators[k]=individual.generation
+                  birth[k]=self.born
+          def observed(t,food,animals):
+              prey=[pos for k,pos,e in animals if k not in predators]
+              for k,pos,e in animals:
+                  if predators.get(k,0)<1: continue
+                  age=t-birth[k]
+                  phase='juvenile' if age<m.MATURITY else 'adult120' if age<m.MATURITY+120 else None
+                  if phase:
+                      d=data[k]
+                      d[phase+'_samples']+=1
+                      d[phase+'_prey_close_samples']+=any(math.dist(pos,p)<=.8 for p in prey)
+                      d[phase+'_prey_within_2_samples']+=any(math.dist(pos,p)<=2. for p in prey)
+          def tracked_choices(population,**kwargs):
+              pairs=original_choices(population,**kwargs)
+              if not population or population[0].id not in predators: return pairs
+              assert kwargs.get('use_gene_threshold',True)
+              assert kwargs.get('overhead',m.OVERHEAD)==m.OVERHEAD and kwargs.get('reserve',m.MIN_RESERVE)==m.MIN_RESERVE
+              paired={i for pair in pairs for i in pair}
+              def funded(a):
+                  return a.energy>=max(a.genes.threshold,m.MIN_RESERVE+a.genes.investment+m.OVERHEAD)
+              ready=[a for a in population if m.available(a,**kwargs)]
+              for a in population:
+                  if predators[a.id]<1 or not m.MATURITY<=a.age<m.MATURITY+120: continue
+                  d=data[a.id]
+                  peak[a.id]=max(peak[a.id],a.energy)
+                  d['adult_ticks']+=1
+                  d['funded_ticks']+=funded(a)
+                  near=[b for b in population if b.id!=a.id and math.dist(a.position,b.position)<=m.CONTACT]
+                  near_ready=[b for b in ready if b in near]
+                  d['contact_ticks']+=bool(near)
+                  d['ready_partner_ticks']+=bool(near_ready)
+                  d['mutual_choice_ticks']+=a.id in paired
+                  if not near: reason='no_partner_contact'
+                  elif not funded(a): reason='own_energy_block'
+                  elif a.refractory: reason='own_cooldown_block'
+                  elif not near_ready: reason='partner_not_ready_block'
+                  elif not any(m.compatible(a,b,**kwargs) for b in near_ready): reason='signal_block'
+                  elif a.id not in paired: reason='choice_block'
+                  else: reason='selected_pair'
+                  d[reason]+=1
+              return pairs
+          def tracked_place(child,a,b,live):
+              res=original_place(child,a,b,live)
+              for o in (a,b):
+                  if predators.get(o.id,0)>0 and m.MATURITY<=o.age<m.MATURITY+120:
+                      data[o.id]['placement_ok' if res is not None else 'placement_blocked']+=1
+              return res
+          sim.Agent.__init__=tracked_init
+          m.choices=tracked_choices
+          sim.placement=tracked_place
+          row=sim.episode(seed,48301,2,'pheromone',horizon=1800,physical_seconds=True,
+                         live_limit=48,predators=4,prey_count=12,rare=False,food_multiplier=5,observer=observed)
+          assert row['energy_topup_ticks']==row['energy_topup']==row['threshold_bypass_births']==row['relaxed_budget_births']==0
+          pred=[r for r in row['records'] if row['species'][r['id']]=='predator']
+          flies=[r for r in row['records'] if row['species'][r['id']]=='prey']
+          expected={42308:(19,217,3,4,15),42306:(35,81,2,3,6)}
+          assert (len(pred)-4,len(flies)-12,max(r['generation'] for r in pred),
+                  sum(r['alive'] for r in pred),sum(r['alive'] for r in flies))==expected[seed]
+          assert set(predators)=={r['id'] for r in pred}
+          first={}
+          for b in row['births']:
+              for p in b['parents']: first.setdefault(p,b['time'])
+          profiles=[]
+          for r in pred:
+              if r['generation']==0: continue
+              k=r['id']
+              mature=r['born']+m.MATURITY
+              first_birth=first.get(k)
+              profiles.append(dict(id=k,generation=r['generation'],born=r['born'],parents=r['parents'],
+                 death=r['death'],mature=r['age']>=m.MATURITY-1e-8,age=r['age'],first_birth=first_birth,
+                 reproduced_within_120=first_birth is not None and first_birth<=mature+120+1e-8,
+                 predation_energy_lifetime=row['transfers'][k],peak_energy_adult120=peak[k],counts=dict(data[k])))
+          result=dict(seed=seed,step_s=sim.DT,sample_period_s=sim.DT*20,horizon_s=row['seconds'],profiles=profiles)
+          print('R35C_TURNOVER '+json.dumps(result,separators=(',',':')),flush=True)
+          Path('turnover.json').write_text(json.dumps(result,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r35c-turnover-${{ matrix.seed }}
+          path: turnover.json
+          retention-days: 3
