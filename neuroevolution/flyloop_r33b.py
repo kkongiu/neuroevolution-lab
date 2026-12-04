@@ -80,7 +80,7 @@ def food_pulse_sites(origin, sites, units, layout):
         raise ValueError('Distributed layout requires five units and four known sources')
     return (origin,origin)+tuple(p for p in sites if p!=origin)
 
-def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None,founder_override=None,live_limit=None,physical_seconds=False,observer=None,predators=0,rare=False,prey_count=2,food_multiplier=1,checkpoint=None,predator_genome_transform=None,predator_energy_floor=False,predator_survival_floor=False,predator_mating_gate_only=False,predator_reproduction_cost=m.OVERHEAD,predator_reproduction_reserve=m.MIN_RESERVE,food_layout='clustered'):
+def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None,founder_override=None,live_limit=None,physical_seconds=False,observer=None,predators=0,rare=False,prey_count=2,food_multiplier=1,checkpoint=None,predator_genome_transform=None,predator_energy_floor=False,predator_survival_floor=False,predator_mating_gate_only=False,predator_reproduction_cost=m.OVERHEAD,predator_reproduction_reserve=m.MIN_RESERVE,food_layout='clustered', initial_predator=None, hunt_observer=None):
     if physical_seconds:
         ticks=round(horizon/DT)
         assert abs(ticks*DT-horizon)<1e-8
@@ -116,7 +116,18 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
         k=f'P-{i}'
         agents[k]=Agent(m.genetics.Individual(k,0,(),g),env,0,pos,rng.uniform(-math.pi,math.pi),90.,m.ReproductiveGenes(threshold=75.,cooldown=50.),-30.)
         species[k]='predator'
-    initial=90.*(prey_count+predators)
+    if initial_predator is not None:
+        assert predators>0
+        donor=initial_predator
+        original=agents['P-0']
+        a=Agent(replace(donor['individual'],individual_id='P-0'),env,0,
+                original.state(0).position,original.w.body.heading,
+                donor['energy'],donor['genes'],-donor['age'])
+        a.ready_at=donor['refractory']
+        a.w.body.integrity=donor['integrity']
+        a.brain=donor['brain']
+        agents['P-0']=a
+    initial=sum(a.initial_energy for a in agents.values())
     predation_loss=0.;attacks=0;transfers={k:0. for k in agents}
     population=[]
     # Preserve source geometry and deterministic source order. Adjust only pulse interval.
@@ -153,6 +164,7 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
         t=tick*DT;end=tick
         live=[a for _,a in sorted(agents.items()) if a.state(t).alive]
         if not live:reason='extinction';break
+        focus=hunt_observer('start',t,live,species,transfers) if hunt_observer is not None else ()
         while cursor<len(plan) and plan[cursor][0]==tick:
             packet=food_pulse_sites(plan[cursor][1],food_sites,food_multiplier,food_layout)
             assert len(packet)==food_multiplier
@@ -172,6 +184,10 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
         steps=[a.move_at(t) for a in live]
         hit=separate(live,old);contacts+=len(hit)
         meals+=feed([a for a in live if species[a.individual.individual_id]=='prey'],food,t)
+        if focus:
+            near={a.individual.individual_id for a in live if a.individual.individual_id in focus and a.state(t).alive and
+                  any(species[b.individual.individual_id]=='prey' and b.state(t).alive and
+                      math.dist(a.state(t).position,b.state(t).position)<=.8 for b in live)}
         for a in live:
             k=a.individual.individual_id
             if species[k]!='predator' or not a.state(t).alive or a.w.body.energy>=PREDATOR_CAP:continue
@@ -183,6 +199,7 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
             a.w.body.energy+=.75*debit;b.w.body.energy-=debit
             transfers[k]+=.75*debit;transfers[q]-=debit
             predation_loss+=.25*debit;attacks+=1
+        if focus:hunt_observer('contact',t,near,species,transfers)
         for a,st in zip(live,steps):
             k=a.individual.individual_id
             a.finish(old[k],st,k in hit)
