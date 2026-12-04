@@ -121,7 +121,7 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
         donor=initial_predator
         original=agents['P-0']
         a=Agent(replace(donor['individual'],individual_id='P-0'),env,0,
-                original.state(0).position,original.w.body.heading,
+                donor.get('position',original.state(0).position),original.w.body.heading,
                 donor['energy'],donor['genes'],-donor['age'])
         a.ready_at=donor['refractory']
         a.w.body.integrity=donor['integrity']
