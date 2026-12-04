@@ -96,7 +96,7 @@ def food_pulse_sites(origin, sites, units, layout):
         raise ValueError('Distributed layout requires five units and four known sources')
     return (origin,origin)+tuple(p for p in sites if p!=origin)
 
-def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None,founder_override=None,live_limit=None,physical_seconds=False,observer=None,predators=0,rare=False,prey_count=2,food_multiplier=1,checkpoint=None,predator_genome_transform=None,predator_energy_floor=False,predator_survival_floor=False,predator_mating_gate_only=False,predator_reproduction_cost=m.OVERHEAD,predator_reproduction_reserve=m.MIN_RESERVE,food_layout='clustered', initial_predator=None, hunt_observer=None, random_birth_species=(),predator_birth_radius=None):
+def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None,founder_override=None,live_limit=None,physical_seconds=False,observer=None,predators=0,rare=False,prey_count=2,food_multiplier=1,checkpoint=None,predator_genome_transform=None,predator_energy_floor=False,predator_survival_floor=False,predator_mating_gate_only=False,predator_reproduction_cost=m.OVERHEAD,predator_reproduction_reserve=m.MIN_RESERVE,food_layout='clustered', initial_predator=None, hunt_observer=None, random_birth_species=(),predator_birth_radius=None,focal_spider_birth=None,mute_focal_partner_cues=False,focal_follow_s=150.):
     if physical_seconds:
         ticks=round(horizon/DT)
         assert abs(ticks*DT-horizon)<1e-8
@@ -106,6 +106,12 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
         raise ValueError('Unknown species for randomized births')
     if predator_birth_radius is not None and (not math.isfinite(predator_birth_radius) or predator_birth_radius<=0 or 'predator' not in random_birth_species):
         raise ValueError('A positive finite radius requires randomized predator births')
+    if focal_spider_birth is not None and (not isinstance(focal_spider_birth,int) or focal_spider_birth<1 or focal_follow_s<m.MATURITY):
+        raise ValueError('Invalid focal offspring or follow-up duration')
+    if mute_focal_partner_cues and focal_spider_birth is None:
+        raise ValueError('Need a focal offspring to disable partner cues')
+    focal=None
+    focal_cue_decisions=0
     first_prey_gain_s={}
     birth_rng={sp:random.Random((seed+1)*10000019+(env+1)*7919+salt)
                for sp,salt in (('prey',1723),('predator',7219)) if sp in random_birth_species}
@@ -200,7 +206,10 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
                 k=a.individual.individual_id
                 own=species[k]
                 cues=food if own=='prey' else [o.position for o in snapshot if species[o.id]=='prey']
-                a.decide(cues,tuple(o for o in snapshot if species[o.id]==own),t,mode)
+                is_focal=focal is not None and k==focal['id']
+                cue_mode='off' if is_focal and mute_focal_partner_cues else mode
+                a.decide(cues,tuple(o for o in snapshot if species[o.id]==own),t,cue_mode)
+                if is_focal and a.motivation>0.:focal_cue_decisions+=1
         if observer is not None and tick%20==0:
             observer(t,tuple(food),tuple((o.id,o.position,o.energy) for o in snapshot))
         old={a.individual.individual_id:a.state(t).position for a in live}
@@ -276,6 +285,9 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
             agents[c.id]=child;by_id[c.id]=child.state(t)
             births.append(dict(time=t,child=c.id,generation=c.individual.generation,parents=[ka,kb],
                 energy=c.energy,position=pos,event=event))
+            if sp=='predator' and predator_reproduction_births==focal_spider_birth:
+                focal=dict(id=c.id,born=t,position=pos,energy=c.energy,heading=heading,genome=c.individual.genome.fingerprint,
+                           parents=[ka,kb],context=[(k,o.position,o.energy,o.age,o.integrity) for k,o in sorted(by_id.items())],food=list(food))
         peak=max(peak,len(by_id))
         if end%20==0 or reason=='safety_cap':
             population.append(dict(time=t,prey=sum(species[k]=="prey" for k in by_id),predator=sum(species[k]=="predator" for k in by_id)))
@@ -284,6 +296,8 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
         if checkpoint is not None and end%1200==0:
             checkpoint(dict(time=t,population=population[-1],births=len(births),deaths=len(deaths),loss=predation_loss))
         if reason=='safety_cap':break
+        if focal is not None and t>=focal['born']+focal_follow_s-1e-8:
+            reason='focal_followup';break
     final_t=end*DT
     for a in agents.values():
         residual=a.initial_energy-a.cost+a.gain-a.parent_debit+transfers[a.individual.individual_id]+energy_topup.get(a.individual.individual_id,0.)-a.w.body.energy
@@ -304,7 +318,7 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
     offspring=[r for r in records if r['generation']>0]
     mature=[r for r in offspring if (r['death'] if r['death'] is not None else final_t)-r['born']>=m.MATURITY]
     return dict(species=species,population=population,attacks=attacks,predation_loss=predation_loss,transfers=transfers,seed=seed,env=env,interval=interval,mode=mode,reason=reason,seconds=final_t,
-        births=births,deaths=deaths,records=records,trace=trace,peak=peak,first_prey_gain_s=first_prey_gain_s,
+        births=births,deaths=deaths,records=records,trace=trace,peak=peak,first_prey_gain_s=first_prey_gain_s,focal=focal,focal_cue_decisions=focal_cue_decisions,
         alive=sum(r['alive'] for r in records),offspring_fed=sum(r['meals']>0 for r in offspring),
         offspring_mature=len(mature),offspring_reproduced=len({p for e in births for p in e['parents'] if agents[p].individual.generation>0}),
         max_generation=max(r['generation'] for r in records),blocked_births=blocked_births,
