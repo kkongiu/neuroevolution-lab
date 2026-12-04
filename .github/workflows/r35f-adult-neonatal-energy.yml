@@ -1,0 +1,80 @@
+name: R35F Matched Adult Starting Energy
+on:
+  push:
+    branches: [r34f-genetic-competition]
+    paths: ['.github/workflows/r35f-adult-neonatal-energy.yml']
+  workflow_dispatch:
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [42301, 42302, 42303, 42304, 42305, 42306, 42307, 42308]
+        layout: [clustered, distributed]
+    env:
+      SEED: ${{ matrix.seed }}
+      LAYOUT: ${{ matrix.layout }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - name: Compare one adult per matched world at 24 and 90 energy units
+        run: |
+          python - <<'PY'
+          from copy import deepcopy
+          import json, os
+          from neuroevolution import flyloop_r33b as sim
+
+          seed=int(os.environ['SEED'])
+          layout=os.environ['LAYOUT']
+          kw=dict(physical_seconds=True,live_limit=48,predators=4,
+                  prey_count=12,rare=False,food_multiplier=5,food_layout=layout)
+          episode=lambda **options: sim.episode(seed,48301,2,'pheromone',horizon=120,**kw,**options)
+          key='P-0'
+          birth_energy=2*sim.m.ReproductiveGenes().investment
+          assert birth_energy==24
+          original={}
+          def capture(a,t):
+              o=a.state(t)
+              return dict(individual=o.individual,genes=o.genes,age=o.age,energy=o.energy,
+                          integrity=o.integrity,refractory=o.refractory,brain=deepcopy(a.brain))
+          def compare(start_energy,replace_founder):
+              metrics={s:dict(contact_steps=0,alive_steps=0,prey_energy=0.) for s in (30,120)}
+              first_contact=None
+              first_fed=None
+              def observer(stage,t,data,sp,tr):
+                  nonlocal first_contact,first_fed
+                  if stage=='start':
+                      a=next((x for x in data if x.individual.individual_id==key),None)
+                      if t==0:
+                          o=a.state(t)
+                          if not replace_founder:original.update(capture(a,t),position=o.position,heading=a.w.body.heading)
+                          assert o.age==original['age']==sim.m.MATURITY
+                          assert o.energy==start_energy and o.position==original['position']
+                          assert a.w.body.heading==original['heading'] and o.genes==original['genes']
+                      if a is None:return ()
+                      for s,m in metrics.items():
+                          if t<s:m['alive_steps']+=1
+                      return (key,)
+                  if key in data and first_contact is None:first_contact=t
+                  if tr[key]>1e-8 and first_fed is None:first_fed=t
+                  for s,m in metrics.items():
+                      if t<s:
+                          m['contact_steps']+=int(key in data)
+                          m['prey_energy']=round(tr[key],8)
+              injection=dict(original,energy=start_energy,brain=deepcopy(original['brain'])) if replace_founder else None
+              row=episode(initial_predator=injection,hunt_observer=observer)
+              assert row['energy_topup_ticks']==0 and row['supplied']==row['scheduled_food_units']==300
+              record=next(x for x in row['records'] if x['id']==key)
+              for s,m in metrics.items():m['observed_alive_s']=round(m.pop('alive_steps')*sim.DT,5)
+              return dict(start_energy=start_energy,first_contact_s=first_contact,first_fed_s=first_fed,
+                          death_s=record['death'],end_energy=record['energy'],
+                          first_reproduction_s=next((b['time'] for b in row['births'] if key in b['parents']),None),
+                          windows=metrics,food_units=row['supplied'])
+          control=compare(90,False)
+          low=compare(birth_energy,True)
+          print('R35F_ADULT_ENERGY '+json.dumps(dict(seed=seed,layout=layout,adult24=low,adult90=control),sort_keys=True),flush=True)
+          PY
