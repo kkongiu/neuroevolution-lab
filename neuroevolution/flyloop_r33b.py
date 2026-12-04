@@ -74,7 +74,13 @@ PREDATOR_CAP=85.
 def predation_debit(predator_energy,prey_energy):
     return max(0.,min(6.*DT,prey_energy,(PREDATOR_CAP-predator_energy)/.75))
 
-def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None,founder_override=None,live_limit=None,physical_seconds=False,observer=None,predators=0,rare=False,prey_count=2,food_multiplier=1,checkpoint=None,predator_genome_transform=None,predator_energy_floor=False,predator_survival_floor=False,predator_mating_gate_only=False,predator_reproduction_cost=m.OVERHEAD,predator_reproduction_reserve=m.MIN_RESERVE):
+def food_pulse_sites(origin, sites, units, layout):
+    if layout=='clustered':return (origin,)*units
+    if layout!='distributed' or units!=5 or len(sites)!=4 or origin not in sites:
+        raise ValueError('Distributed layout requires five units and four known sources')
+    return (origin,origin)+tuple(p for p in sites if p!=origin)
+
+def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None,founder_override=None,live_limit=None,physical_seconds=False,observer=None,predators=0,rare=False,prey_count=2,food_multiplier=1,checkpoint=None,predator_genome_transform=None,predator_energy_floor=False,predator_survival_floor=False,predator_mating_gate_only=False,predator_reproduction_cost=m.OVERHEAD,predator_reproduction_reserve=m.MIN_RESERVE,food_layout='clustered'):
     if physical_seconds:
         ticks=round(horizon/DT)
         assert abs(ticks*DT-horizon)<1e-8
@@ -117,6 +123,11 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
     w=next(iter(agents.values())).w
     base=enc.fields.plan(w,env,0,horizon*10//interval,4)
     plan=tuple((t*interval//10,p,q) for t,p,q in base if t*interval//10<ticks)
+    if food_layout not in ('clustered','distributed') or (food_layout=='distributed' and food_multiplier!=5):
+        raise ValueError('Invalid food layout or unit count')
+    food_sites=tuple(dict.fromkeys(p for _,p,_ in base))
+    if food_layout=='distributed' and len(food_sites)!=4:
+        raise ValueError('Distributed layout needs four mapped food sources')
     food=[];cursor=0;births=[];deaths=[];trace=[];blocked_births=0;contacts=0
     end=0;reason='horizon';peak=len(agents);supplied=0;meals=0
     energy_topup={}
@@ -143,7 +154,9 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
         live=[a for _,a in sorted(agents.items()) if a.state(t).alive]
         if not live:reason='extinction';break
         while cursor<len(plan) and plan[cursor][0]==tick:
-            food.extend([plan[cursor][1]]*food_multiplier);cursor+=1;supplied+=food_multiplier
+            packet=food_pulse_sites(plan[cursor][1],food_sites,food_multiplier,food_layout)
+            assert len(packet)==food_multiplier
+            food.extend(packet);cursor+=1;supplied+=len(packet)
         if predator_energy_floor or predator_survival_floor:
             for a in live:topup(a,t)
         snapshot=tuple(a.state(t) for a in live)
@@ -247,7 +260,7 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
         alive=sum(r['alive'] for r in records),offspring_fed=sum(r['meals']>0 for r in offspring),
         offspring_mature=len(mature),offspring_reproduced=len({p for e in births for p in e['parents'] if agents[p].individual.generation>0}),
         max_generation=max(r['generation'] for r in records),blocked_births=blocked_births,
-        contacts=contacts,energy_topup=sum(energy_topup.values()),energy_topup_individuals=len(energy_topup),energy_topup_ticks=topup_ticks,threshold_bypass_births=threshold_bypass_births,relaxed_budget_births=relaxed_budget_births,supplied=supplied,meals=meals,cost=cost,gain=gain,energy=total)
+        contacts=contacts,energy_topup=sum(energy_topup.values()),energy_topup_individuals=len(energy_topup),energy_topup_ticks=topup_ticks,threshold_bypass_births=threshold_bypass_births,relaxed_budget_births=relaxed_budget_births,food_layout=food_layout,scheduled_food_units=len(plan)*food_multiplier,supplied=supplied,meals=meals,cost=cost,gain=gain,energy=total)
 
 def run():
     rows=[episode(s,e,i,m0) for s in SEEDS for e in CONTEXTS for i in INTERVALS for m0 in MODES]
