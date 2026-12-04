@@ -1,0 +1,114 @@
+name: R35G Age by Natural Birth Position
+on:
+  push:
+    branches: [r34f-genetic-competition]
+    paths: ['.github/workflows/r35g-age-birth-position.yml']
+  workflow_dispatch:
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [42301, 42302, 42303, 42304, 42305, 42306, 42307, 42308]
+        layout: [clustered, distributed]
+    env:
+      SEED: ${{ matrix.seed }}
+      LAYOUT: ${{ matrix.layout }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Swap age and initial position at 24 energy
+        run: |
+          python - <<'PY'
+          from copy import deepcopy
+          import json, math, os
+          from neuroevolution import flyloop_r33b as sim
+
+          seed=int(os.environ['SEED'])
+          layout=os.environ['LAYOUT']
+          opts=dict(physical_seconds=True,live_limit=48,predators=4,
+                    prey_count=12,rare=False,food_multiplier=5,food_layout=layout)
+          episode=lambda horizon, **kw: sim.episode(seed,48301,2,'pheromone',horizon=horizon,**opts,**kw)
+          focal='P-0'
+          duration=120
+          template={}
+          other={}
+          donor={}
+          skipped=0
+
+          class Selected(Exception): pass
+
+          def find_birth(stage,t,data,sp,transfers):
+              global skipped
+              if stage!='start':return ()
+              if t==0:
+                  template['position']=next(x.state(t).position for x in data if x.individual.individual_id==focal)
+                  other.update({x.individual.individual_id:x.state(t).position for x in data if x.individual.individual_id!=focal})
+              for a in data:
+                  o=a.state(t)
+                  if sp[o.id]!='predator' or a.individual.generation==0 or abs(o.age)>1e-8:continue
+                  if any(math.dist(o.position,pos)<.6 for pos in other.values()):
+                      skipped+=1
+                      continue
+                  assert o.energy==24 and o.refractory==0
+                  donor.update(individual=a.individual,genes=o.genes,age=0.,energy=o.energy,integrity=o.integrity,
+                               refractory=o.refractory,brain=deepcopy(a.brain),position=o.position,birth_time=t)
+                  raise Selected
+              return ()
+
+          try:
+              episode(360,hunt_observer=find_birth)
+          except Selected:
+              pass
+
+          def arm(pos,age):
+              windows={limit:dict(live_ticks=0,near_ticks=0,energy_from_prey=0.,travel_m=0.,metabolic_cost=0.) for limit in (30,120)}
+              first_contact=first_energy=None
+              prev_distance=0.
+              init=dict(donor,position=pos,age=age,brain=deepcopy(donor['brain']))
+              def observer(stage,t,data,sp,transfers):
+                  nonlocal first_contact,first_energy,prev_distance
+                  if stage=='start':
+                      a=next((x for x in data if x.individual.individual_id==focal),None)
+                      if t==0:
+                          o=a.state(t)
+                          assert o.age==age and o.energy==24 and o.position==pos and o.genes==donor['genes']
+                          assert {x.individual.individual_id:x.state(t).position for x in data
+                                  if x.individual.individual_id!=focal}==other
+                      if a is None:return ()
+                      for limit,rec in windows.items():
+                          if t<limit:rec['live_ticks']+=1
+                          if t<=limit:rec.update(travel_m=a.distance,metabolic_cost=a.cost)
+                      return (focal,)
+                  near=focal in data
+                  value=transfers[focal]
+                  if near and first_contact is None:first_contact=t
+                  if value>1e-8 and first_energy is None:first_energy=t
+                  for limit,rec in windows.items():
+                      if t<limit:
+                          rec['near_ticks']+=int(near)
+                          rec['energy_from_prey']=round(value,9)
+              row=episode(duration,hunt_observer=observer,initial_predator=init)
+              assert row['energy_topup_ticks']==0 and row['supplied']==row['scheduled_food_units']==300
+              record=next(x for x in row['records'] if x['id']==focal)
+              windows[120]['metabolic_cost']=record['cost']
+              for limit,rec in windows.items():
+                  rec['alive_at_end']=record['death'] is None or record['death']>limit
+              return dict(first_contact_s=first_contact,first_energy_s=first_energy,death_s=record['death'],
+                          first_reproduction_s=next((e['time'] for e in row['births'] if focal in e['parents']),None),
+                          windows=windows,food_units=row['supplied'])
+
+          result=dict(seed=seed,layout=layout,skipped_occupied_births=skipped,eligible=bool(donor))
+          if donor:
+              sites=dict(birth=donor['position'],founder=template['position'])
+              result.update(sites=sites,distance_between_sites=math.dist(*sites.values()),
+                            donor_birth_time=donor['birth_time'],birth_search_seconds=360,arms={
+                  f'{stage}_{site}':arm(pos,age)
+                  for stage,age in [('adult',sim.m.MATURITY),('newborn',0.)] for site,pos in sites.items()
+              })
+          print('R35G_AGE_POSITION '+json.dumps(result,sort_keys=True),flush=True)
+          PY
