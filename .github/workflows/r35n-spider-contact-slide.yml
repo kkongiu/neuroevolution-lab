@@ -1,0 +1,60 @@
+name: R35N Spider Contact Slide
+on:
+  push:
+    branches: [r34f-genetic-competition]
+    paths: ['.github/workflows/r35n-spider-contact-slide.yml']
+  workflow_dispatch:
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        case: ['42302:1', '42304:1', '42305:2', '42306:2', '42308:2']
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          import hashlib, json, math, os
+          from types import SimpleNamespace as NS
+          from neuroevolution import flyloop_r33b as sim
+          def mock(k,x,y,blocked=lambda x,y:False):
+              return NS(individual=NS(individual_id=k),
+                        w=NS(blocked=blocked,body=NS(x=x,y=y,speed=.4,prev_collision=0)))
+          old={'a':(1.,1.),'b':(1.8,1.)}
+          a,b=mock('a',1.2,1.1),mock('b',1.6,1.)
+          assert sim.focal_slide([a,b],old,'a',{'a':'predator','b':'predator'})=={'a','b'}
+          qa=(a.w.body.x,a.w.body.y);qb=(b.w.body.x,b.w.body.y)
+          assert math.dist(qa,qb)>=.6 and qa[1]==1.1
+          a,b=mock('a',1.2,1.1),mock('b',1.6,1.)
+          assert not sim.focal_slide([a,b],old,'a',{'a':'predator','b':'prey'})
+          a,b=mock('a',1.2,1.1,lambda x,y:y>1.05),mock('b',1.6,1.)
+          assert not sim.focal_slide([a,b],old,'a',{'a':'predator','b':'predator'})
+          seed,ordinal=map(int,os.environ['CASE'].split(':'))
+          results={}
+          for arm,slide in [('rollback',False),('slide',True)]:
+              row=sim.episode(seed,48301,2,'pheromone',horizon=1800,physical_seconds=True,
+                             live_limit=48,predators=4,prey_count=12,rare=False,food_multiplier=5,
+                             food_layout='clustered',random_birth_species=('prey','predator'),
+                             predator_birth_radius=2.5,focal_spider_birth=ordinal,
+                             slide_focal_spider_contact=slide)
+              focal=row['focal']; assert focal is not None
+              k=focal['id']; born=focal['born']
+              record=next(x for x in row['records'] if x['id']==k)
+              meal=row['first_prey_gain_s'].get(k)
+              parent=next((x['time'] for x in row['births'] if k in x['parents']),None)
+              assert row['energy_topup_ticks']==row['threshold_bypass_births']==row['relaxed_budget_births']==0
+              results[arm]=dict(start=hashlib.sha256(json.dumps(focal,sort_keys=True).encode()).hexdigest(),
+                  slide_ticks=row['focal_slide_ticks'],
+                  alive_30s=record['age']>=30-1e-8,
+                  fed_30s=meal is not None and meal<=born+30+1e-8,
+                  first_meal_age=None if meal is None else round(meal-born,6),
+                  parent_by_150=parent is not None and parent<=born+150+1e-8,
+                  hunt=row['focal_hunt'])
+          assert results['rollback']['start']==results['slide']['start']
+          assert not results['rollback']['fed_30s'] and not results['rollback']['slide_ticks']
+          print('R35N_SPIDER_SLIDE '+json.dumps(dict(seed=seed,ordinal=ordinal,arms=results),sort_keys=True),flush=True)
+          PY
+        env:
+          CASE: ${{ matrix.case }}
