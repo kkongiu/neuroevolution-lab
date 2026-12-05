@@ -10,10 +10,11 @@ ENERGIES=curves.ENERGIES
 ARMS=curves.ARMS
 MODES=('legacy','yaw','work')
 DT=aq.DT
-def motor_cost(mode,cmd,speed,linear_work,yaw_work):
+REST_COST=.025
+def motor_cost(mode,cmd,speed,linear_work,yaw_work,*,basal_scale=1.):
     if mode not in MODES:raise ValueError(mode)
     throttle,steer=cmd
-    base=.025
+    base=REST_COST*basal_scale
     old_linear=.02*abs(speed)/aq.r1.V_MAX
     # Dimensionless conversion of absolute actuator work, including braking.
     # At steady full forward speed, work mode matches old linear .4/s.
@@ -21,8 +22,8 @@ def motor_cost(mode,cmd,speed,linear_work,yaw_work):
     yaw=.05*DT*steer**2+.05*yaw_work/(.30*2.)
     return base+(old_linear if mode!='work' else linear)+(yaw if mode!='legacy' else 0.)
 
-def policy(mode):
-    return lambda cmd,speed,linear_work,yaw_work:motor_cost(mode,cmd,speed,linear_work,yaw_work)
+def policy(mode,*,basal_scale=1.):
+    return lambda cmd,speed,linear_work,yaw_work:motor_cost(mode,cmd,speed,linear_work,yaw_work,basal_scale=basal_scale)
 
 def bench(case,mode):
     w=aq.parent.world(45100,0,90.,'adaptive_hot')
