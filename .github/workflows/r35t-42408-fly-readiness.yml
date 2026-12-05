@@ -1,0 +1,117 @@
+name: R35T Fly Pair Trace 42408
+on:
+  push:
+    branches: [r34f-genetic-competition]
+    paths: [.github/workflows/r35t-42408-fly-readiness.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fb11dfef2df7d701ec6ede9f1b091cdaf3a8f83a
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.18'
+      - name: Observe existing prey decisions without altering the trajectory
+        run: |
+          python - <<'PY'
+          from collections import defaultdict
+          from itertools import combinations
+          import json
+          import math
+          from neuroevolution import flyloop_r33b as sim
+          
+          m = sim.m
+          original = m.choices
+          call = 0
+          individuals = {}
+          pairs = {}
+          selected = 0
+          
+          def choices(states, **kwargs):
+              global call, selected
+              call += 1
+              result = original(states, **kwargs)
+              # The unmodified episode calls choices once for prey, then once for
+              # predators, on every tick, including when a species list is empty.
+              if call % 2 == 0 or ((call + 1) // 2) * sim.DT <= 1800:
+                  return result
+              t = ((call + 1) // 2) * sim.DT
+              selected += len(result)
+              ready = {}
+              for o in states:
+                  gate = max(o.genes.threshold, m.MIN_RESERVE + o.genes.investment + m.OVERHEAD)
+                  powered = o.energy >= gate
+                  available = m.available(o)
+                  ready[o.id] = (powered, available)
+                  d = individuals.setdefault(o.id, dict(first_s=t, last_s=t, ticks=0, energy_ticks=0,
+                      ready_ticks=0, refractory_ticks=0, immature_ticks=0, energy_min=o.energy,
+                      energy_max=o.energy, energy_gate=gate, movement=0.0, last_position=o.position))
+                  d["last_s"] = t
+                  d["ticks"] += 1
+                  d["energy_ticks"] += powered
+                  d["ready_ticks"] += available
+                  d["refractory_ticks"] += o.refractory > 0
+                  d["immature_ticks"] += o.age < m.MATURITY
+                  d["energy_min"] = min(d["energy_min"], o.energy)
+                  d["energy_max"] = max(d["energy_max"], o.energy)
+                  d["movement"] += math.dist(o.position, d["last_position"])
+                  d["last_position"] = o.position
+              for a, b in combinations(states, 2):
+                  k = tuple(sorted((a.id,b.id)))
+                  gap = math.dist(a.position,b.position)
+                  d = pairs.setdefault(k, dict(ticks=0, min_distance=gap, contact_ticks=0,
+                      both_energy_ticks=0, both_ready_ticks=0, contact_both_energy_ticks=0,
+                      contact_both_ready_ticks=0, compatible_ticks=0, near_best_min_energy=None))
+                  d["ticks"] += 1
+                  d["min_distance"] = min(d["min_distance"],gap)
+                  ea, aa = ready[a.id]
+                  eb, ab = ready[b.id]
+                  d["both_energy_ticks"] += ea and eb
+                  d["both_ready_ticks"] += aa and ab
+                  if gap <= m.CONTACT:
+                      d["contact_ticks"] += 1
+                      d["contact_both_energy_ticks"] += ea and eb
+                      d["contact_both_ready_ticks"] += aa and ab
+                      d["compatible_ticks"] += m.compatible(a,b)
+                      e = min(a.energy,b.energy)
+                      old = d["near_best_min_energy"]
+                      d["near_best_min_energy"] = e if old is None else max(e,old)
+              return result
+          
+          m.choices = choices
+          try:
+              row = sim.episode(
+                  42408, 48301, 2, "pheromone", horizon=3600, physical_seconds=True,
+                  live_limit=48, predators=4, prey_count=12, rare=False, food_multiplier=5,
+                  food_layout="clustered", random_birth_species=("prey", "predator"),
+                  predator_birth_radius=2.5,
+              )
+          finally:
+              m.choices = original
+          assert call == 2 * round(3600 / sim.DT), call
+          species = row["species"]
+          records = {x["id"]: x for x in row["records"]}
+          anchor = {p["time"]: (p["predator"], p["prey"]) for p in row["population"]}
+          counts = {
+              k: (sum(species[b["child"]] == k and b["time"] <= 1800 for b in row["births"]),
+                  sum(species[b["child"]] == k and b["time"] > 1800 for b in row["births"]))
+              for k in ("predator", "prey")
+          }
+          assert row["seconds"] == 3600 and anchor[1800] == (13,4) and anchor[3600] == (12,3), (row["seconds"],anchor.get(1800),anchor.get(3600))
+          assert counts == {"predator": (60,45), "prey": (275,0)}, counts
+          assert all(species[k] == "prey" for k in individuals), "wrong species observed"
+          for k, d in individuals.items():
+              del d["last_position"]
+              d.update({f: records[k][f] for f in ("generation", "born", "death", "alive", "meals")})
+              d["id"] = k
+          print("R35T_FLY_TRACE " + json.dumps(dict(dt=sim.DT, contact=m.CONTACT, selected=selected,
+                counts=counts, individuals=list(individuals.values()),
+                pairs=[dict(ids=k,**v) for k,v in sorted(pairs.items())]), sort_keys=True), flush=True)
+          PY
