@@ -1,0 +1,70 @@
+name: R35K Spider Speed and Basal Metabolism
+on:
+  push:
+    branches: [r34f-genetic-competition]
+    paths: ['.github/workflows/r35k-spider-speed-metabolism.yml']
+  workflow_dispatch:
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [42301, 42302, 42303, 42304, 42305, 42306, 42307, 42308]
+        ordinal: [1, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Replay the same hatch in four energetic regimes
+        env:
+          SEED: ${{ matrix.seed }}
+          ORDINAL: ${{ matrix.ordinal }}
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, math
+          from neuroevolution import flyloop_r33b as sim
+          physics=sim.aq.ground_model.physics
+          motor=sim.enc.costs
+          a=physics.State()
+          b=physics.State()
+          physics.step(a,(0.5,0.),'ground',.005)
+          physics.step(b,(0.5,0.),'ground',.005,forward_scale=1.2)
+          assert math.isclose(b.v,1.2*a.v)
+          def cost(scale,cmd=(0.,0.),v=0.,lw=0.,yw=0.):
+              return motor.motor_cost('work',cmd,v,lw,yw,basal_scale=scale)
+          assert math.isclose(cost(.8), .8*cost(1.))
+          assert math.isclose(cost(1.,(.5,.2),.4,.02,.01)-cost(.8,(.5,.2),.4,.02,.01), .2*motor.REST_COST)
+          seed=int(os.environ['SEED'])
+          ordinal=int(os.environ['ORDINAL'])
+          arms=dict(control=(1.,1.),speed=(1.2,1.),basal=(1.,.8),both=(1.2,.8))
+          results={}
+          for arm,(forward,basal) in arms.items():
+              row=sim.episode(seed,48301,2,'pheromone',horizon=1800,physical_seconds=True,
+                             live_limit=48,predators=4,prey_count=12,rare=False,food_multiplier=5,
+                             food_layout='clustered',random_birth_species=('prey','predator'),
+                             predator_birth_radius=2.5,focal_spider_birth=ordinal,
+                             focal_forward_scale=forward,focal_basal_scale=basal)
+              assert row['scheduled_food_units']==4500 and row['energy_topup_ticks']==0
+              assert row['energy_topup']==row['threshold_bypass_births']==row['relaxed_budget_births']==0
+              f=row['focal']
+              if f is None:
+                  results[arm]=None
+                  continue
+              k=f['id'];born=f['born']
+              record=next(x for x in row['records'] if x['id']==k)
+              hunt=row['focal_hunt']
+              first_gain=hunt.get('first_gain')
+              contact=hunt.get('first_contact')
+              meal=row['first_prey_gain_s'].get(k)
+              first_parent=next((x['time'] for x in row['births'] if k in x['parents']),None)
+              results[arm]=dict(start=hashlib.sha256(json.dumps(f,sort_keys=True).encode()).hexdigest(),
+                  start_energy=f['energy'],pos=f['position'],born=born,eligible=(row['seconds']>=born+150-1e-8 or record['death'] is not None),
+                  alive_30s=record['age']>=30-1e-8, fed_30s=meal is not None and meal<=born+30+1e-8,contact_30s=contact is not None,
+                  parent_by_150=first_parent is not None and first_parent<=born+150+1e-8,
+                  hunt=hunt, death_age=None if record['death'] is None else round(record['death']-born,6))
+          assert len({None if a is None else a['start'] for a in results.values()})==1
+          print('R35K_SPIDER_EFFICIENCY '+json.dumps(dict(seed=seed,ordinal=ordinal,arms=results),sort_keys=True),flush=True)
+          PY
