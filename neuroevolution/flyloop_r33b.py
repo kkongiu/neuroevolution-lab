@@ -28,6 +28,46 @@ class Agent(enc.Agent):
         if not m.available(self.state(t)):self.motivation=0.
         return self.move(**kwargs)
 
+def swept_gap(p,q,u,v):
+    """Minimum simultaneous separation on the two straight displacement segments."""
+    a=(p[0]-u[0],p[1]-u[1]);b=(q[0]-v[0]-a[0],q[1]-v[1]-a[1])
+    d=b[0]**2+b[1]**2
+    t=max(0.,min(1.,-(a[0]*b[0]+a[1]*b[1])/d)) if d else 0.
+    return math.hypot(a[0]+t*b[0],a[1]+t*b[1])
+
+def focal_slide(live,old,k,species):
+    """Conservative tangential response for one unambiguous ragno-ragno collision."""
+    if k not in old:return set()
+    by_id={a.individual.individual_id:a for a in live}
+    new={i:(a.w.body.x,a.w.body.y) for i,a in by_id.items()}
+    colliding=lambda i:[j for j in new if j!=i and math.dist(new[i],new[j])<.6-1e-10]
+    partners=colliding(k)
+    if len(partners)!=1:return set()
+    j=partners[0]
+    if species[j]!='predator' or colliding(j)!=[k]:return set()
+    if any(by_id[i].w.body.prev_collision for i in (k,j)):return set()
+    dx=old[j][0]-old[k][0];dy=old[j][1]-old[k][1]
+    d=math.hypot(dx,dy)
+    if d<.6-1e-10:return set()
+    nx,ny=dx/d,dy/d
+    normal=(new[j][0]-new[k][0])*nx+(new[j][1]-new[k][1])*ny
+    amount=max(0.,(.600000001-normal)/2)
+    cand={k:(new[k][0]-amount*nx,new[k][1]-amount*ny),j:(new[j][0]+amount*nx,new[j][1]+amount*ny)}
+    if swept_gap(old[k],cand[k],old[j],cand[j])<.6-1e-10:return set()
+    for i,p in cand.items():
+        w=by_id[i].w;o=old[i]
+        n=max(1,math.ceil(math.dist(o,p)/.01))
+        if any(w.blocked(o[0]+(p[0]-o[0])*t/n,o[1]+(p[1]-o[1])*t/n) for t in range(1,n+1)):return set()
+        for u in new:
+            if u in cand:continue
+            if min(swept_gap(o,p,old[u],new[u]),math.dist(p,old[u]))<.6-1e-10:return set()
+    for i,p in cand.items():
+        b=by_id[i].w.body
+        proposed=math.dist(old[i],new[i])
+        b.speed*=min(1.,math.dist(old[i],p)/proposed) if proposed>1e-12 else 0.
+        b.x,b.y=p;b.prev_collision=1
+    return set(cand)
+
 def separate(agents,old,collision_pairs=None):
     # Simultaneous conservative rollback: any overlapping pair reverts to
     # its previous positions. Repeat because rollback may create another overlap.
@@ -98,7 +138,7 @@ def food_pulse_sites(origin, sites, units, layout):
         raise ValueError('Distributed layout requires five units and four known sources')
     return (origin,origin)+tuple(p for p in sites if p!=origin)
 
-def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None,founder_override=None,live_limit=None,physical_seconds=False,observer=None,predators=0,rare=False,prey_count=2,food_multiplier=1,checkpoint=None,predator_genome_transform=None,predator_energy_floor=False,predator_survival_floor=False,predator_mating_gate_only=False,predator_reproduction_cost=m.OVERHEAD,predator_reproduction_reserve=m.MIN_RESERVE,food_layout='clustered', initial_predator=None, hunt_observer=None, random_birth_species=(),predator_birth_radius=None,focal_spider_birth=None,mute_focal_partner_cues=False,focal_follow_s=150.,focal_forward_scale=1.,focal_basal_scale=1.,focal_motion_observer=None,focal_collision_observer=None):
+def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None,founder_override=None,live_limit=None,physical_seconds=False,observer=None,predators=0,rare=False,prey_count=2,food_multiplier=1,checkpoint=None,predator_genome_transform=None,predator_energy_floor=False,predator_survival_floor=False,predator_mating_gate_only=False,predator_reproduction_cost=m.OVERHEAD,predator_reproduction_reserve=m.MIN_RESERVE,food_layout='clustered', initial_predator=None, hunt_observer=None, random_birth_species=(),predator_birth_radius=None,focal_spider_birth=None,mute_focal_partner_cues=False,focal_follow_s=150.,focal_forward_scale=1.,focal_basal_scale=1.,focal_motion_observer=None,focal_collision_observer=None,slide_focal_spider_contact=False):
     if physical_seconds:
         ticks=round(horizon/DT)
         assert abs(ticks*DT-horizon)<1e-8
@@ -116,6 +156,7 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
         raise ValueError('Invalid focal mechanics factors')
     focal=None
     focal_hunt={}
+    focal_slide_ticks=0
     focal_cue_decisions=0
     first_prey_gain_s={}
     birth_rng={sp:random.Random((seed+1)*10000019+(env+1)*7919+salt)
@@ -220,9 +261,11 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
         old={a.individual.individual_id:a.state(t).position for a in live}
         steps=[a.move_at(t,forward_scale=focal_forward_scale,basal_scale=focal_basal_scale)
                if focal is not None and a.individual.individual_id==focal['id'] else a.move_at(t) for a in live]
+        slid=focal_slide(live,old,focal['id'],species) if slide_focal_spider_contact and focal is not None else set()
+        if slid:focal_slide_ticks+=1
         watch=focal_collision_observer is not None and focal is not None and t+DT<=focal['born']+30+1e-8
         collision_pairs=set() if watch else None
-        hit=separate(live,old,collision_pairs);contacts+=len(hit)
+        hit=separate(live,old,collision_pairs)|slid;contacts+=len(hit)
         if watch:
             k=focal['id']; target=agents[k]
             for agent,move in zip(live,steps):
@@ -351,7 +394,7 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
     offspring=[r for r in records if r['generation']>0]
     mature=[r for r in offspring if (r['death'] if r['death'] is not None else final_t)-r['born']>=m.MATURITY]
     return dict(species=species,population=population,attacks=attacks,predation_loss=predation_loss,transfers=transfers,seed=seed,env=env,interval=interval,mode=mode,reason=reason,seconds=final_t,
-        births=births,deaths=deaths,records=records,trace=trace,peak=peak,first_prey_gain_s=first_prey_gain_s,focal=focal,focal_cue_decisions=focal_cue_decisions,focal_hunt=focal_hunt,
+        births=births,deaths=deaths,records=records,trace=trace,peak=peak,first_prey_gain_s=first_prey_gain_s,focal=focal,focal_cue_decisions=focal_cue_decisions,focal_hunt=focal_hunt,focal_slide_ticks=focal_slide_ticks,
         alive=sum(r['alive'] for r in records),offspring_fed=sum(r['meals']>0 for r in offspring),
         offspring_mature=len(mature),offspring_reproduced=len({p for e in births for p in e['parents'] if agents[p].individual.generation>0}),
         max_generation=max(r['generation'] for r in records),blocked_births=blocked_births,
