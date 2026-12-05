@@ -28,7 +28,7 @@ class Agent(enc.Agent):
         if not m.available(self.state(t)):self.motivation=0.
         return self.move(**kwargs)
 
-def separate(agents,old):
+def separate(agents,old,collision_pairs=None):
     # Simultaneous conservative rollback: any overlapping pair reverts to
     # its previous positions. Repeat because rollback may create another overlap.
     hit=set()
@@ -36,6 +36,8 @@ def separate(agents,old):
         pairs=[(a,b) for i,a in enumerate(agents) for b in agents[i+1:]
             if math.dist((a.w.body.x,a.w.body.y),(b.w.body.x,b.w.body.y))<.6-1e-10]
         if not pairs:break
+        if collision_pairs is not None:
+            collision_pairs.update((a.individual.individual_id,b.individual.individual_id) for a,b in pairs)
         ids={a.individual.individual_id for pair in pairs for a in pair}
         if ids<=hit:raise AssertionError('pre-existing overlap')
         hit.update(ids)
@@ -96,7 +98,7 @@ def food_pulse_sites(origin, sites, units, layout):
         raise ValueError('Distributed layout requires five units and four known sources')
     return (origin,origin)+tuple(p for p in sites if p!=origin)
 
-def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None,founder_override=None,live_limit=None,physical_seconds=False,observer=None,predators=0,rare=False,prey_count=2,food_multiplier=1,checkpoint=None,predator_genome_transform=None,predator_energy_floor=False,predator_survival_floor=False,predator_mating_gate_only=False,predator_reproduction_cost=m.OVERHEAD,predator_reproduction_reserve=m.MIN_RESERVE,food_layout='clustered', initial_predator=None, hunt_observer=None, random_birth_species=(),predator_birth_radius=None,focal_spider_birth=None,mute_focal_partner_cues=False,focal_follow_s=150.,focal_forward_scale=1.,focal_basal_scale=1.,focal_motion_observer=None):
+def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None,founder_override=None,live_limit=None,physical_seconds=False,observer=None,predators=0,rare=False,prey_count=2,food_multiplier=1,checkpoint=None,predator_genome_transform=None,predator_energy_floor=False,predator_survival_floor=False,predator_mating_gate_only=False,predator_reproduction_cost=m.OVERHEAD,predator_reproduction_reserve=m.MIN_RESERVE,food_layout='clustered', initial_predator=None, hunt_observer=None, random_birth_species=(),predator_birth_radius=None,focal_spider_birth=None,mute_focal_partner_cues=False,focal_follow_s=150.,focal_forward_scale=1.,focal_basal_scale=1.,focal_motion_observer=None,focal_collision_observer=None):
     if physical_seconds:
         ticks=round(horizon/DT)
         assert abs(ticks*DT-horizon)<1e-8
@@ -218,7 +220,16 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
         old={a.individual.individual_id:a.state(t).position for a in live}
         steps=[a.move_at(t,forward_scale=focal_forward_scale,basal_scale=focal_basal_scale)
                if focal is not None and a.individual.individual_id==focal['id'] else a.move_at(t) for a in live]
-        hit=separate(live,old);contacts+=len(hit)
+        watch=focal_collision_observer is not None and focal is not None and t+DT<=focal['born']+30+1e-8
+        collision_pairs=set() if watch else None
+        hit=separate(live,old,collision_pairs);contacts+=len(hit)
+        if watch:
+            k=focal['id']; target=agents[k]
+            for agent,move in zip(live,steps):
+                if agent is target:
+                    others={y if x==k else x for x,y in collision_pairs if k in (x,y)}
+                    focal_collision_observer(t+DT-focal['born'],target,live,species,old,bool(move['collision']),others)
+                    break
         if focal_motion_observer is not None and focal is not None and t+DT<=focal['born']+30+1e-8:
             focal_motion_observer(t+DT-focal['born'],agents[focal['id']],live,species,old,hit)
         meals+=feed([a for a in live if species[a.individual.individual_id]=='prey'],food,t)
