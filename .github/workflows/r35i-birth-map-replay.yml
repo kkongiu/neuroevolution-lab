@@ -1,0 +1,46 @@
+name: R35I Map Replay
+on:
+  push:
+    branches: [r34f-genetic-competition]
+    paths: ['.github/workflows/r35i-birth-map-replay.yml']
+  workflow_dispatch:
+jobs:
+  map:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [standard, near, global]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 7c79bcb55b77963d159f0a4fd905e12e29bff810
+      - run: |
+          python - <<'PY'
+          import json, math, os
+          from neuroevolution import flyloop_r33b as sim
+          parents={}
+          def capture(a,b,c,event):
+              parents[c.id]=[a.position,b.position]
+              return c,event
+          arm=os.environ['ARM']
+          row=sim.episode(42303,48301,2,'pheromone',horizon=1800,physical_seconds=True,live_limit=48,predators=4,
+              prey_count=12,rare=False,food_multiplier=5,food_layout='clustered',
+              random_birth_species=('prey',) if arm=='standard' else ('prey','predator'),
+              predator_birth_radius=2.5 if arm=='near' else None,focal_spider_birth=3,focal_follow_s=30,birth_transform=capture)
+          births=[b for b in row['births'] if row['species'][b['child']]=='predator'][:3]
+          assert len(births)==3
+          end=births[-1]['time']
+          flies=[b['position'] for b in row['births'] if row['species'][b['child']]=='prey' and b['time']<=end][:30]
+          out=[]
+          for b in births:
+              p=parents[b['child']]
+              mid=[sum(s)/2 for s in zip(*p)]
+              dist=math.dist(mid,b['position'])
+              if arm=='near':assert dist<=2.5+1e-8
+              out.append(dict(pos=b['position'],parents=p,mid=mid,t=b['time'],dist=dist))
+          print('R35I_MAP '+json.dumps(dict(arm=arm,seed=42303,spiders=out,flies=flies)),flush=True)
+          PY
+        env:
+          ARM: ${{ matrix.arm }}
