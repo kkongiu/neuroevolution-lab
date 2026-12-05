@@ -55,7 +55,7 @@ class Agent:
         if mode=='pheromone':
             samples=mating.sectors(self.state(t),snapshot,w.body.heading,ANGLES)
             self.motivation,self.partner=motivation(self.state(t),samples)
-    def move(self):
+    def move(self,*,forward_scale=1.,basal_scale=1.):
         w=self.w;b=w.body;g=self.individual.genome
         temp,sensors=aq.c.thermal_sense(w,1.)
         # Preserve ancestral thermal/contact override; satiety affects food/ordinary drive only.
@@ -69,7 +69,8 @@ class Agent:
         cmd=tuple(x*capacity for x in cmd)
         if self.reflex:cmd=self.reflex.command_limited(cmd,capacity,urgency>0. or bool(b.prev_collision))
         w.food=[] # feeding resolved once for the shared pool after both moves
-        st=aq.ground_model.ground_integrate(w,cmd,COST)
+        cost=COST if basal_scale==1. else costs.policy('work',basal_scale=basal_scale)
+        st=aq.ground_model.ground_integrate(w,cmd,cost,forward_scale=forward_scale,basal_scale=basal_scale)
         self.cost+=st['metabolic_cost']
         return st
     def finish(self,old,st,contact):
