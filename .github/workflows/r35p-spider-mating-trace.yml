@@ -1,0 +1,172 @@
+name: R35P Spider Mating Trace
+on:
+  push:
+    branches: [r34f-genetic-competition]
+    paths: ['.github/workflows/r35p-spider-mating-trace.yml']
+  workflow_dispatch:
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [42405]
+        arm: [rollback, slide]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Trace mating gates without changing the paired ecosystems
+        env:
+          SEED: ${{ matrix.seed }}
+          ARM: ${{ matrix.arm }}
+        run: |
+          python - <<'PY'
+          import json, math, os, statistics
+          from types import SimpleNamespace as NS
+          from neuroevolution import flyloop_r33b as sim
+
+          # Experiment only: reuse the checked R35N pair response without changing
+          # the default engine. Ambiguous contacts keep the original rollback.
+          original_separate=sim.separate
+          slide_ticks=0
+          slide_pairs=0
+          def with_slide(species):
+              def resolve(live,old,collision_pairs=None):
+                  global slide_ticks,slide_pairs
+                  spiders=[a for a in live if species[a.individual.individual_id]=='predator']
+                  starts={a.individual.individual_id:(a.w.body.x,a.w.body.y) for a in spiders}
+                  slid=set()
+                  for i,a in enumerate(spiders):
+                      k=a.individual.individual_id
+                      if k in slid:continue
+                      if not any(math.dist(starts[k],starts[b.individual.individual_id])<.6-1e-10
+                                 and b.individual.individual_id not in slid for b in spiders[i+1:]):
+                          continue
+                      slid.update(sim.focal_slide(live,old,k,species))
+                  if slid:
+                      slide_ticks+=1
+                      slide_pairs+=len(slid)//2
+                  return original_separate(live,old,collision_pairs)|slid
+              return resolve
+
+          def mock(k,x,y,blocked=lambda x,y:False):
+              return NS(individual=NS(individual_id=k),
+                        w=NS(blocked=blocked,body=NS(x=x,y=y,speed=.4,prev_collision=0)))
+          old={'a':(1.,1.),'b':(1.8,1.)}
+          a,b=mock('a',1.2,1.1),mock('b',1.6,1.)
+          assert with_slide({'a':'predator','b':'predator'})([a,b],old)=={'a','b'}
+          assert slide_pairs==1 and math.dist((a.w.body.x,a.w.body.y),(b.w.body.x,b.w.body.y))>=.6
+          a,b=mock('a',1.2,1.1),mock('b',1.6,1.)
+          assert with_slide({'a':'predator','b':'prey'})([a,b],old)=={'a','b'}
+          assert slide_pairs==1 and (a.w.body.x,a.w.body.y)==old['a']
+          a,b=mock('a',1.2,1.1,lambda x,y:y>1.05),mock('b',1.6,1.)
+          assert with_slide({'a':'predator','b':'predator'})([a,b],old)=={'a','b'}
+          assert slide_pairs==1 and (a.w.body.x,a.w.body.y)==old['a']
+          slide_ticks=slide_pairs=0
+
+          seed=int(os.environ['SEED'])
+          arm=os.environ['ARM']
+          assert arm in ('rollback','slide')
+          food=5
+          layout='clustered'
+          radius=2.5
+          horizon=1800
+          cap=48
+          # The live species dictionary is local to episode. Derive and retain
+          # it from the caller once; its entries grow as offspring are born.
+          if arm=='slide':
+              import sys
+              resolver=None
+              def apply(live,old,collision_pairs=None):
+                  global resolver
+                  if resolver is None:
+                      resolver=with_slide(sys._getframe(1).f_locals['species'])
+                  return resolver(live,old,collision_pairs)
+              sim.separate=apply
+          from collections import Counter
+          mating=sim.m
+          original_choices=mating.choices
+          profile={}
+          def inspect(population,**kwargs):
+              accepted=original_choices(population,**kwargs)
+              # Only the predator choices call supplies a reproduction budget.
+              if 'reserve' not in kwargs:return accepted
+              adults=[o for o in population if o.age>=mating.MATURITY]
+              if not adults:return accepted
+              get_gate=lambda o:max(o.genes.threshold,kwargs['reserve']+o.genes.investment+kwargs['overhead'])
+              avail={o.id:mating.available(o,**kwargs) for o in adults}
+              chosen={tuple(sorted(ids)) for ids in accepted}
+              for a in adults:
+                  if a.individual.generation==0:continue
+                  rec=profile.setdefault(a.id,dict(ticks=Counter(),partners={},max_energy=0.,min_distance=None))
+                  c=rec['ticks']
+                  c['adult']+=1
+                  c['ready_self']+=avail[a.id]
+                  rec['max_energy']=max(rec['max_energy'],a.energy)
+                  rec['energy_gate']=get_gate(a)
+                  candidates=[b for b in adults if b.id!=a.id]
+                  if candidates:
+                      c['other_adult']+=1
+                      closest=min(math.dist(a.position,b.position) for b in candidates)
+                      rec['min_distance']=closest if rec['min_distance'] is None else min(closest,rec['min_distance'])
+                  for b in candidates:
+                      if math.dist(a.position,b.position)>mating.CONTACT:continue
+                      key=tuple(sorted((a.id,b.id)))
+                      if a.id<b.id or b.individual.generation==0:
+                          pair_ticks['adult_contact']+=1
+                      p=rec['partners'].setdefault(b.id,dict(ticks=Counter(),energy_a_max=0.,energy_b_max=0.,
+                          first_energy=[round(a.energy,3),round(b.energy,3)],min_combined_shortfall=None,
+                          gate_b=get_gate(b),generation_b=b.individual.generation))
+                      flags=p['ticks']
+                      flags['contact']+=1
+                      p['energy_a_max']=max(p['energy_a_max'],a.energy)
+                      p['energy_b_max']=max(p['energy_b_max'],b.energy)
+                      shortfall=max(0.,get_gate(a)-a.energy)+max(0.,get_gate(b)-b.energy)
+                      p['min_combined_shortfall']=shortfall if p['min_combined_shortfall'] is None else min(shortfall,p['min_combined_shortfall'])
+                      flags['low_self']+=a.energy<get_gate(a)
+                      flags['low_partner']+=b.energy<get_gate(b)
+                      flags['both_energy']+=shortfall==0
+                      flags['either_cooldown']+=a.refractory>0 or b.refractory>0
+                      flags['both_ready']+=avail[a.id] and avail[b.id]
+                      compatible=mating.compatible(a,b,**kwargs)
+                      flags['compatible']+=compatible
+                      flags['selected']+=key in chosen
+              return accepted
+          pair_ticks=Counter()
+          mating.choices=inspect
+          try:
+              row=sim.episode(seed,48301,2,'pheromone',horizon=horizon,physical_seconds=True,
+                             live_limit=cap,predators=4,prey_count=12,rare=False,food_multiplier=food,
+                             food_layout=layout,random_birth_species=('prey','predator'),
+                             predator_birth_radius=radius)
+          finally:
+              sim.separate=original_separate
+              mating.choices=original_choices
+          spiders=[x for x in row['records'] if row['species'][x['id']]=='predator' and x['generation']>0]
+          births=[b for b in row['births'] if row['species'][b['child']]=='predator']
+          fed=sum(row['first_prey_gain_s'].get(x['id'],float('inf'))<=x['born']+30+1e-8 for x in spiders)
+          late=[b for b in births if b['time']>=1200]
+          expected=(41,20,12,0) if arm=='rollback' else (5,4,1,236)
+          assert row['seconds']==1800 and (len(births),fed,len(late),slide_pairs)==expected
+          assert row['energy_topup_ticks']==row['threshold_bypass_births']==row['relaxed_budget_births']==0
+          compact=[]
+          for x in spiders:
+              p=profile.get(x['id'],{'ticks':{},'partners':{},'max_energy':0.,'min_distance':None})
+              mer=Counter()
+              for rec in p['partners'].values():
+                  mer.update(rec['ticks'])
+              best=sorted(p['partners'].items(),key=lambda z:(z[1]['min_combined_shortfall'],-z[1]['ticks']['contact'],z[0]))[:2]
+              compact.append(dict(id=x['id'],gen=x['generation'],born=x['born'],death=x['death'],
+                  first_meal=row['first_prey_gain_s'].get(x['id']),distance=p['min_distance'],
+                  adult_max_energy=round(p['max_energy'],3),energy_gate=p.get('energy_gate'),ticks=p['ticks'],
+                  contacts=dict(mer),distinct_partners=len(p['partners']),best_contacts=best,
+                  offspring=sum(x['id'] in b['parents'] for b in births)))
+          for entry in compact:
+              print('R35P_SPIDER '+json.dumps(entry,sort_keys=True),flush=True)
+          print('R35P_SUMMARY '+json.dumps(dict(arm=arm,seed=seed,spider_births=len(births),fed_30=fed,
+                late_births=len(late),slide_pairs=slide_pairs,blocked_births=row['blocked_births'],
+                spiders=len(compact)),sort_keys=True),flush=True)
+          PY
