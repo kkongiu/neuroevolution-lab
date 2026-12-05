@@ -1,0 +1,73 @@
+name: R35L Spider Pursuit Replay
+on:
+  push:
+    branches: [r34f-genetic-competition]
+    paths: ['.github/workflows/r35l-spider-pursuit-replay.yml']
+  workflow_dispatch:
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        case: ['42302:1', '42304:1', '42305:2', '42306:2', '42308:2']
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          import hashlib, json, math, os, statistics
+          from neuroevolution import flyloop_r33b as sim
+          seed,ordinal=map(int,os.environ['CASE'].split(':'))
+          out={}
+          for arm,(forward,basal) in dict(control=(1.,1.),both=(1.2,.8)).items():
+              trace=[]
+              def probe(age,target,live,species,old,hit):
+                  if not target.state(0).alive:return
+                  body=target.w.body
+                  xy=(body.x,body.y)
+                  k=target.individual.individual_id
+                  prey=[a for a in live if species[a.individual.individual_id]=='prey' and a.state(0).alive]
+                  if not prey:return
+                  x=min(prey,key=lambda a:math.dist(xy,(a.w.body.x,a.w.body.y)))
+                  q=x.individual.individual_id
+                  p=(x.w.body.x,x.w.body.y)
+                  angle=math.atan2(p[1]-xy[1],p[0]-xy[0])
+                  err=abs((angle-body.heading+math.pi)%(2*math.pi)-math.pi)*180/math.pi
+                  d=math.dist(xy,p)
+                  middle=math.dist(xy,old[q])
+                  trace.append(dict(age=age,d=d,err=err,target=q,energy=body.energy,
+                      own_closure=math.dist(old[k],old[q])-middle,prey_closure=middle-d,
+                      advance=math.dist(old[k],xy),base_forward=target.baseline[0],
+                      speed=body.speed,blocked=(k in hit or bool(body.prev_collision))))
+              row=sim.episode(seed,48301,2,'pheromone',horizon=1800,physical_seconds=True,
+                             live_limit=48,predators=4,prey_count=12,rare=False,food_multiplier=5,
+                             food_layout='clustered',random_birth_species=('prey','predator'),
+                             predator_birth_radius=2.5,focal_spider_birth=ordinal,
+                             focal_forward_scale=forward,focal_basal_scale=basal,
+                             focal_motion_observer=probe,focal_follow_s=30.)
+              assert row['focal'] is not None and trace
+              focal=row['focal'];k=focal['id'];f=row['focal_hunt']
+              close=[a for a in trace if .8<a['d']<=2.]
+              first_gain=row['first_prey_gain_s'].get(k)
+              summary=dict(start=hashlib.sha256(json.dumps(focal,sort_keys=True).encode()).hexdigest(),
+                  start_distance=trace[0]['d'], min_trace=min(trace,key=lambda a:a['d']),
+                  fed_30s=first_gain is not None and first_gain<=focal['born']+30+1e-8,
+                  seconds_within_2=sum(t['d']<=2. for t in trace)*sim.DT,
+                  seconds_close_not_contact=len(close)*sim.DT,
+                  aligned_close_fraction=sum(t['err']<=45 for t in close)/len(close) if close else None,
+                  blocked_close_fraction=sum(t['blocked'] for t in close)/len(close) if close else None,
+                  closing_close_fraction=sum(t['own_closure']+t['prey_closure']>0 for t in close)/len(close) if close else None,
+                  own_closure_close=sum(t['own_closure'] for t in close),prey_closure_close=sum(t['prey_closure'] for t in close),
+                  changes_nearest=sum(a['target']!=b['target'] for a,b in zip(trace,trace[1:])),
+                  first_contact=f.get('first_contact'),
+                  samples=[[round(t['age'],2),round(t['d'],2),round(t['err']),round(t['energy'],1),int(t['blocked'])]
+                           for i,t in enumerate(trace) if i%20==0])
+              out[arm]=summary
+          assert out['control']['start']==out['both']['start']
+          expected=(seed,ordinal)==(42308,2)
+          assert not out['control']['fed_30s'] and out['both']['fed_30s']==expected
+          print('R35L_SPIDER_PURSUIT '+json.dumps(dict(seed=seed,ordinal=ordinal,arms=out),sort_keys=True),flush=True)
+          PY
+        env:
+          CASE: ${{ matrix.case }}
