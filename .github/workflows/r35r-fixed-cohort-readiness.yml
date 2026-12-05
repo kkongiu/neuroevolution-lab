@@ -1,0 +1,99 @@
+name: R35R Fixed Cohort Readiness
+on:
+  push:
+    branches: [r34f-genetic-competition]
+    paths: ['.github/workflows/r35r-fixed-cohort-readiness.yml']
+  workflow_dispatch:
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [42401, 42402, 42403, 42404, 42405, 42406, 42407, 42408]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Observe the first two offspring per world for 120 seconds after maturity
+        env:
+          SEED: ${{ matrix.seed }}
+        run: |
+          python - <<'PY'
+          import json, math, os
+          from collections import Counter
+          from neuroevolution import flyloop_r33b as sim
+          mating=sim.m
+          choices=mating.choices
+          seen={}
+          WINDOW=120.
+          def inspect(population,**kwargs):
+              accepted=choices(population,**kwargs)
+              if 'reserve' not in kwargs:return accepted
+              adults=[o for o in population if o.age>=mating.MATURITY]
+              watched=[o for o in adults if o.individual.generation>0 and o.age<mating.MATURITY+WINDOW-1e-8]
+              if not watched:return accepted
+              floor=lambda o:max(o.genes.threshold,kwargs['reserve']+o.genes.investment+kwargs['overhead'])
+              energy={x.id:x.energy>=floor(x) for x in adults}
+              available={x.id:mating.available(x,**kwargs) for x in adults}
+              selected={k for ids in accepted for k in ids}
+              for a in watched:
+                  row=seen.setdefault(a.id,dict(ticks=Counter(),contact_adults=set(),
+                    contact_while_both_energetic=set(),max_energy=0.,threshold=floor(a)))
+                  c=row['ticks']
+                  others=[b for b in adults if a.id!=b.id]
+                  close=[b for b in others if math.dist(a.position,b.position)<=mating.CONTACT]
+                  close_energised=[b for b in close if energy[a.id] and energy[b.id]]
+                  close_available=[b for b in close_energised if available[a.id] and available[b.id]]
+                  c['alive']+=1
+                  c['self_energy']+=energy[a.id]
+                  c['self_available']+=available[a.id]
+                  c['other_adult']+=bool(others)
+                  c['other_energy_anywhere']+=any(energy[b.id] for b in others)
+                  c['both_energy_anywhere']+=energy[a.id] and any(energy[b.id] for b in others)
+                  c['contact']+=bool(close)
+                  c['contact_both_energy']+=bool(close_energised)
+                  c['contact_both_available']+=bool(close_available)
+                  c['compatible']+=any(mating.compatible(a,b,**kwargs) for b in close_available)
+                  c['selected']+=a.id in selected
+                  row['contact_adults'].update(b.id for b in close)
+                  row['contact_while_both_energetic'].update(b.id for b in close_energised)
+                  row['max_energy']=max(a.energy,row['max_energy'])
+                  assert bool(close_available)<=bool(close_energised)<=bool(close)
+              return accepted
+
+          seed=int(os.environ['SEED'])
+          mating.choices=inspect
+          try:
+              row=sim.episode(seed,48301,2,'pheromone',horizon=1800,physical_seconds=True,
+                             live_limit=48,predators=4,prey_count=12,rare=False,food_multiplier=5,
+                             food_layout='clustered',random_birth_species=('prey','predator'),predator_birth_radius=2.5)
+          finally:
+              mating.choices=choices
+          births=[b for b in row['births'] if row['species'][b['child']]=='predator']
+          first_two=sorted(births,key=lambda b:(b['time'],b['child']))[:2]
+          assert len(first_two)==2 and all(b['time']+mating.MATURITY+WINDOW<=row['seconds']+1e-8 for b in first_two)
+          assert row['seconds']==1800 and row['energy_topup_ticks']==row['threshold_bypass_births']==row['relaxed_budget_births']==0
+          output=[]
+          for b in first_two:
+              k=b['child']
+              p=seen.get(k,dict(ticks={},contact_adults=set(),contact_while_both_energetic=set(),max_energy=None,threshold=None))
+              c=p['ticks']
+              assert c.get('alive',0)<=round(WINDOW/sim.DT)
+              assert c.get('contact_both_energy',0)<=c.get('both_energy_anywhere',0)<=c.get('self_energy',0)<=c.get('alive',0)
+              born=b['time']
+              first_meal=row['first_prey_gain_s'].get(k)
+              first_child=next((x['time'] for x in births if k in x['parents']),None)
+              output.append(dict(id=k,born=born,gen=b['generation'],max_energy=p['max_energy'],threshold=p['threshold'],ticks=c,
+                  first_meal_age=None if first_meal is None else round(first_meal-born,3), partners=len(p['contact_adults']),
+                  eligible_energy_partners=len(p['contact_while_both_energetic']),
+                  reproduced_in_window=first_child is not None and born+mating.MATURITY-1e-8<=first_child<born+mating.MATURITY+WINDOW-1e-8))
+          cohort=[b for b in births if b['time']+30<=row['seconds']+1e-8]
+          fed=sum(row['first_prey_gain_s'].get(b['child'],float('inf'))<=b['time']+30+1e-8 for b in cohort)
+          assert (fed,len(cohort))=={42401:(15,26),42402:(6,7),42403:(2,2),42404:(7,11),42405:(20,41),42406:(21,34),42407:(3,3),42408:(40,59)}[seed]
+          print('R35R_FIXED_COHORT '+json.dumps(dict(seed=seed,window_s=WINDOW,dt=sim.DT,
+                  cohort=output,spider_births=len(births),cohort_fed_30=fed,
+                  late_births=sum(b['time']>=1200 for b in births)),sort_keys=True),flush=True)
+          PY
