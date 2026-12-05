@@ -30,7 +30,7 @@ GROUND=Params()
 AIR=Params(drag=.75,yaw_drag=.10,forward=.9,reverse=.9,torque=.20)
 MODELS=('legacy','ground','air')
 
-def step(s,cmd,model,dt):
+def step(s,cmd,model,dt,*,forward_scale=1.):
     throttle,steer=cmd
     if not all(math.isfinite(x) and -1<=x<=1 for x in cmd):raise ValueError(cmd)
     if model=='legacy':
@@ -49,7 +49,7 @@ def step(s,cmd,model,dt):
     oldspeed=math.hypot(oldvx,oldvy)
     s.omega+=(torque-p.yaw_drag*s.omega)/p.inertia*dt
     if model=='ground':
-        force=throttle*(p.forward if throttle>=0 else p.reverse)
+        force=throttle*(p.forward*forward_scale if throttle>=0 else p.reverse)
         s.v+=(force-p.drag*s.v)/p.mass*dt
         bound=p.lateral/max(abs(s.v),1e-12)
         s.omega=max(-bound,min(bound,s.omega))
