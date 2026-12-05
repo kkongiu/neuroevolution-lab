@@ -24,9 +24,9 @@ class Agent(enc.Agent):
         b=self.w.body
         return m.Organism(self.individual,self.genes,(b.x,b.y),b.energy,max(0.,t-self.born),
             max(0.,self.ready_at-t),b.integrity)
-    def move_at(self,t):
+    def move_at(self,t,**kwargs):
         if not m.available(self.state(t)):self.motivation=0.
-        return self.move()
+        return self.move(**kwargs)
 
 def separate(agents,old):
     # Simultaneous conservative rollback: any overlapping pair reverts to
@@ -96,7 +96,7 @@ def food_pulse_sites(origin, sites, units, layout):
         raise ValueError('Distributed layout requires five units and four known sources')
     return (origin,origin)+tuple(p for p in sites if p!=origin)
 
-def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None,founder_override=None,live_limit=None,physical_seconds=False,observer=None,predators=0,rare=False,prey_count=2,food_multiplier=1,checkpoint=None,predator_genome_transform=None,predator_energy_floor=False,predator_survival_floor=False,predator_mating_gate_only=False,predator_reproduction_cost=m.OVERHEAD,predator_reproduction_reserve=m.MIN_RESERVE,food_layout='clustered', initial_predator=None, hunt_observer=None, random_birth_species=(),predator_birth_radius=None,focal_spider_birth=None,mute_focal_partner_cues=False,focal_follow_s=150.):
+def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_transform=None,founder_override=None,live_limit=None,physical_seconds=False,observer=None,predators=0,rare=False,prey_count=2,food_multiplier=1,checkpoint=None,predator_genome_transform=None,predator_energy_floor=False,predator_survival_floor=False,predator_mating_gate_only=False,predator_reproduction_cost=m.OVERHEAD,predator_reproduction_reserve=m.MIN_RESERVE,food_layout='clustered', initial_predator=None, hunt_observer=None, random_birth_species=(),predator_birth_radius=None,focal_spider_birth=None,mute_focal_partner_cues=False,focal_follow_s=150.,focal_forward_scale=1.,focal_basal_scale=1.):
     if physical_seconds:
         ticks=round(horizon/DT)
         assert abs(ticks*DT-horizon)<1e-8
@@ -110,7 +110,10 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
         raise ValueError('Invalid focal offspring or follow-up duration')
     if mute_focal_partner_cues and focal_spider_birth is None:
         raise ValueError('Need a focal offspring to disable partner cues')
+    if not all(math.isfinite(x) and x>0 for x in (focal_forward_scale,focal_basal_scale)):
+        raise ValueError('Invalid focal mechanics factors')
     focal=None
+    focal_hunt={}
     focal_cue_decisions=0
     first_prey_gain_s={}
     birth_rng={sp:random.Random((seed+1)*10000019+(env+1)*7919+salt)
@@ -213,13 +216,25 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
         if observer is not None and tick%20==0:
             observer(t,tuple(food),tuple((o.id,o.position,o.energy) for o in snapshot))
         old={a.individual.individual_id:a.state(t).position for a in live}
-        steps=[a.move_at(t) for a in live]
+        steps=[a.move_at(t,forward_scale=focal_forward_scale,basal_scale=focal_basal_scale)
+               if focal is not None and a.individual.individual_id==focal['id'] else a.move_at(t) for a in live]
         hit=separate(live,old);contacts+=len(hit)
         meals+=feed([a for a in live if species[a.individual.individual_id]=='prey'],food,t)
         if focus:
             near={a.individual.individual_id for a in live if a.individual.individual_id in focus and a.state(t).alive and
                   any(species[b.individual.individual_id]=='prey' and b.state(t).alive and
                       math.dist(a.state(t).position,b.state(t).position)<=.8 for b in live)}
+        if focal is not None and t+DT<=focal['born']+30+1e-8:
+            target=agents[focal['id']]
+            st=target.state(t+DT)
+            if st.alive:
+                ds=[math.dist(st.position,b.state(t+DT).position) for b in live
+                    if species[b.individual.individual_id]=='prey' and b.state(t+DT).alive]
+                if ds:
+                    d=min(ds)
+                    focal_hunt['min_distance_30s']=min(d,focal_hunt.get('min_distance_30s',d))
+                    if d<=.8 and 'first_contact' not in focal_hunt:
+                        focal_hunt['first_contact']=dict(age=t+DT-focal['born'],energy=st.energy,distance=d)
         for a in live:
             k=a.individual.individual_id
             if species[k]!='predator' or not a.state(t).alive or a.w.body.energy>=PREDATOR_CAP:continue
@@ -230,12 +245,17 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
             debit=predation_debit(a.w.body.energy,b.w.body.energy)
             a.w.body.energy+=.75*debit;b.w.body.energy-=debit
             transfers[k]+=.75*debit;transfers[q]-=debit
-            if debit>0 and k not in first_prey_gain_s:first_prey_gain_s[k]=t+DT
+            if debit>0 and k not in first_prey_gain_s:
+                first_prey_gain_s[k]=t+DT
+                if focal is not None and k==focal['id']:
+                    focal_hunt['first_gain']=dict(age=t+DT-focal['born'],energy_before=a.w.body.energy-.75*debit)
             predation_loss+=.25*debit;attacks+=1
         if focus:hunt_observer('contact',t,near,species,transfers)
         for a,st in zip(live,steps):
             k=a.individual.individual_id
             a.finish(old[k],st,k in hit)
+            if focal is not None and k==focal['id'] and t+DT<=focal['born']+30+1e-8:
+                focal_hunt.update(distance_30s=a.distance,cost_30s=a.cost,last_energy_30s=a.w.body.energy)
             if predator_energy_floor or predator_survival_floor:topup(a,t+DT)
             if not a.state(t+DT).alive:
                 a.death=t+DT;deaths.append(dict(id=k,time=t+DT,energy=a.w.body.energy,
@@ -318,7 +338,7 @@ def episode(seed,env,interval,mode,horizon=HORIZON,limit=MAX_POPULATION,birth_tr
     offspring=[r for r in records if r['generation']>0]
     mature=[r for r in offspring if (r['death'] if r['death'] is not None else final_t)-r['born']>=m.MATURITY]
     return dict(species=species,population=population,attacks=attacks,predation_loss=predation_loss,transfers=transfers,seed=seed,env=env,interval=interval,mode=mode,reason=reason,seconds=final_t,
-        births=births,deaths=deaths,records=records,trace=trace,peak=peak,first_prey_gain_s=first_prey_gain_s,focal=focal,focal_cue_decisions=focal_cue_decisions,
+        births=births,deaths=deaths,records=records,trace=trace,peak=peak,first_prey_gain_s=first_prey_gain_s,focal=focal,focal_cue_decisions=focal_cue_decisions,focal_hunt=focal_hunt,
         alive=sum(r['alive'] for r in records),offspring_fed=sum(r['meals']>0 for r in offspring),
         offspring_mature=len(mature),offspring_reproduced=len({p for e in births for p in e['parents'] if agents[p].individual.generation>0}),
         max_generation=max(r['generation'] for r in records),blocked_births=blocked_births,
