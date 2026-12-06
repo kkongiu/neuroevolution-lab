@@ -1,8 +1,5 @@
 name: R35Y More Random Food at 60 Minutes
 on:
-  push:
-    branches: [r34f-genetic-competition]
-    paths: [.github/workflows/r35y-random-food-abundance.yml]
   workflow_dispatch:
 permissions:
   contents: read
@@ -40,6 +37,9 @@ jobs:
           original_plan = sim.enc.fields.plan
           actual_sites = set()
           original_pulse = sim.food_pulse_sites
+          original_feed = sim.feed
+          units_supplied = 0
+          units_eaten = 0
           stats = {"fly_samples": 0, "within_feeding_distance": 0, "within_2": 0, "within_8": 0}
           def free_point(generator, blocked):
               point = sim.random_birth_position(generator, blocked, (), tries=1000)
@@ -53,8 +53,16 @@ jobs:
                   schedule.extend((tick, free_point(extra_rng, world.blocked), energy) for _ in range(2))
               return tuple(schedule)
           def observe_pulse(origin, sites, units, layout):
+              global units_supplied
+              packet = original_pulse(origin, sites, units, layout)
               actual_sites.add(origin)
-              return original_pulse(origin, sites, units, layout)
+              units_supplied += len(packet)
+              return packet
+          def observe_feed(agents, foods, t):
+              global units_eaten
+              eaten = original_feed(agents, foods, t)
+              units_eaten += eaten
+              return eaten
           def observe(t, foods, states):
               if round(t / sim.DT) % 200:
                   return
@@ -70,21 +78,41 @@ jobs:
                   stats["within_2"] += gap <= 2.
                   stats["within_8"] += gap <= 8.
           current_species = {}
+          founders_by_species = {}
           def identify(phase, t, agents, species, transfers):
               global current_species
               if not current_species:
                   current_species = species
+                  for kind in ("predator", "prey"):
+                      founders_by_species[kind] = sum(v == kind for v in species.values())
               return ()
+          def save_checkpoint(snapshot):
+              population = snapshot["population"]
+              counts = {kind: sum(v == kind for v in current_species.values()) - founders_by_species[kind]
+                        for kind in ("predator", "prey")}
+              assert sum(counts.values()) == snapshot["births"]
+              progress = {
+                  "seed": seed, "simulated_seconds": snapshot["time"],
+                  "alive": {kind: population[kind] for kind in ("predator", "prey")},
+                  "births_cumulative": counts,
+                  "food_proximity_samples_cumulative": dict(stats),
+                  "food_units_supplied_cumulative": units_supplied,
+                  "food_units_eaten_cumulative": units_eaten,
+              }
+              print("R35Y_CHECKPOINT " + json.dumps(progress, sort_keys=True), flush=True)
           sim.enc.fields.plan = random_plan
           sim.food_pulse_sites = observe_pulse
+          sim.feed = observe_feed
           row = sim.episode(
               seed, 48301, 2, "pheromone", horizon=3600, physical_seconds=True,
               live_limit=48, predators=4, prey_count=12, rare=False, food_multiplier=5,
               food_layout="clustered", random_birth_species=("prey", "predator"),
               predator_birth_radius=2.5, observer=observe, hunt_observer=identify,
+              checkpoint=save_checkpoint,
           )
           for field in ("energy_topup_ticks", "energy_topup", "threshold_bypass_births", "relaxed_budget_births"):
               assert row[field] == 0, field
+          assert (units_supplied, units_eaten) == (row["supplied"], row["meals"])
           by_id = {r["id"]: r for r in row["records"]}
           sp = row["species"]
           history = row["population"]
