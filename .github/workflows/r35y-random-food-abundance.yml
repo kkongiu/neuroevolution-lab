@@ -1,16 +1,20 @@
 name: R35Y More Random Food at 60 Minutes
 on:
+  push:
+    branches: [r34f-genetic-competition]
+    paths: [.github/workflows/r35y-random-food-abundance.yml]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   compare:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, 'Run R35Y 42401:')
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 300
     strategy:
       fail-fast: false
       matrix:
-        seed: [42401, 42406, 42408]
+        seed: [42401]
     steps:
       - uses: actions/checkout@v4
         with:
