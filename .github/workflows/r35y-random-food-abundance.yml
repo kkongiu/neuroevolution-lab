@@ -1,0 +1,135 @@
+name: R35Y More Random Food at 60 Minutes
+on:
+  push:
+    branches: [r34f-genetic-competition]
+    paths: [.github/workflows/r35y-random-food-abundance.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [42401, 42406, 42408]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fb11dfef2df7d701ec6ede9f1b091cdaf3a8f83a
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.18'
+      - name: Add two random five-unit groups per pulse and measure food proximity
+        env:
+          WORLD_SEED: ${{ matrix.seed }}
+        run: |
+          python - <<'PY'
+          import json
+          import math
+          import os
+          import random
+          import statistics
+          from neuroevolution import flyloop_r33b as sim
+          
+          seed = int(os.environ["WORLD_SEED"])
+          rng = random.Random((seed + 1) * 987641 + 35024)
+          extra_rng = random.Random((seed + 1) * 1234567 + 35025)
+          original_plan = sim.enc.fields.plan
+          actual_sites = set()
+          original_pulse = sim.food_pulse_sites
+          stats = {"fly_samples": 0, "within_feeding_distance": 0, "within_2": 0, "within_8": 0}
+          def free_point(generator, blocked):
+              point = sim.random_birth_position(generator, blocked, (), tries=1000)
+              assert point is not None, "No free food coordinate found"
+              return point
+          def random_plan(world, environment, index, horizon, count):
+              schedule = []
+              for tick, _, energy in original_plan(world, environment, index, horizon, count):
+                  # Preserve exactly the first point per pulse from R35X.
+                  schedule.append((tick, free_point(rng, world.blocked), energy))
+                  schedule.extend((tick, free_point(extra_rng, world.blocked), energy) for _ in range(2))
+              return tuple(schedule)
+          def observe_pulse(origin, sites, units, layout):
+              actual_sites.add(origin)
+              return original_pulse(origin, sites, units, layout)
+          def observe(t, foods, states):
+              if round(t / sim.DT) % 200:
+                  return
+              # In this pinned simulator, founders beginning P- and descendants
+              # of their lineage are predators; membership is captured by the
+              # existing hunt_observer before this callback, not guessed by IDs.
+              for ident, position, _ in states:
+                  if current_species[ident] != "prey":
+                      continue
+                  stats["fly_samples"] += 1
+                  gap = min((math.dist(position, point) for point in foods), default=math.inf)
+                  stats["within_feeding_distance"] += gap <= .55
+                  stats["within_2"] += gap <= 2.
+                  stats["within_8"] += gap <= 8.
+          current_species = {}
+          def identify(phase, t, agents, species, transfers):
+              global current_species
+              if not current_species:
+                  current_species = species
+              return ()
+          sim.enc.fields.plan = random_plan
+          sim.food_pulse_sites = observe_pulse
+          row = sim.episode(
+              seed, 48301, 2, "pheromone", horizon=3600, physical_seconds=True,
+              live_limit=48, predators=4, prey_count=12, rare=False, food_multiplier=5,
+              food_layout="clustered", random_birth_species=("prey", "predator"),
+              predator_birth_radius=2.5, observer=observe, hunt_observer=identify,
+          )
+          for field in ("energy_topup_ticks", "energy_topup", "threshold_bypass_births", "relaxed_budget_births"):
+              assert row[field] == 0, field
+          by_id = {r["id"]: r for r in row["records"]}
+          sp = row["species"]
+          history = row["population"]
+          births = row["births"]
+          assert row["food_layout"] == "clustered" and row["scheduled_food_units"] == 27000
+          assert row["supplied"] <= 27000 and (row["seconds"] < 3600 or row["supplied"] == 27000)
+          assert len(actual_sites) == row["supplied"] // 5, "Unexpected duplicate or missing pulse site"
+          result = {"seed": seed, "layout": "random_clustered_triple", "food_proximity_samples": stats, "food_units_eaten": row["meals"], "unique_sites": len(actual_sites), "peak": row["peak"], "blocked_births": row["blocked_births"], "seconds": row["seconds"], "reason": row["reason"],
+                    "food_units_supplied": row["supplied"], "windows": [], "species": {}}
+          for kind in ("predator", "prey"):
+              members = [x for x in row["records"] if sp[x["id"]] == kind]
+              founders = [x for x in members if x["generation"] == 0]
+              founder_deaths = {x["id"]: x["death"] for x in founders}
+              last_founder = max(founder_deaths.values()) if all(t is not None for t in founder_deaths.values()) else None
+              own_births = [x for x in births if sp[x["child"]] == kind]
+              after = [x for x in own_births if last_founder is not None and x["time"] > last_founder]
+              tail = [x for x in own_births if x["time"] > 1800]
+              result["species"][kind] = {
+                  "alive_end": sum(x["alive"] for x in members),
+                  "first_zero_s": next((x["time"] for x in history if x[kind] == 0), None),
+                  "founder_deaths": founder_deaths, "last_founder_death_s": last_founder,
+                  "births_after_last_founder": len(after),
+                  "births_in_final_10_after_last_founder": sum(x["time"] > 3000 for x in after),
+                  "births_after_30min_and_last_founder": sum(x["time"] > 1800 for x in after),
+                  "births_after_30min_with_both_parents_descendants": sum(
+                      all(by_id[p]["generation"] > 0 for p in x["parents"]) for x in tail),
+                  "late_parent_generations": sorted({by_id[p]["generation"] for x in tail for p in x["parents"]}),
+                  "last_birth_s": max((x["time"] for x in own_births), default=None),
+                  "max_generation": max(x["generation"] for x in members),
+              }
+          for lo in range(0, 3600, 600):
+              hi = lo + 600
+              subset = [x for x in history if lo < x["time"] <= hi]
+              if not subset:
+                  continue
+              win = {"start_s": lo, "end_s": subset[-1]["time"]}
+              for kind in ("predator", "prey"):
+                  pop = [x[kind] for x in subset]
+                  born = [x for x in births if lo < x["time"] <= hi and sp[x["child"]] == kind]
+                  win[kind] = {"min": min(pop), "max": max(pop), "median": statistics.median(pop),
+                               "end": pop[-1], "births": len(born)}
+              result["windows"].append(win)
+          result["share_at_cap"] = sum(p["prey"] + p["predator"] >= 48 for p in history) / max(1, len(history))
+          result["passes_screen"] = row["seconds"] == 3600 and all(
+              x["alive_end"] >= 2 and x["first_zero_s"] is None and x["births_in_final_10_after_last_founder"] > 0
+              for x in result["species"].values())
+          print("R35Y_ABUNDANT_FOOD " + json.dumps(result, sort_keys=True), flush=True)
+          PY
