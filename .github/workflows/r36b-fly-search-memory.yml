@@ -1,0 +1,24 @@
+name: R36B 42401 Fly Search Memory
+on:
+  push:
+    branches: [r34f-genetic-competition]
+    paths: [.github/workflows/r36b-fly-search-memory.yml]
+permissions:
+  contents: read
+jobs:
+  compare:
+    if: startsWith(github.event.head_commit.message, 'Run R36B 42401:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 12b13d64ac0ee9432e54939ab78f0b1d8054199d
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.18'
+      - name: Check memory, expiry and local overrides
+        run: python -m neuroevolution.flyloop_r36b_memory --self-test
+      - name: Compare one matched fly-only pair
+        run: python -u -m neuroevolution.flyloop_r36b_memory
