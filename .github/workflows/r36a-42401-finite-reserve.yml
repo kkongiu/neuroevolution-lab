@@ -1,0 +1,150 @@
+name: R36A 42401 Finite Food Reserve
+on:
+  push:
+    branches: [r34f-genetic-competition]
+    paths: [.github/workflows/r36a-42401-finite-reserve.yml]
+permissions:
+  contents: read
+jobs:
+  single-world:
+    if: startsWith(github.event.head_commit.message, 'Run R36A 42401:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fb11dfef2df7d701ec6ede9f1b091cdaf3a8f83a
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.18'
+      - name: Run 42401 for up to 60 simulated minutes
+        run: |
+          timeout 325m python -u - <<'PY'
+          import inspect
+          import json
+          import math
+          import random
+          from neuroevolution import flyloop_r33b as sim
+          
+          SEED, STOCK, LIVE_STOP = 42401, 300, 80
+          KINDS = ("predator", "prey")
+          stats = dict(peak_food=0, positive_predation_transfers=0,
+                       eligible_pair_ticks=dict.fromkeys(KINDS, 0))
+          births = dict.fromkeys(KINDS, 0)
+          late_descendant_births = dict.fromkeys(KINDS, 0)
+          meals = 0
+          food_now = 0
+          fly_samples = fly_near = 0
+          live_founders = {}
+          final_founders = None
+          
+          def reserve_room(stock):
+              assert 0 <= stock <= STOCK
+              return STOCK - stock
+          
+          assert [min(5, reserve_room(s)) for s in (0, 295, 298, 300)] == [5, 5, 2, 0]
+          
+          def note_birth(kind, t, a, b, all_agents):
+              births[kind] += 1
+              if t >= 3000 and not any(x.state(t).alive for x in live_founders.values()) and all(all_agents[p].born > 0 for p in (a, b)):
+                  late_descendant_births[kind] += 1
+          
+          source = inspect.getsource(sim.episode)
+          for before, after in [["            food.extend(packet);cursor+=1;supplied+=len(packet)\n","            packet = packet[:_reserve_room(len(food))]\n            food.extend(packet);cursor+=1;supplied+=len(packet)\n            _stats['peak_food']=max(_stats['peak_food'],len(food))\n"],["        for ka,kb in pairs:\n","        for ka,kb in pairs:\n            _stats['eligible_pair_ticks'][species[ka]]+=1\n"],["            if live_limit is None and len(agents)>=limit:reason='safety_cap';break\n            if live_limit is not None and len(by_id)>=live_limit:blocked_births+=1;continue\n",""],["            if debit>0 and k not in first_prey_gain_s:\n","            if debit>0:\n                _stats['positive_predation_transfers']+=1\n            if debit>0 and k not in first_prey_gain_s:\n"],["            if sp=='predator' and predator_reproduction_births==focal_spider_birth:\n","            _note_birth(sp,t,ka,kb,agents)\n            if len(by_id)>=_live_stop:\n                reason='safety_cap';break\n            if sp=='predator' and predator_reproduction_births==focal_spider_birth:\n"]]:
+              assert source.count(before) == 1, before
+              source = source.replace(before, after)
+          sim._reserve_room = reserve_room
+          sim._stats = stats
+          sim._note_birth = note_birth
+          sim._live_stop = LIVE_STOP
+          exec(compile(source, inspect.getsourcefile(sim), "exec"), sim.__dict__)
+          
+          rng = random.Random((SEED + 1) * 987641 + 35024)
+          extra_rng = random.Random((SEED + 1) * 1234567 + 35025)
+          original_plan = sim.enc.fields.plan
+          original_feed = sim.feed
+          current_species = {}
+          
+          def point(generator, blocked):
+              p = sim.random_birth_position(generator, blocked, (), tries=1000)
+              assert p is not None
+              return p
+          
+          def random_plan(world, environment, index, horizon, count):
+              schedule = []
+              for tick, _, energy in original_plan(world, environment, index, horizon, count):
+                  assert not schedule or schedule[-1][0] != tick
+                  schedule.append((tick, point(rng, world.blocked), energy))
+                  schedule.extend((tick, point(extra_rng, world.blocked), energy) for _ in range(2))
+              return tuple(schedule)
+          
+          def identify(phase, t, agents, species, transfers):
+              global current_species, live_founders
+              current_species = species
+              live_founders = {a.individual.individual_id: a for a in agents if a.born == 0}
+              return ()
+          
+          def observe_feed(agents, foods, t):
+              global meals, food_now
+              eaten = original_feed(agents, foods, t)
+              meals += eaten
+              food_now = len(foods)
+              return eaten
+          
+          def proximity(t, foods, states):
+              global fly_samples, fly_near
+              if round(t / sim.DT) % 200:
+                  return
+              points = set(foods)
+              for ident, position, _ in states:
+                  if current_species[ident] == "prey":
+                      fly_samples += 1
+                      fly_near += any(math.dist(position, p) <= .55 for p in points)
+          
+          def emit(label, payload):
+              item = json.dumps(payload, sort_keys=True)
+              with open("r36a-42401.jsonl", "a", encoding="utf-8") as f:
+                  f.write(label + " " + item + "\n")
+              print(label + " " + item, flush=True)
+          
+          def checkpoint(s):
+              assert sum(births.values()) == s["births"]
+              emit("R36A_CHECKPOINT", dict(seed=SEED, simulated_seconds=s["time"],
+                  alive={k:s["population"][k] for k in KINDS},
+                  founders_alive=sum(a.state(s["time"]).alive for a in live_founders.values()),
+                  births=births, late_descendant_births_after_founders=late_descendant_births,
+                  standing_food=food_now, food_eaten=meals, proximity=[fly_near,fly_samples], diagnostics=stats,
+                  predation_loss=s["loss"]))
+          
+          sim.enc.fields.plan = random_plan
+          sim.feed = observe_feed
+          emit("R36A_CONFIG", dict(seed=SEED, standing_stock_limit=STOCK,
+              supply_limit_per_simulated_minute=450, technical_live_stop=LIVE_STOP, horizon_seconds=3600))
+          row = sim.episode(
+              SEED, 48301, 2, "pheromone", horizon=3600, physical_seconds=True,
+              predators=4, prey_count=12, rare=False, food_multiplier=5,
+              food_layout="clustered", random_birth_species=("prey","predator"),
+              predator_birth_radius=2.5, observer=proximity, hunt_observer=identify, checkpoint=checkpoint)
+          for key in ("energy_topup_ticks","energy_topup","threshold_bypass_births","relaxed_budget_births"):
+              assert row[key]==0, key
+          assert row["supplied"] == food_now + meals and row["meals"] == meals
+          assert sum(births.values()) == len(row["births"])
+          alive = {k:sum(r["alive"] and row["species"][r["id"]]==k for r in row["records"]) for k in KINDS}
+          final_founders = sum(r["alive"] and r["born"]==0 for r in row["records"])
+          passed = (row["reason"]=="horizon" and row["seconds"]==3600 and
+                    not final_founders and all(alive.values()) and all(late_descendant_births.values()))
+          emit("R36A_RESULT", dict(seed=SEED, simulated_seconds=row["seconds"], reason=row["reason"],
+              passed=passed, alive=alive, founders_alive=final_founders, births=births,
+              late_descendant_births_after_founders=late_descendant_births, peak_population=row["peak"],
+              food_supplied=row["supplied"], food_eaten=meals, standing_food=food_now,
+              proximity=[fly_near,fly_samples], predation_loss=row["predation_loss"], diagnostics=stats))
+          PY
+      - name: Preserve minute checkpoints even when the time budget expires
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r36a-42401-checkpoints
+          path: r36a-42401.jsonl
+          retention-days: 7
+          if-no-files-found: warn
