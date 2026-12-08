@@ -1,0 +1,162 @@
+name: R36D 42401 Fly Motion Audit
+on:
+  push:
+    branches: [r34f-genetic-competition]
+    paths: [.github/workflows/r36d-fly-motion-audit.yml]
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: startsWith(github.event.head_commit.message, 'Run R36D 42401:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: be8cd6a402caa39204592b9c6baf001d7ef2f4d1
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.18'
+      - name: Replay 42401 without changing behavior
+        run: |
+          python -u - <<'PY'
+          """Read-only motion replay of R36C 42401; no behavior changes."""
+          import json
+          import math
+          import random
+          from collections import Counter
+          from unittest.mock import patch
+          
+          from neuroevolution import flyloop_r33b as sim
+          from neuroevolution.flyloop_r36c_tie import HUNGER, TieBreakingFly
+          
+          SEED = 42401
+          SECONDS = 240
+          FRAMES = round(1 / sim.DT)
+          LOW_MOVEMENT = .10
+          MIN_STREAK = 3
+          assert math.isclose(FRAMES * sim.DT, 1.)
+          
+          class MotionAuditFly(TieBreakingFly):
+              def __init__(self, *args, **kwargs):
+                  super().__init__(*args, **kwargs)
+                  self.samples = Counter()
+                  self.streaks = []
+                  self.pending = None
+                  self.n = 0
+                  self.distance_window = 0.
+                  self.events = Counter()
+                  self.second = 0
+          
+              def close_streak(self):
+                  if self.pending is None:
+                      return
+                  if self.pending['seconds'] >= MIN_STREAK:
+                      self.streaks.append(self.pending)
+                  self.pending = None
+          
+              def finish(self, old, step, contact):
+                  b = self.w.body
+                  env_hit = bool(step['collision'])
+                  separation = bool(contact)
+                  self.distance_window += math.dist(old, (b.x, b.y))
+                  self.n += 1
+                  self.events['environment'] += env_hit
+                  self.events['other_fly'] += separation
+                  self.events['both'] += env_hit and separation
+                  self.events['either'] += env_hit or separation
+                  super().finish(old, step, contact)
+                  if self.n != FRAMES:
+                      return
+                  self.second += 1
+                  self.samples['observed_seconds'] += 1
+                  self.samples.update({k + '_frames': v for k, v in self.events.items()})
+                  low = self.distance_window <= LOW_MOVEMENT
+                  hungry = b.energy < HUNGER
+                  self.samples['low_movement_seconds'] += low
+                  self.samples['low_movement_hungry_seconds'] += low and hungry
+                  if low:
+                      if self.pending is None:
+                          self.pending = dict(start_s=self.second - 1, seconds=0,
+                                              hungry_s=0, environment=0, other_fly=0, both=0, either=0)
+                      self.pending['seconds'] += 1
+                      self.pending['hungry_s'] += hungry
+                      for key, value in self.events.items():
+                          self.pending[key] += value
+                  else:
+                      self.close_streak()
+                  self.n = 0
+                  self.distance_window = 0.
+                  self.events.clear()
+          
+          
+          def replay():
+              original_plan = sim.enc.fields.plan
+              rng = random.Random((SEED + 1) * 987641 + 35024)
+              agents = {}
+          
+              def plan(world, environment, index, horizon, count):
+                  schedule = []
+                  for tick, _, energy in original_plan(world, environment, index, horizon, count):
+                      point = sim.random_birth_position(rng, world.blocked, (), tries=1000)
+                      assert point is not None
+                      schedule.append((tick, point, energy))
+                  return tuple(schedule)
+          
+              def track(phase, t, living, species, transfers):
+                  for a in living:
+                      agents[a.individual.individual_id] = a
+                  return ()
+          
+              with patch.object(sim.enc.fields, 'plan', plan), \
+                   patch.object(sim.m, 'choices', new=lambda *args, **kwargs: ()), \
+                   patch.object(sim, 'Agent', MotionAuditFly):
+                  result = sim.episode(
+                      SEED, 48301, 2, 'off', horizon=SECONDS, physical_seconds=True,
+                      predators=0, prey_count=12, rare=False, food_multiplier=5,
+                      food_layout='clustered', hunt_observer=track,
+                  )
+              decisions = Counter()
+              samples = Counter()
+              streaks = []
+              for ident, a in agents.items():
+                  a.close_streak()
+                  decisions.update(a.search_memory.decisions)
+                  samples.update(a.samples)
+                  streaks.extend(dict(id=ident, **event) for event in a.streaks)
+              # Assert observational replay matches the prior run, including decision counts.
+              assert not result['births'] and len(agents) == 12
+              assert (result['seconds'], result['meals'], result['alive']) == (240, 124, 8)
+              assert math.isclose(result['cost'], 1563.2182729324636, rel_tol=0., abs_tol=1e-8)
+              assert decisions == dict(collision=2911, no_better_side=1216, not_hungry=7892, recent_meal=32)
+          
+              groups = Counter()
+              for event in streaks:
+                  denom = FRAMES * event['seconds']
+                  if event['either'] == 0:
+                      group = 'no_collision'
+                  elif event['either'] <= denom / 2:
+                      group = 'collision_minority'
+                  elif event['environment'] == event['other_fly']:
+                      group = 'even_mix'
+                  elif event['environment'] > event['other_fly']:
+                      group = 'mostly_environment'
+                  else:
+                      group = 'mostly_other_fly'
+                  groups[group] += 1
+              streaks.sort(key=lambda e: (-e['seconds'], e['id'], e['start_s']))
+              print('R36D_RESULT ' + json.dumps(dict(
+                  replay_matches=True, seed=SEED, simulated_seconds=SECONDS,
+                  meals=result['meals'], alive=result['alive'], cost=result['cost'],
+                  sample_totals=samples, streaks_at_least_3s=len(streaks),
+                  flies_with_streak=len({e['id'] for e in streaks}),
+                  total_streak_seconds=sum(e['seconds'] for e in streaks),
+                  total_hungry_streak_seconds=sum(e['hungry_s'] for e in streaks),
+                  streak_groups=groups, longest=streaks[:8],
+              ), sort_keys=True), flush=True)
+          
+          
+          if __name__ == '__main__':
+              replay()
+          PY
