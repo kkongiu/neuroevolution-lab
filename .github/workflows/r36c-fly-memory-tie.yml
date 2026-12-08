@@ -1,0 +1,24 @@
+name: R36C 42401 Fly Memory Tie
+on:
+  push:
+    branches: [r34f-genetic-competition]
+    paths: [.github/workflows/r36c-fly-memory-tie.yml]
+permissions:
+  contents: read
+jobs:
+  compare:
+    if: startsWith(github.event.head_commit.message, 'Run R36C 42401:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3ea61bd64f9e4c6009117971cec4c4c928c0829b
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.18'
+      - name: Validate tie-breaking and unchanged guard behavior
+        run: python -m neuroevolution.flyloop_r36c_tie --self-test
+      - name: Matched 42401 comparison
+        run: python -u -m neuroevolution.flyloop_r36c_tie
