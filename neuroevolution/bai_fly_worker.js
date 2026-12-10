@@ -18,7 +18,7 @@ const makeController=(core, seed, plastic)=>{
     let maxChange=0;
     for(let i=0;i<64;i++)for(let j=0;j<brain.edges[i].length;j++)maxChange=Math.max(maxChange,Math.abs(initial[i][j]-brain.edges[i][j].w));
     if(!plastic&&maxChange!==0)throw Error("frozen weights changed");
-    return {calls,nonzero,maxChange,...stats};
+    return {...stats,calls,motorNonzero:nonzero,maxChange};
   }
   return {step,summary};
 };
