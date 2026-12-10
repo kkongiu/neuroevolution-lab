@@ -1,0 +1,6021 @@
+{
+  "run": 48561385942,
+  "means": {
+    "static": {
+      "native": {
+        "alive": 1.25,
+        "meals": 29,
+        "efficiency": 0.1671153657951322,
+        "pre_meals": 13.625,
+        "post_meals": 15.375,
+        "early_post_meals": 5.375,
+        "early_efficiency": 0.11110286555915053,
+        "late_efficiency": 0.3821084103259842,
+        "authority_mean": null,
+        "logical_neural_cost": 0,
+        "post_meal_found_fraction": 1
+      },
+      "random_post": {
+        "alive": 1.375,
+        "meals": 27.875,
+        "efficiency": 0.16485963950099022,
+        "pre_meals": 13.875,
+        "post_meals": 14,
+        "early_post_meals": 4.25,
+        "early_efficiency": 0.12202358067704269,
+        "late_efficiency": 0.3226644846349761,
+        "authority_mean": 0.8491922614015377,
+        "logical_neural_cost": 0,
+        "post_meal_found_fraction": 0.875
+      },
+      "raw_post": {
+        "alive": 1.375,
+        "meals": 31.625,
+        "efficiency": 0.1815959931601167,
+        "pre_meals": 15,
+        "post_meals": 16.625,
+        "early_post_meals": 4.875,
+        "early_efficiency": 0.13157502712244112,
+        "late_efficiency": 0.36653520662190714,
+        "authority_mean": 0.8495056619322934,
+        "logical_neural_cost": 0,
+        "post_meal_found_fraction": 1
+      },
+      "bai_post": {
+        "alive": 1.375,
+        "meals": 27.625,
+        "efficiency": 0.16482039043756755,
+        "pre_meals": 13,
+        "post_meals": 14.625,
+        "early_post_meals": 5.25,
+        "early_efficiency": 0.11124140118137023,
+        "late_efficiency": 0.3451399650072777,
+        "authority_mean": 0.8492693605111018,
+        "logical_neural_cost": 2806510.375,
+        "post_meal_found_fraction": 0.875
+      },
+      "raw_frozen_post": {
+        "alive": 1.375,
+        "meals": 31.625,
+        "efficiency": 0.18414338806063335,
+        "pre_meals": 15,
+        "post_meals": 16.625,
+        "early_post_meals": 4.875,
+        "early_efficiency": 0.13157502712244112,
+        "late_efficiency": 0.37492989539841826,
+        "authority_mean": 0.8491399110076544,
+        "logical_neural_cost": 0,
+        "post_meal_found_fraction": 1
+      },
+      "bai_frozen_post": {
+        "alive": 1.375,
+        "meals": 27.5,
+        "efficiency": 0.16431894012260287,
+        "pre_meals": 13,
+        "post_meals": 14.5,
+        "early_post_meals": 5.25,
+        "early_efficiency": 0.11124140118137023,
+        "late_efficiency": 0.34330575433786964,
+        "authority_mean": 0.849286083843601,
+        "logical_neural_cost": 2803381.5,
+        "post_meal_found_fraction": 0.875
+      }
+    },
+    "shift": {
+      "native": {
+        "alive": 2,
+        "meals": 29.875,
+        "efficiency": 0.18521851755767865,
+        "pre_meals": 13.625,
+        "post_meals": 16.25,
+        "early_post_meals": 8.75,
+        "early_efficiency": 0.11110286555915053,
+        "late_efficiency": 0.3692044682823158,
+        "authority_mean": null,
+        "logical_neural_cost": 0,
+        "post_meal_found_fraction": 0.5
+      },
+      "random_post": {
+        "alive": 2,
+        "meals": 25.625,
+        "efficiency": 0.16222217427901814,
+        "pre_meals": 13.875,
+        "post_meals": 11.75,
+        "early_post_meals": 6.125,
+        "early_efficiency": 0.12202358067704269,
+        "late_efficiency": 0.23540710029012402,
+        "authority_mean": 0.8510252843948114,
+        "logical_neural_cost": 0,
+        "post_meal_found_fraction": 0.375
+      },
+      "raw_post": {
+        "alive": 2.25,
+        "meals": 29.625,
+        "efficiency": 0.18747524435068294,
+        "pre_meals": 15,
+        "post_meals": 14.625,
+        "early_post_meals": 7,
+        "early_efficiency": 0.13157502712244112,
+        "late_efficiency": 0.30482922779880967,
+        "authority_mean": 0.8494996925000252,
+        "logical_neural_cost": 0,
+        "post_meal_found_fraction": 0.5
+      },
+      "bai_post": {
+        "alive": 2,
+        "meals": 27.75,
+        "efficiency": 0.1739988553945699,
+        "pre_meals": 13,
+        "post_meals": 14.75,
+        "early_post_meals": 7.125,
+        "early_efficiency": 0.11124140118137023,
+        "late_efficiency": 0.3143569159681403,
+        "authority_mean": 0.8498049105695629,
+        "logical_neural_cost": 2820561.375,
+        "post_meal_found_fraction": 0.5
+      },
+      "raw_frozen_post": {
+        "alive": 2.25,
+        "meals": 29.5,
+        "efficiency": 0.18693294622080722,
+        "pre_meals": 15,
+        "post_meals": 14.5,
+        "early_post_meals": 7,
+        "early_efficiency": 0.13157502712244112,
+        "late_efficiency": 0.302890242258696,
+        "authority_mean": 0.8493505662081332,
+        "logical_neural_cost": 0,
+        "post_meal_found_fraction": 0.5
+      },
+      "bai_frozen_post": {
+        "alive": 2,
+        "meals": 27.5,
+        "efficiency": 0.17388548210549992,
+        "pre_meals": 13,
+        "post_meals": 14.5,
+        "early_post_meals": 7,
+        "early_efficiency": 0.11124140118137023,
+        "late_efficiency": 0.3139749365542594,
+        "authority_mean": 0.8497643205716869,
+        "logical_neural_cost": 2820657.875,
+        "post_meal_found_fraction": 0.5
+      }
+    }
+  },
+  "contrasts": {
+    "bai_post_vs_bai_frozen_post/post_meals/static": {
+      "mean": 0.125,
+      "n": 8,
+      "ci": [
+        -0.17062500000000003,
+        0.420625
+      ],
+      "differences": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "bai_post_vs_bai_frozen_post/post_meals/shift": {
+      "mean": 0.25,
+      "n": 8,
+      "ci": [
+        -0.34125000000000005,
+        0.84125
+      ],
+      "differences": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ]
+    },
+    "bai_post_vs_bai_frozen_post/post_meals/difference_in_differences": {
+      "mean": 0.125,
+      "n": 8,
+      "ci": [
+        -0.17062500000000003,
+        0.420625
+      ],
+      "differences": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "bai_post_vs_bai_frozen_post/early_post_meals/static": {
+      "mean": 0,
+      "n": 8,
+      "ci": [
+        0,
+        0
+      ],
+      "differences": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "bai_post_vs_bai_frozen_post/early_post_meals/shift": {
+      "mean": 0.125,
+      "n": 8,
+      "ci": [
+        -0.17062500000000003,
+        0.420625
+      ],
+      "differences": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "bai_post_vs_bai_frozen_post/early_post_meals/difference_in_differences": {
+      "mean": 0.125,
+      "n": 8,
+      "ci": [
+        -0.17062500000000003,
+        0.420625
+      ],
+      "differences": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "bai_post_vs_bai_frozen_post/late_efficiency/static": {
+      "mean": 0.0018342106694081012,
+      "n": 8,
+      "ci": [
+        -0.002662950253417077,
+        0.0063313715922332795
+      ],
+      "differences": [
+        -0.00011300436061012498,
+        6.4122042120473566e-9,
+        2.3472861587769955e-7,
+        -0.000005915352652041683,
+        -0.000002977283191374358,
+        -0.0003463688898874273,
+        0.015141710100785688,
+        0
+      ]
+    },
+    "bai_post_vs_bai_frozen_post/late_efficiency/shift": {
+      "mean": 0.0003819794138809132,
+      "n": 8,
+      "ci": [
+        -0.0004228777404758771,
+        0.0011868365682377036
+      ],
+      "differences": [
+        -0.00001145930145041163,
+        0,
+        0.0002237639980223749,
+        0.00008759357797255563,
+        0,
+        0,
+        0.002755937036502787,
+        0
+      ]
+    },
+    "bai_post_vs_bai_frozen_post/late_efficiency/difference_in_differences": {
+      "mean": -0.001452231255527188,
+      "n": 8,
+      "ci": [
+        -0.005147622412822938,
+        0.002243159901768562
+      ],
+      "differences": [
+        0.00010154505915971335,
+        -6.4122042120473566e-9,
+        0.0002235292694064972,
+        0.00009350893062459731,
+        0.000002977283191374358,
+        0.0003463688898874273,
+        -0.012385773064282901,
+        0
+      ]
+    },
+    "raw_post_vs_raw_frozen_post/post_meals/static": {
+      "mean": 0,
+      "n": 8,
+      "ci": [
+        -0.8938859786668224,
+        0.8938859786668224
+      ],
+      "differences": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        -2,
+        0
+      ]
+    },
+    "raw_post_vs_raw_frozen_post/post_meals/shift": {
+      "mean": 0.125,
+      "n": 8,
+      "ci": [
+        -0.17062500000000003,
+        0.420625
+      ],
+      "differences": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "raw_post_vs_raw_frozen_post/post_meals/difference_in_differences": {
+      "mean": 0.125,
+      "n": 8,
+      "ci": [
+        -0.5727895184463374,
+        0.8227895184463374
+      ],
+      "differences": [
+        0,
+        0,
+        0,
+        -1,
+        0,
+        0,
+        2,
+        0
+      ]
+    },
+    "raw_post_vs_raw_frozen_post/early_post_meals/static": {
+      "mean": 0,
+      "n": 8,
+      "ci": [
+        0,
+        0
+      ],
+      "differences": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "raw_post_vs_raw_frozen_post/early_post_meals/shift": {
+      "mean": 0,
+      "n": 8,
+      "ci": [
+        0,
+        0
+      ],
+      "differences": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "raw_post_vs_raw_frozen_post/early_post_meals/difference_in_differences": {
+      "mean": 0,
+      "n": 8,
+      "ci": [
+        0,
+        0
+      ],
+      "differences": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "raw_post_vs_raw_frozen_post/late_efficiency/static": {
+      "mean": -0.008394688776511096,
+      "n": 8,
+      "ci": [
+        -0.033879387071452716,
+        0.017090009518430527
+      ],
+      "differences": [
+        0.0021625064662826876,
+        0.0001010899435442969,
+        9.529873035707404e-7,
+        0.01308384746820701,
+        -0.000054554292178099484,
+        0.0006733847827480877,
+        -0.08300594893867314,
+        -0.00011878862932318546
+      ]
+    },
+    "raw_post_vs_raw_frozen_post/late_efficiency/shift": {
+      "mean": 0.0019389855401136455,
+      "n": 8,
+      "ci": [
+        -0.0012137409199291598,
+        0.005091712000156451
+      ],
+      "differences": [
+        0.0004293873263112591,
+        0,
+        0.0008886524354349001,
+        0.010831080182884756,
+        0,
+        0,
+        0.003362764376278249,
+        0
+      ]
+    },
+    "raw_post_vs_raw_frozen_post/late_efficiency/difference_in_differences": {
+      "mean": 0.010333674316624741,
+      "n": 8,
+      "ci": [
+        -0.01536967362341794,
+        0.036037022256667425
+      ],
+      "differences": [
+        -0.0017331191399714285,
+        -0.0001010899435442969,
+        0.0008876994481313294,
+        -0.0022527672853222547,
+        0.000054554292178099484,
+        -0.0006733847827480877,
+        0.08636871331495138,
+        0.00011878862932318546
+      ]
+    },
+    "bai_post_vs_raw_post/post_meals/static": {
+      "mean": -2,
+      "n": 8,
+      "ci": [
+        -8.352253396573985,
+        4.3522533965739845
+      ],
+      "differences": [
+        -3,
+        0,
+        0,
+        -9,
+        0,
+        0,
+        11,
+        -15
+      ]
+    },
+    "bai_post_vs_raw_post/post_meals/shift": {
+      "mean": 0.125,
+      "n": 8,
+      "ci": [
+        -0.5727895184463374,
+        0.8227895184463374
+      ],
+      "differences": [
+        0,
+        0,
+        0,
+        -1,
+        0,
+        0,
+        2,
+        0
+      ]
+    },
+    "bai_post_vs_raw_post/post_meals/difference_in_differences": {
+      "mean": 2.125,
+      "n": 8,
+      "ci": [
+        -3.727009761421101,
+        7.977009761421101
+      ],
+      "differences": [
+        3,
+        0,
+        0,
+        8,
+        0,
+        0,
+        -9,
+        15
+      ]
+    },
+    "bai_post_vs_raw_post/early_post_meals/static": {
+      "mean": 0.375,
+      "n": 8,
+      "ci": [
+        -2.7833883403536914,
+        3.5333883403536914
+      ],
+      "differences": [
+        0,
+        0,
+        0,
+        -2,
+        0,
+        0,
+        9,
+        -4
+      ]
+    },
+    "bai_post_vs_raw_post/early_post_meals/shift": {
+      "mean": 0.125,
+      "n": 8,
+      "ci": [
+        -0.17062500000000003,
+        0.420625
+      ],
+      "differences": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "bai_post_vs_raw_post/early_post_meals/difference_in_differences": {
+      "mean": -0.25,
+      "n": 8,
+      "ci": [
+        -3.1378881541831616,
+        2.6378881541831616
+      ],
+      "differences": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        -8,
+        4
+      ]
+    },
+    "bai_post_vs_raw_post/late_efficiency/static": {
+      "mean": -0.02139524161462935,
+      "n": 8,
+      "ci": [
+        -0.19548279886436318,
+        0.15269231563510446
+      ],
+      "differences": [
+        -0.0049020788388305925,
+        0.0016035869172401074,
+        -8.20863267247951e-7,
+        -0.2188298316861595,
+        0.000009807249257309802,
+        -0.0015946846693635774,
+        0.38530071211994765,
+        -0.33274862314585896
+      ]
+    },
+    "bai_post_vs_raw_post/late_efficiency/shift": {
+      "mean": 0.00952768816933066,
+      "n": 8,
+      "ci": [
+        -0.017003292240524433,
+        0.03605866857918576
+      ],
+      "differences": [
+        -0.00008207343491772878,
+        0,
+        -0.0006561623283810603,
+        -0.010570266805308204,
+        0,
+        0,
+        0.08753000792325227,
+        0
+      ]
+    },
+    "bai_post_vs_raw_post/late_efficiency/difference_in_differences": {
+      "mean": 0.03092292978396001,
+      "n": 8,
+      "ci": [
+        -0.12232705006178145,
+        0.18417290962970145
+      ],
+      "differences": [
+        0.004820005403912864,
+        -0.0016035869172401074,
+        -0.0006553414651138123,
+        0.2082595648808513,
+        -0.000009807249257309802,
+        0.0015946846693635774,
+        -0.2977707041966954,
+        0.33274862314585896
+      ]
+    },
+    "bai_post_vs_native/post_meals/static": {
+      "mean": -0.75,
+      "n": 8,
+      "ci": [
+        -6.890385105274052,
+        5.390385105274052
+      ],
+      "differences": [
+        -9,
+        2,
+        1,
+        2,
+        0,
+        -2,
+        12,
+        -12
+      ]
+    },
+    "bai_post_vs_native/post_meals/shift": {
+      "mean": -1.5,
+      "n": 8,
+      "ci": [
+        -11.895628760273647,
+        8.895628760273647
+      ],
+      "differences": [
+        -17,
+        0,
+        9,
+        17,
+        0,
+        0,
+        0,
+        -21
+      ]
+    },
+    "bai_post_vs_native/post_meals/difference_in_differences": {
+      "mean": -0.75,
+      "n": 8,
+      "ci": [
+        -8.37100051725025,
+        6.87100051725025
+      ],
+      "differences": [
+        -8,
+        -2,
+        8,
+        15,
+        0,
+        2,
+        -12,
+        -9
+      ]
+    },
+    "bai_post_vs_native/early_post_meals/static": {
+      "mean": -0.125,
+      "n": 8,
+      "ci": [
+        -1.6365331731332076,
+        1.3865331731332076
+      ],
+      "differences": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        -1,
+        2,
+        -4
+      ]
+    },
+    "bai_post_vs_native/early_post_meals/shift": {
+      "mean": -1.625,
+      "n": 8,
+      "ci": [
+        -6.6605521701678505,
+        3.4105521701678505
+      ],
+      "differences": [
+        -10,
+        0,
+        2,
+        7,
+        0,
+        0,
+        -1,
+        -11
+      ]
+    },
+    "bai_post_vs_native/early_post_meals/difference_in_differences": {
+      "mean": -1.5,
+      "n": 8,
+      "ci": [
+        -5.716451728476377,
+        2.716451728476377
+      ],
+      "differences": [
+        -10,
+        0,
+        1,
+        6,
+        0,
+        1,
+        -3,
+        -7
+      ]
+    },
+    "bai_post_vs_native/late_efficiency/static": {
+      "mean": -0.03696844531870645,
+      "n": 8,
+      "ci": [
+        -0.1634377357723964,
+        0.0895008451349835
+      ],
+      "differences": [
+        -0.13488711470954134,
+        -0.04621277706452037,
+        0.02389276769273896,
+        -0.018735822024640136,
+        -0.001732094061081657,
+        0.1161171128958465,
+        0.1162624774894534,
+        -0.350452112767907
+      ]
+    },
+    "bai_post_vs_native/late_efficiency/shift": {
+      "mean": -0.054847552314175485,
+      "n": 8,
+      "ci": [
+        -0.31168238554504674,
+        0.20198728091669577
+      ],
+      "differences": [
+        -0.3517399948396328,
+        0,
+        0.1653500527329973,
+        0.44933225107132513,
+        0,
+        0,
+        -0.14429680538115774,
+        -0.5574259220969358
+      ]
+    },
+    "bai_post_vs_native/late_efficiency/difference_in_differences": {
+      "mean": -0.017879106995469032,
+      "n": 8,
+      "ci": [
+        -0.22022063330366992,
+        0.18446241931273183
+      ],
+      "differences": [
+        -0.21685288013009146,
+        0.04621277706452037,
+        0.14145728504025834,
+        0.46806807309596526,
+        0.001732094061081657,
+        -0.1161171128958465,
+        -0.26055928287061114,
+        -0.20697380932902876
+      ]
+    },
+    "bai_post_vs_random_post/post_meals/static": {
+      "mean": 0.625,
+      "n": 8,
+      "ci": [
+        -4.018423627013878,
+        5.268423627013878
+      ],
+      "differences": [
+        -1,
+        0,
+        0,
+        -7,
+        0,
+        0,
+        13,
+        0
+      ]
+    },
+    "bai_post_vs_random_post/post_meals/shift": {
+      "mean": 3,
+      "n": 8,
+      "ci": [
+        -2.8102588613343453,
+        8.810258861334345
+      ],
+      "differences": [
+        20,
+        0,
+        3,
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    "bai_post_vs_random_post/post_meals/difference_in_differences": {
+      "mean": 2.375,
+      "n": 8,
+      "ci": [
+        -5.352558980773896,
+        10.102558980773896
+      ],
+      "differences": [
+        21,
+        0,
+        3,
+        7,
+        0,
+        0,
+        -12,
+        0
+      ]
+    },
+    "bai_post_vs_random_post/early_post_meals/static": {
+      "mean": 1,
+      "n": 8,
+      "ci": [
+        -1.7186480686967505,
+        3.7186480686967505
+      ],
+      "differences": [
+        0,
+        0,
+        0,
+        -1,
+        0,
+        0,
+        9,
+        0
+      ]
+    },
+    "bai_post_vs_random_post/early_post_meals/shift": {
+      "mean": 1,
+      "n": 8,
+      "ci": [
+        -1.7186480686967505,
+        3.7186480686967505
+      ],
+      "differences": [
+        9,
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "bai_post_vs_random_post/early_post_meals/difference_in_differences": {
+      "mean": 0,
+      "n": 8,
+      "ci": [
+        -4.047240903204481,
+        4.047240903204481
+      ],
+      "differences": [
+        9,
+        0,
+        -1,
+        1,
+        0,
+        0,
+        -9,
+        0
+      ]
+    },
+    "bai_post_vs_random_post/late_efficiency/static": {
+      "mean": 0.02247548037230164,
+      "n": 8,
+      "ci": [
+        -0.12071684890444374,
+        0.16566780964904704
+      ],
+      "differences": [
+        -0.019601206495106327,
+        0.0018764383384186067,
+        -0.0001744637284366024,
+        -0.20782840393803487,
+        -0.00008005023336293826,
+        -0.0015091948886715167,
+        0.40712072392360676,
+        0
+      ]
+    },
+    "bai_post_vs_random_post/late_efficiency/shift": {
+      "mean": 0.07894981567801627,
+      "n": 8,
+      "ci": [
+        -0.05807950301474789,
+        0.21597913437078042
+      ],
+      "differences": [
+        0.4749720363827501,
+        0,
+        0.0717986467186128,
+        0.0005151724002145364,
+        0,
+        0,
+        0.08431266992255282,
+        0
+      ]
+    },
+    "bai_post_vs_random_post/late_efficiency/difference_in_differences": {
+      "mean": 0.056474335305714635,
+      "n": 8,
+      "ci": [
+        -0.1362524121633403,
+        0.24920108277476957
+      ],
+      "differences": [
+        0.4945732428778564,
+        -0.0018764383384186067,
+        0.0719731104470494,
+        0.2083435763382494,
+        0.00008005023336293826,
+        0.0015091948886715167,
+        -0.32280805400105395,
+        0
+      ]
+    }
+  },
+  "mid": {
+    "native": {
+      "midpoint_alive": 12,
+      "alive": 2,
+      "mean_updates": 0,
+      "mean_max_weight": 0,
+      "extinct": 0,
+      "midpoint_extinct": 0
+    },
+    "random_post": {
+      "midpoint_alive": 12,
+      "alive": 2,
+      "mean_updates": 0,
+      "mean_max_weight": 0,
+      "extinct": 1,
+      "midpoint_extinct": 0
+    },
+    "raw_post": {
+      "midpoint_alive": 12,
+      "alive": 2.25,
+      "mean_updates": 9573.125,
+      "mean_max_weight": 0.01316159001886196,
+      "extinct": 0,
+      "midpoint_extinct": 0
+    },
+    "bai_post": {
+      "midpoint_alive": 12,
+      "alive": 2,
+      "mean_updates": 9445.75,
+      "mean_max_weight": 0.012441977905328335,
+      "extinct": 1,
+      "midpoint_extinct": 0
+    },
+    "raw_frozen_post": {
+      "midpoint_alive": 12,
+      "alive": 2.25,
+      "mean_updates": 7200,
+      "mean_max_weight": 0.009957570494049037,
+      "extinct": 0,
+      "midpoint_extinct": 0
+    },
+    "bai_frozen_post": {
+      "midpoint_alive": 12,
+      "alive": 2,
+      "mean_updates": 7200,
+      "mean_max_weight": 0.00978935911946679,
+      "extinct": 1,
+      "midpoint_extinct": 0
+    }
+  },
+  "rows": [
+    {
+      "actions": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "alive": 1,
+      "arm": "native",
+      "authority_calls": 0,
+      "authority_mean": null,
+      "authority_reverse": 0,
+      "authority_zero_fraction": null,
+      "condition": "static",
+      "contacts": 4504,
+      "cost": 1138.4202192287942,
+      "distance": 252.13336780704174,
+      "early_efficiency": 0.08901833181229542,
+      "early_post_meals": 4,
+      "efficiency": 0.13860427599985986,
+      "feature_calls": 0,
+      "feature_nonzero_fraction": null,
+      "first_post_meal_s": 2.700000000000003,
+      "gain": 157.78991026980876,
+      "input_change_fraction": null,
+      "input_nonzero_fraction": null,
+      "late_efficiency": 0.350452112767907,
+      "logical_neural_cost": 0,
+      "max_weight": 0,
+      "meals": 23,
+      "meals_per_energy": 0.020203435964604534,
+      "midpoint_alive": 12,
+      "neutral_checks": 0,
+      "post_meals": 12,
+      "pre_meals": 11,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42504,
+      "sites": [
+        [
+          4.2186902785169424,
+          12.721781892498843
+        ],
+        [
+          11.052700249786033,
+          1.7152580398592994
+        ]
+      ],
+      "updates": 0,
+      "wall_s": 39.38626156999999
+    },
+    {
+      "actions": [
+        1714,
+        1704,
+        1659,
+        1715,
+        1665
+      ],
+      "alive": 0,
+      "arm": "random_post",
+      "authority_calls": 6743,
+      "authority_mean": 0.8223347067947818,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.06732908201097434,
+      "condition": "static",
+      "contacts": 5116,
+      "cost": 1079.9999999999998,
+      "distance": 231.59371716800206,
+      "early_efficiency": 0,
+      "early_post_meals": 0,
+      "efficiency": 0,
+      "feature_calls": 8457,
+      "feature_nonzero_fraction": 0,
+      "first_post_meal_s": null,
+      "gain": 0,
+      "input_change_fraction": 0.9985810571124513,
+      "input_nonzero_fraction": 0.36066487609588,
+      "late_efficiency": 0,
+      "logical_neural_cost": 0,
+      "max_weight": 0,
+      "meals": 0,
+      "meals_per_energy": 0,
+      "midpoint_alive": 12,
+      "neutral_checks": 1714,
+      "post_meals": 0,
+      "pre_meals": 0,
+      "relocated_units": 0,
+      "seconds": 144.15,
+      "seed": 42504,
+      "sites": [
+        [
+          4.2186902785169424,
+          12.721781892498843
+        ],
+        [
+          11.052700249786033,
+          1.7152580398592994
+        ]
+      ],
+      "updates": 0,
+      "wall_s": 38.11057510399996
+    },
+    {
+      "actions": [
+        1818,
+        1799,
+        1765,
+        1821,
+        1776
+      ],
+      "alive": 1,
+      "arm": "raw_post",
+      "authority_calls": 7161,
+      "authority_mean": 0.8021712268020834,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.08867476609412094,
+      "condition": "static",
+      "contacts": 4607,
+      "cost": 1139.4567509695046,
+      "distance": 249.3176457369092,
+      "early_efficiency": 0.09100831207454461,
+      "early_post_meals": 4,
+      "efficiency": 0.1389401023983664,
+      "feature_calls": 8979,
+      "feature_nonzero_fraction": 0.49452890076845973,
+      "first_post_meal_s": 2.700000000000003,
+      "gain": 158.31623765821286,
+      "input_change_fraction": 0.9986635482793184,
+      "input_nonzero_fraction": 0.42276422764227645,
+      "late_efficiency": 0.33274862314585896,
+      "logical_neural_cost": 0,
+      "max_weight": 0.007015141627035228,
+      "meals": 26,
+      "meals_per_energy": 0.022817891050167502,
+      "midpoint_alive": 12,
+      "neutral_checks": 1818,
+      "post_meals": 15,
+      "pre_meals": 11,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42504,
+      "sites": [
+        [
+          4.2186902785169424,
+          12.721781892498843
+        ],
+        [
+          11.052700249786033,
+          1.7152580398592994
+        ]
+      ],
+      "updates": 8979,
+      "wall_s": 39.77097989699996
+    },
+    {
+      "actions": [
+        1714,
+        1704,
+        1659,
+        1715,
+        1665
+      ],
+      "alive": 0,
+      "arm": "bai_post",
+      "authority_calls": 6743,
+      "authority_mean": 0.8224792438797176,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.06732908201097434,
+      "condition": "static",
+      "contacts": 5116,
+      "cost": 1079.9999999999995,
+      "distance": 231.65665532094238,
+      "early_efficiency": 0,
+      "early_post_meals": 0,
+      "efficiency": 0,
+      "feature_calls": 8457,
+      "feature_nonzero_fraction": 0.11912468960624335,
+      "first_post_meal_s": null,
+      "gain": 0,
+      "input_change_fraction": 0.9985810571124513,
+      "input_nonzero_fraction": 0.360360816905691,
+      "late_efficiency": 0,
+      "logical_neural_cost": 2319761,
+      "max_weight": 0.0008698736187057998,
+      "meals": 0,
+      "meals_per_energy": 0,
+      "midpoint_alive": 12,
+      "neutral_checks": 1714,
+      "post_meals": 0,
+      "pre_meals": 0,
+      "relocated_units": 0,
+      "seconds": 144.15,
+      "seed": 42504,
+      "sites": [
+        [
+          4.2186902785169424,
+          12.721781892498843
+        ],
+        [
+          11.052700249786033,
+          1.7152580398592994
+        ]
+      ],
+      "updates": 8457,
+      "wall_s": 39.33038361599995
+    },
+    {
+      "actions": [
+        1817,
+        1795,
+        1769,
+        1815,
+        1783
+      ],
+      "alive": 1,
+      "arm": "raw_frozen_post",
+      "authority_calls": 7162,
+      "authority_mean": 0.8019088608637467,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.08880201061156101,
+      "condition": "static",
+      "contacts": 4601,
+      "cost": 1139.4519879113138,
+      "distance": 249.30582704537903,
+      "early_efficiency": 0.09100831207454461,
+      "early_post_meals": 4,
+      "efficiency": 0.13896284502959508,
+      "feature_calls": 8979,
+      "feature_nonzero_fraction": 0.49452890076845973,
+      "first_post_meal_s": 2.700000000000003,
+      "gain": 158.34149001478394,
+      "input_change_fraction": 0.9986635482793184,
+      "input_nonzero_fraction": 0.42276422764227645,
+      "late_efficiency": 0.33286741177518214,
+      "logical_neural_cost": 0,
+      "max_weight": 0.003839156899767503,
+      "meals": 26,
+      "meals_per_energy": 0.022817986431933487,
+      "midpoint_alive": 12,
+      "neutral_checks": 1817,
+      "post_meals": 15,
+      "pre_meals": 11,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42504,
+      "sites": [
+        [
+          4.2186902785169424,
+          12.721781892498843
+        ],
+        [
+          11.052700249786033,
+          1.7152580398592994
+        ]
+      ],
+      "updates": 7200,
+      "wall_s": 39.927207212999974
+    },
+    {
+      "actions": [
+        1714,
+        1704,
+        1659,
+        1715,
+        1665
+      ],
+      "alive": 0,
+      "arm": "bai_frozen_post",
+      "authority_calls": 6743,
+      "authority_mean": 0.8224792438797176,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.06732908201097434,
+      "condition": "static",
+      "contacts": 5116,
+      "cost": 1079.9999999999995,
+      "distance": 231.65665532094238,
+      "early_efficiency": 0,
+      "early_post_meals": 0,
+      "efficiency": 0,
+      "feature_calls": 8457,
+      "feature_nonzero_fraction": 0.11912468960624335,
+      "first_post_meal_s": null,
+      "gain": 0,
+      "input_change_fraction": 0.9985810571124513,
+      "input_nonzero_fraction": 0.360360816905691,
+      "late_efficiency": 0,
+      "logical_neural_cost": 2319761,
+      "max_weight": 0.0008882864721330827,
+      "meals": 0,
+      "meals_per_energy": 0,
+      "midpoint_alive": 12,
+      "neutral_checks": 1714,
+      "post_meals": 0,
+      "pre_meals": 0,
+      "relocated_units": 0,
+      "seconds": 144.15,
+      "seed": 42504,
+      "sites": [
+        [
+          4.2186902785169424,
+          12.721781892498843
+        ],
+        [
+          11.052700249786033,
+          1.7152580398592994
+        ]
+      ],
+      "updates": 7200,
+      "wall_s": 39.54905599599999
+    },
+    {
+      "actions": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "alive": 2,
+      "arm": "native",
+      "authority_calls": 0,
+      "authority_mean": null,
+      "authority_reverse": 0,
+      "authority_zero_fraction": null,
+      "condition": "shift",
+      "contacts": 5395,
+      "cost": 1199.097124755115,
+      "distance": 249.93494761331394,
+      "early_efficiency": 0.08901833181229542,
+      "early_post_meals": 11,
+      "efficiency": 0.19706765260728257,
+      "feature_calls": 0,
+      "feature_nonzero_fraction": null,
+      "first_post_meal_s": 3.6500000000000057,
+      "gain": 236.30325562363237,
+      "input_change_fraction": null,
+      "input_nonzero_fraction": null,
+      "late_efficiency": 0.5574259220969358,
+      "logical_neural_cost": 0,
+      "max_weight": 0,
+      "meals": 32,
+      "meals_per_energy": 0.026686745668358755,
+      "midpoint_alive": 12,
+      "neutral_checks": 0,
+      "post_meals": 21,
+      "pre_meals": 11,
+      "relocated_units": 294,
+      "seconds": 240,
+      "seed": 42504,
+      "sites": [
+        [
+          4.2186902785169424,
+          12.721781892498843
+        ],
+        [
+          11.052700249786033,
+          1.7152580398592994
+        ]
+      ],
+      "updates": 0,
+      "wall_s": 43.01584919499999
+    },
+    {
+      "actions": [
+        1701,
+        1690,
+        1646,
+        1707,
+        1662
+      ],
+      "alive": 0,
+      "arm": "random_post",
+      "authority_calls": 6705,
+      "authority_mean": 0.7941540686807667,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.09261744966442953,
+      "condition": "shift",
+      "contacts": 6235,
+      "cost": 1079.9999999999998,
+      "distance": 226.50249311964063,
+      "early_efficiency": 0,
+      "early_post_meals": 0,
+      "efficiency": 0,
+      "feature_calls": 8406,
+      "feature_nonzero_fraction": 0,
+      "first_post_meal_s": null,
+      "gain": 0,
+      "input_change_fraction": 0.9985724482512491,
+      "input_nonzero_fraction": 0.3942422079467047,
+      "late_efficiency": 0,
+      "logical_neural_cost": 0,
+      "max_weight": 0,
+      "meals": 0,
+      "meals_per_energy": 0,
+      "midpoint_alive": 12,
+      "neutral_checks": 1701,
+      "post_meals": 0,
+      "pre_meals": 0,
+      "relocated_units": 305,
+      "seconds": 144.1,
+      "seed": 42504,
+      "sites": [
+        [
+          4.2186902785169424,
+          12.721781892498843
+        ],
+        [
+          11.052700249786033,
+          1.7152580398592994
+        ]
+      ],
+      "updates": 0,
+      "wall_s": 37.78909274599994
+    },
+    {
+      "actions": [
+        1804,
+        1784,
+        1758,
+        1807,
+        1780
+      ],
+      "alive": 1,
+      "arm": "raw_post",
+      "authority_calls": 7129,
+      "authority_mean": 0.7877281091680395,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.1052040959461355,
+      "condition": "shift",
+      "contacts": 5175,
+      "cost": 1141.214313330501,
+      "distance": 259.4482882559515,
+      "early_efficiency": 0.09100831207454461,
+      "early_post_meals": 0,
+      "efficiency": 0.07285099463571201,
+      "feature_calls": 8933,
+      "feature_nonzero_fraction": 0.470740512705698,
+      "first_post_meal_s": null,
+      "gain": 83.13859781863809,
+      "input_change_fraction": 0.9986566662935185,
+      "input_nonzero_fraction": 0.39562776862676113,
+      "late_efficiency": 0,
+      "logical_neural_cost": 0,
+      "max_weight": 0.003803250074876659,
+      "meals": 11,
+      "meals_per_energy": 0.009638855622041562,
+      "midpoint_alive": 12,
+      "neutral_checks": 1804,
+      "post_meals": 0,
+      "pre_meals": 11,
+      "relocated_units": 294,
+      "seconds": 240,
+      "seed": 42504,
+      "sites": [
+        [
+          4.2186902785169424,
+          12.721781892498843
+        ],
+        [
+          11.052700249786033,
+          1.7152580398592994
+        ]
+      ],
+      "updates": 8933,
+      "wall_s": 42.534790670999996
+    },
+    {
+      "actions": [
+        1700,
+        1690,
+        1646,
+        1707,
+        1662
+      ],
+      "alive": 0,
+      "arm": "bai_post",
+      "authority_calls": 6705,
+      "authority_mean": 0.7944127219531022,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.09261744966442953,
+      "condition": "shift",
+      "contacts": 6219,
+      "cost": 1079.9999999999998,
+      "distance": 226.72945051229874,
+      "early_efficiency": 0,
+      "early_post_meals": 0,
+      "efficiency": 0,
+      "feature_calls": 8405,
+      "feature_nonzero_fraction": 0.12819006543723974,
+      "first_post_meal_s": null,
+      "gain": 0,
+      "input_change_fraction": 0.9985722784057108,
+      "input_nonzero_fraction": 0.39389818985297864,
+      "late_efficiency": 0,
+      "logical_neural_cost": 2372151,
+      "max_weight": 0.0009185626126554055,
+      "meals": 0,
+      "meals_per_energy": 0,
+      "midpoint_alive": 12,
+      "neutral_checks": 1700,
+      "post_meals": 0,
+      "pre_meals": 0,
+      "relocated_units": 305,
+      "seconds": 144.1,
+      "seed": 42504,
+      "sites": [
+        [
+          4.2186902785169424,
+          12.721781892498843
+        ],
+        [
+          11.052700249786033,
+          1.7152580398592994
+        ]
+      ],
+      "updates": 8405,
+      "wall_s": 38.964799904000074
+    },
+    {
+      "actions": [
+        1804,
+        1784,
+        1758,
+        1807,
+        1780
+      ],
+      "alive": 1,
+      "arm": "raw_frozen_post",
+      "authority_calls": 7129,
+      "authority_mean": 0.7877281091680395,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.1052040959461355,
+      "condition": "shift",
+      "contacts": 5175,
+      "cost": 1141.214313330501,
+      "distance": 259.4482882559515,
+      "early_efficiency": 0.09100831207454461,
+      "early_post_meals": 0,
+      "efficiency": 0.07285099463571201,
+      "feature_calls": 8933,
+      "feature_nonzero_fraction": 0.470740512705698,
+      "first_post_meal_s": null,
+      "gain": 83.13859781863809,
+      "input_change_fraction": 0.9986566662935185,
+      "input_nonzero_fraction": 0.39562776862676113,
+      "late_efficiency": 0,
+      "logical_neural_cost": 0,
+      "max_weight": 0.003839156899767503,
+      "meals": 11,
+      "meals_per_energy": 0.009638855622041562,
+      "midpoint_alive": 12,
+      "neutral_checks": 1804,
+      "post_meals": 0,
+      "pre_meals": 11,
+      "relocated_units": 294,
+      "seconds": 240,
+      "seed": 42504,
+      "sites": [
+        [
+          4.2186902785169424,
+          12.721781892498843
+        ],
+        [
+          11.052700249786033,
+          1.7152580398592994
+        ]
+      ],
+      "updates": 7200,
+      "wall_s": 41.971259147999945
+    },
+    {
+      "actions": [
+        1700,
+        1690,
+        1646,
+        1707,
+        1662
+      ],
+      "alive": 0,
+      "arm": "bai_frozen_post",
+      "authority_calls": 6705,
+      "authority_mean": 0.7944127219531022,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.09261744966442953,
+      "condition": "shift",
+      "contacts": 6219,
+      "cost": 1079.9999999999998,
+      "distance": 226.72945051229874,
+      "early_efficiency": 0,
+      "early_post_meals": 0,
+      "efficiency": 0,
+      "feature_calls": 8405,
+      "feature_nonzero_fraction": 0.12819006543723974,
+      "first_post_meal_s": null,
+      "gain": 0,
+      "input_change_fraction": 0.9985722784057108,
+      "input_nonzero_fraction": 0.39389818985297864,
+      "late_efficiency": 0,
+      "logical_neural_cost": 2372151,
+      "max_weight": 0.0008882864721330827,
+      "meals": 0,
+      "meals_per_energy": 0,
+      "midpoint_alive": 12,
+      "neutral_checks": 1700,
+      "post_meals": 0,
+      "pre_meals": 0,
+      "relocated_units": 305,
+      "seconds": 144.1,
+      "seed": 42504,
+      "sites": [
+        [
+          4.2186902785169424,
+          12.721781892498843
+        ],
+        [
+          11.052700249786033,
+          1.7152580398592994
+        ]
+      ],
+      "updates": 7200,
+      "wall_s": 38.807301940000116
+    },
+    {
+      "actions": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "alive": 1,
+      "arm": "native",
+      "authority_calls": 0,
+      "authority_mean": null,
+      "authority_reverse": 0,
+      "authority_zero_fraction": null,
+      "condition": "static",
+      "contacts": 7333,
+      "cost": 1138.721873635576,
+      "distance": 128.93575833426243,
+      "early_efficiency": 0.09098008375125848,
+      "early_post_meals": 4,
+      "efficiency": 0.13809427149297465,
+      "feature_calls": 0,
+      "feature_nonzero_fraction": null,
+      "first_post_meal_s": 1.3000000000000114,
+      "gain": 157.25096757282,
+      "input_change_fraction": null,
+      "input_nonzero_fraction": null,
+      "late_efficiency": 0.3081853257603892,
+      "logical_neural_cost": 0,
+      "max_weight": 0,
+      "meals": 23,
+      "meals_per_energy": 0.020198083950533356,
+      "midpoint_alive": 12,
+      "neutral_checks": 0,
+      "post_meals": 11,
+      "pre_meals": 12,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42506,
+      "sites": [
+        [
+          11.531718304309171,
+          15.998600260080286
+        ],
+        [
+          1.1812226945116664,
+          16.912800717322863
+        ]
+      ],
+      "updates": 0,
+      "wall_s": 40.141220332
+    },
+    {
+      "actions": [
+        1855,
+        1807,
+        1800,
+        1876,
+        1864
+      ],
+      "alive": 1,
+      "arm": "random_post",
+      "authority_calls": 7347,
+      "authority_mean": 0.9064303831420433,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.058255070096638085,
+      "condition": "static",
+      "contacts": 6385,
+      "cost": 1139.4561785239948,
+      "distance": 149.7207547163235,
+      "early_efficiency": 0.09105831819417287,
+      "early_post_meals": 4,
+      "efficiency": 0.1380180748726819,
+      "feature_calls": 9202,
+      "feature_nonzero_fraction": 0,
+      "first_post_meal_s": 0.45000000000000284,
+      "gain": 157.2655481616647,
+      "input_change_fraction": 0.9986959356661596,
+      "input_nonzero_fraction": 0.4315210978979725,
+      "late_efficiency": 0.3065332819326705,
+      "logical_neural_cost": 0,
+      "max_weight": 0,
+      "meals": 23,
+      "meals_per_energy": 0.02018506760812273,
+      "midpoint_alive": 12,
+      "neutral_checks": 1855,
+      "post_meals": 11,
+      "pre_meals": 12,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42506,
+      "sites": [
+        [
+          11.531718304309171,
+          15.998600260080286
+        ],
+        [
+          1.1812226945116664,
+          16.912800717322863
+        ]
+      ],
+      "updates": 0,
+      "wall_s": 40.64603555400001
+    },
+    {
+      "actions": [
+        1866,
+        1789,
+        1817,
+        1865,
+        1866
+      ],
+      "alive": 1,
+      "arm": "raw_post",
+      "authority_calls": 7337,
+      "authority_mean": 0.9066405651672005,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.0581981736404525,
+      "condition": "static",
+      "contacts": 6389,
+      "cost": 1139.4805519526828,
+      "distance": 150.1004364090046,
+      "early_efficiency": 0.091065327664716,
+      "early_post_meals": 4,
+      "efficiency": 0.1380103494178105,
+      "feature_calls": 9203,
+      "feature_nonzero_fraction": 0.49950423774856023,
+      "first_post_meal_s": 0.5,
+      "gain": 157.26010912978936,
+      "input_change_fraction": 0.9986960773660762,
+      "input_nonzero_fraction": 0.4284317225749367,
+      "late_efficiency": 0.30644342445005024,
+      "logical_neural_cost": 0,
+      "max_weight": 0.011012106551293853,
+      "meals": 23,
+      "meals_per_energy": 0.020184635850595087,
+      "midpoint_alive": 12,
+      "neutral_checks": 1866,
+      "post_meals": 11,
+      "pre_meals": 12,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42506,
+      "sites": [
+        [
+          11.531718304309171,
+          15.998600260080286
+        ],
+        [
+          1.1812226945116664,
+          16.912800717322863
+        ]
+      ],
+      "updates": 9203,
+      "wall_s": 41.072122546
+    },
+    {
+      "actions": [
+        1860,
+        1801,
+        1803,
+        1875,
+        1863
+      ],
+      "alive": 1,
+      "arm": "bai_post",
+      "authority_calls": 7342,
+      "authority_mean": 0.9062101597397919,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.05843094524652683,
+      "condition": "static",
+      "contacts": 6383,
+      "cost": 1139.4377768556985,
+      "distance": 150.46898864749647,
+      "early_efficiency": 0.09107349337554249,
+      "early_post_meals": 4,
+      "efficiency": 0.13803068527009052,
+      "feature_calls": 9202,
+      "feature_nonzero_fraction": 0.037009617474462075,
+      "first_post_meal_s": 0.6500000000000057,
+      "gain": 157.27737716202057,
+      "input_change_fraction": 0.9986959356661596,
+      "input_nonzero_fraction": 0.43058962337380075,
+      "late_efficiency": 0.30645323169930755,
+      "logical_neural_cost": 2404898,
+      "max_weight": 0.01368113386694434,
+      "meals": 23,
+      "meals_per_energy": 0.020185393592503983,
+      "midpoint_alive": 12,
+      "neutral_checks": 1860,
+      "post_meals": 11,
+      "pre_meals": 12,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42506,
+      "sites": [
+        [
+          11.531718304309171,
+          15.998600260080286
+        ],
+        [
+          1.1812226945116664,
+          16.912800717322863
+        ]
+      ],
+      "updates": 9202,
+      "wall_s": 42.97721385
+    },
+    {
+      "actions": [
+        1867,
+        1792,
+        1812,
+        1865,
+        1867
+      ],
+      "alive": 1,
+      "arm": "raw_frozen_post",
+      "authority_calls": 7336,
+      "authority_mean": 0.9068997523813043,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.05834242093784078,
+      "condition": "static",
+      "contacts": 6389,
+      "cost": 1139.4568236294822,
+      "distance": 149.93300890068753,
+      "early_efficiency": 0.091065327664716,
+      "early_post_meals": 4,
+      "efficiency": 0.13801873199893802,
+      "feature_calls": 9203,
+      "feature_nonzero_fraction": 0.4994838639574052,
+      "first_post_meal_s": 0.5,
+      "gain": 157.26638596487868,
+      "input_change_fraction": 0.9986960773660762,
+      "input_nonzero_fraction": 0.4284161996864376,
+      "late_efficiency": 0.30649797874222834,
+      "logical_neural_cost": 0,
+      "max_weight": 0.009022306882460241,
+      "meals": 23,
+      "meals_per_energy": 0.020185056180311158,
+      "midpoint_alive": 12,
+      "neutral_checks": 1867,
+      "post_meals": 11,
+      "pre_meals": 12,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42506,
+      "sites": [
+        [
+          11.531718304309171,
+          15.998600260080286
+        ],
+        [
+          1.1812226945116664,
+          16.912800717322863
+        ]
+      ],
+      "updates": 7200,
+      "wall_s": 40.933407259000006
+    },
+    {
+      "actions": [
+        1860,
+        1801,
+        1802,
+        1875,
+        1864
+      ],
+      "alive": 1,
+      "arm": "bai_frozen_post",
+      "authority_calls": 7342,
+      "authority_mean": 0.9061291651429508,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.058567147916099155,
+      "condition": "static",
+      "contacts": 6383,
+      "cost": 1139.4388433038062,
+      "distance": 150.4751805659618,
+      "early_efficiency": 0.09107349337554249,
+      "early_post_meals": 4,
+      "efficiency": 0.13803149201460374,
+      "feature_calls": 9202,
+      "feature_nonzero_fraction": 0.03800124972831993,
+      "first_post_meal_s": 0.6500000000000057,
+      "gain": 157.27844360061863,
+      "input_change_fraction": 0.9986959356661596,
+      "input_nonzero_fraction": 0.43057409879839786,
+      "late_efficiency": 0.3064562089824989,
+      "logical_neural_cost": 2406705,
+      "max_weight": 0.010491691364733496,
+      "meals": 23,
+      "meals_per_energy": 0.020185374700156293,
+      "midpoint_alive": 12,
+      "neutral_checks": 1860,
+      "post_meals": 11,
+      "pre_meals": 12,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42506,
+      "sites": [
+        [
+          11.531718304309171,
+          15.998600260080286
+        ],
+        [
+          1.1812226945116664,
+          16.912800717322863
+        ]
+      ],
+      "updates": 7200,
+      "wall_s": 42.791765053999995
+    },
+    {
+      "actions": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "alive": 1,
+      "arm": "native",
+      "authority_calls": 0,
+      "authority_mean": null,
+      "authority_reverse": 0,
+      "authority_zero_fraction": null,
+      "condition": "shift",
+      "contacts": 5329,
+      "cost": 1137.8779772702394,
+      "distance": 140.52009246287287,
+      "early_efficiency": 0.09098008375125848,
+      "early_post_meals": 0,
+      "efficiency": 0.07129834911136566,
+      "feature_calls": 0,
+      "feature_nonzero_fraction": null,
+      "first_post_meal_s": null,
+      "gain": 81.12882126954813,
+      "input_change_fraction": null,
+      "input_nonzero_fraction": null,
+      "late_efficiency": 0,
+      "logical_neural_cost": 0,
+      "max_weight": 0,
+      "meals": 12,
+      "meals_per_energy": 0.0105459462611166,
+      "midpoint_alive": 12,
+      "neutral_checks": 0,
+      "post_meals": 0,
+      "pre_meals": 12,
+      "relocated_units": 293,
+      "seconds": 240,
+      "seed": 42506,
+      "sites": [
+        [
+          11.531718304309171,
+          15.998600260080286
+        ],
+        [
+          1.1812226945116664,
+          16.912800717322863
+        ]
+      ],
+      "updates": 0,
+      "wall_s": 42.13044579599995
+    },
+    {
+      "actions": [
+        1859,
+        1814,
+        1802,
+        1878,
+        1868
+      ],
+      "alive": 1,
+      "arm": "random_post",
+      "authority_calls": 7362,
+      "authority_mean": 0.9144768211204691,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.05161640858462374,
+      "condition": "shift",
+      "contacts": 5144,
+      "cost": 1138.9528593492291,
+      "distance": 154.77283185698923,
+      "early_efficiency": 0.09105831819417287,
+      "early_post_meals": 0,
+      "efficiency": 0.0712449006646468,
+      "feature_calls": 9221,
+      "feature_nonzero_fraction": 0,
+      "first_post_meal_s": null,
+      "gain": 81.14458332605126,
+      "input_change_fraction": 0.9986986227090338,
+      "input_nonzero_fraction": 0.3586069065951942,
+      "late_efficiency": 0,
+      "logical_neural_cost": 0,
+      "max_weight": 0,
+      "meals": 12,
+      "meals_per_energy": 0.010535993567685073,
+      "midpoint_alive": 12,
+      "neutral_checks": 1859,
+      "post_meals": 0,
+      "pre_meals": 12,
+      "relocated_units": 293,
+      "seconds": 240,
+      "seed": 42506,
+      "sites": [
+        [
+          11.531718304309171,
+          15.998600260080286
+        ],
+        [
+          1.1812226945116664,
+          16.912800717322863
+        ]
+      ],
+      "updates": 0,
+      "wall_s": 42.66583287200001
+    },
+    {
+      "actions": [
+        1869,
+        1804,
+        1807,
+        1871,
+        1870
+      ],
+      "alive": 1,
+      "arm": "raw_post",
+      "authority_calls": 7352,
+      "authority_mean": 0.9164367709131059,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.05127856365614799,
+      "condition": "shift",
+      "contacts": 5164,
+      "cost": 1138.8620207363913,
+      "distance": 154.77689070353185,
+      "early_efficiency": 0.091065327664716,
+      "early_post_meals": 0,
+      "efficiency": 0.07125489496873885,
+      "feature_calls": 9221,
+      "feature_nonzero_fraction": 0.4380151285110075,
+      "first_post_meal_s": null,
+      "gain": 81.14949367145725,
+      "input_change_fraction": 0.9986986227090338,
+      "input_nonzero_fraction": 0.35795621794971105,
+      "late_efficiency": 0,
+      "logical_neural_cost": 0,
+      "max_weight": 0.009198159929072658,
+      "meals": 12,
+      "meals_per_energy": 0.010536833946083098,
+      "midpoint_alive": 12,
+      "neutral_checks": 1869,
+      "post_meals": 0,
+      "pre_meals": 12,
+      "relocated_units": 293,
+      "seconds": 240,
+      "seed": 42506,
+      "sites": [
+        [
+          11.531718304309171,
+          15.998600260080286
+        ],
+        [
+          1.1812226945116664,
+          16.912800717322863
+        ]
+      ],
+      "updates": 9221,
+      "wall_s": 42.86544928400002
+    },
+    {
+      "actions": [
+        1863,
+        1809,
+        1804,
+        1876,
+        1869
+      ],
+      "alive": 1,
+      "arm": "bai_post",
+      "authority_calls": 7358,
+      "authority_mean": 0.9160516377188843,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.05123674911660778,
+      "condition": "shift",
+      "contacts": 5137,
+      "cost": 1138.7738116549504,
+      "distance": 154.91305785307344,
+      "early_efficiency": 0.09107349337554249,
+      "early_post_meals": 0,
+      "efficiency": 0.07125913111769659,
+      "feature_calls": 9221,
+      "feature_nonzero_fraction": 0.025051512851100747,
+      "first_post_meal_s": null,
+      "gain": 81.14803235811924,
+      "input_change_fraction": 0.9986986227090338,
+      "input_nonzero_fraction": 0.3595829395634189,
+      "late_efficiency": 0,
+      "logical_neural_cost": 2316018,
+      "max_weight": 0.010267859016065788,
+      "meals": 12,
+      "meals_per_energy": 0.010537650126113027,
+      "midpoint_alive": 12,
+      "neutral_checks": 1863,
+      "post_meals": 0,
+      "pre_meals": 12,
+      "relocated_units": 293,
+      "seconds": 240,
+      "seed": 42506,
+      "sites": [
+        [
+          11.531718304309171,
+          15.998600260080286
+        ],
+        [
+          1.1812226945116664,
+          16.912800717322863
+        ]
+      ],
+      "updates": 9221,
+      "wall_s": 44.21623208200003
+    },
+    {
+      "actions": [
+        1869,
+        1804,
+        1807,
+        1871,
+        1870
+      ],
+      "alive": 1,
+      "arm": "raw_frozen_post",
+      "authority_calls": 7352,
+      "authority_mean": 0.9164367709131059,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.05127856365614799,
+      "condition": "shift",
+      "contacts": 5164,
+      "cost": 1138.8620207363913,
+      "distance": 154.77689070353185,
+      "early_efficiency": 0.091065327664716,
+      "early_post_meals": 0,
+      "efficiency": 0.07125489496873885,
+      "feature_calls": 9221,
+      "feature_nonzero_fraction": 0.4380151285110075,
+      "first_post_meal_s": null,
+      "gain": 81.14949367145725,
+      "input_change_fraction": 0.9986986227090338,
+      "input_nonzero_fraction": 0.35795621794971105,
+      "late_efficiency": 0,
+      "logical_neural_cost": 0,
+      "max_weight": 0.009022306882460241,
+      "meals": 12,
+      "meals_per_energy": 0.010536833946083098,
+      "midpoint_alive": 12,
+      "neutral_checks": 1869,
+      "post_meals": 0,
+      "pre_meals": 12,
+      "relocated_units": 293,
+      "seconds": 240,
+      "seed": 42506,
+      "sites": [
+        [
+          11.531718304309171,
+          15.998600260080286
+        ],
+        [
+          1.1812226945116664,
+          16.912800717322863
+        ]
+      ],
+      "updates": 7200,
+      "wall_s": 42.73773936700002
+    },
+    {
+      "actions": [
+        1863,
+        1809,
+        1804,
+        1876,
+        1869
+      ],
+      "alive": 1,
+      "arm": "bai_frozen_post",
+      "authority_calls": 7358,
+      "authority_mean": 0.9160516377188843,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.05123674911660778,
+      "condition": "shift",
+      "contacts": 5137,
+      "cost": 1138.7738116549504,
+      "distance": 154.91305785307344,
+      "early_efficiency": 0.09107349337554249,
+      "early_post_meals": 0,
+      "efficiency": 0.07125913111769659,
+      "feature_calls": 9221,
+      "feature_nonzero_fraction": 0.025051512851100747,
+      "first_post_meal_s": null,
+      "gain": 81.14803235811924,
+      "input_change_fraction": 0.9986986227090338,
+      "input_nonzero_fraction": 0.3595829395634189,
+      "late_efficiency": 0,
+      "logical_neural_cost": 2316018,
+      "max_weight": 0.010491691364733496,
+      "meals": 12,
+      "meals_per_energy": 0.010537650126113027,
+      "midpoint_alive": 12,
+      "neutral_checks": 1863,
+      "post_meals": 0,
+      "pre_meals": 12,
+      "relocated_units": 293,
+      "seconds": 240,
+      "seed": 42506,
+      "sites": [
+        [
+          11.531718304309171,
+          15.998600260080286
+        ],
+        [
+          1.1812226945116664,
+          16.912800717322863
+        ]
+      ],
+      "updates": 7200,
+      "wall_s": 44.45768660300007
+    },
+    {
+      "actions": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "alive": 2,
+      "arm": "native",
+      "authority_calls": 0,
+      "authority_mean": null,
+      "authority_reverse": 0,
+      "authority_zero_fraction": null,
+      "condition": "static",
+      "contacts": 9906,
+      "cost": 1206.400499799329,
+      "distance": 94.45150009517224,
+      "early_efficiency": 0.17916494823540624,
+      "early_post_meals": 8,
+      "efficiency": 0.2664785688129212,
+      "feature_calls": 0,
+      "feature_nonzero_fraction": null,
+      "first_post_meal_s": 1.6000000000000085,
+      "gain": 321.47987860171804,
+      "input_change_fraction": null,
+      "input_nonzero_fraction": null,
+      "late_efficiency": 0.5997358018453519,
+      "logical_neural_cost": 0,
+      "max_weight": 0,
+      "meals": 49,
+      "meals_per_energy": 0.04061669404824566,
+      "midpoint_alive": 12,
+      "neutral_checks": 0,
+      "post_meals": 27,
+      "pre_meals": 22,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42505,
+      "sites": [
+        [
+          7.567783999442124,
+          6.36734768068854
+        ],
+        [
+          19.282240959407954,
+          4.195601302879065
+        ]
+      ],
+      "updates": 0,
+      "wall_s": 38.905272666
+    },
+    {
+      "actions": [
+        1965,
+        1820,
+        1823,
+        1769,
+        1875
+      ],
+      "alive": 2,
+      "arm": "random_post",
+      "authority_calls": 7287,
+      "authority_mean": 0.7376471279390558,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.14477837244407848,
+      "condition": "static",
+      "contacts": 11458,
+      "cost": 1208.181041955481,
+      "distance": 100.60162722622518,
+      "early_efficiency": 0.183784585131873,
+      "early_post_meals": 8,
+      "efficiency": 0.24983841039169258,
+      "feature_calls": 9252,
+      "feature_nonzero_fraction": 0,
+      "first_post_meal_s": 2.3000000000000114,
+      "gain": 301.85003098753623,
+      "input_change_fraction": 0.9987029831387808,
+      "input_nonzero_fraction": 0.6627601754060898,
+      "late_efficiency": 0.4844498936309169,
+      "logical_neural_cost": 0,
+      "max_weight": 0,
+      "meals": 41,
+      "meals_per_energy": 0.03393531149407885,
+      "midpoint_alive": 12,
+      "neutral_checks": 1965,
+      "post_meals": 19,
+      "pre_meals": 22,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42505,
+      "sites": [
+        [
+          7.567783999442124,
+          6.36734768068854
+        ],
+        [
+          19.282240959407954,
+          4.195601302879065
+        ]
+      ],
+      "updates": 0,
+      "wall_s": 41.658792332999994
+    },
+    {
+      "actions": [
+        1952,
+        1823,
+        1836,
+        1765,
+        1884
+      ],
+      "alive": 2,
+      "arm": "raw_post",
+      "authority_calls": 7308,
+      "authority_mean": 0.7440928092627932,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.13806787082649152,
+      "condition": "static",
+      "contacts": 10634,
+      "cost": 1206.263476132986,
+      "distance": 98.86447775295368,
+      "early_efficiency": 0.18383265520848385,
+      "early_post_meals": 8,
+      "efficiency": 0.246338357755317,
+      "feature_calls": 9260,
+      "feature_nonzero_fraction": 0.7009381749460043,
+      "first_post_meal_s": 2.6500000000000057,
+      "gain": 297.1489637308198,
+      "input_change_fraction": 0.9987041036717063,
+      "input_nonzero_fraction": 0.6588244369021907,
+      "late_efficiency": 0.46975076597464116,
+      "logical_neural_cost": 0,
+      "max_weight": 0.012090687700541199,
+      "meals": 43,
+      "meals_per_energy": 0.035647270145199535,
+      "midpoint_alive": 12,
+      "neutral_checks": 1952,
+      "post_meals": 21,
+      "pre_meals": 22,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42505,
+      "sites": [
+        [
+          7.567783999442124,
+          6.36734768068854
+        ],
+        [
+          19.282240959407954,
+          4.195601302879065
+        ]
+      ],
+      "updates": 9260,
+      "wall_s": 41.49925329599999
+    },
+    {
+      "actions": [
+        1964,
+        1814,
+        1830,
+        1770,
+        1876
+      ],
+      "alive": 2,
+      "arm": "bai_post",
+      "authority_calls": 7290,
+      "authority_mean": 0.7383358465790423,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.14430727023319617,
+      "condition": "static",
+      "contacts": 11388,
+      "cost": 1208.227685142913,
+      "distance": 100.85939637780129,
+      "early_efficiency": 0.18382118205577253,
+      "early_post_meals": 8,
+      "efficiency": 0.24563901688258902,
+      "feature_calls": 9254,
+      "feature_nonzero_fraction": 0.11756402636697644,
+      "first_post_meal_s": 2.3000000000000114,
+      "gain": 296.78786074883146,
+      "input_change_fraction": 0.9987032634536417,
+      "input_nonzero_fraction": 0.6628484979468338,
+      "late_efficiency": 0.46484868713581057,
+      "logical_neural_cost": 2983968,
+      "max_weight": 0.013792414978218526,
+      "meals": 40,
+      "meals_per_energy": 0.03310634286224676,
+      "midpoint_alive": 12,
+      "neutral_checks": 1964,
+      "post_meals": 18,
+      "pre_meals": 22,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42505,
+      "sites": [
+        [
+          7.567783999442124,
+          6.36734768068854
+        ],
+        [
+          19.282240959407954,
+          4.195601302879065
+        ]
+      ],
+      "updates": 9254,
+      "wall_s": 43.484731574999984
+    },
+    {
+      "actions": [
+        1959,
+        1814,
+        1836,
+        1768,
+        1883
+      ],
+      "alive": 2,
+      "arm": "raw_frozen_post",
+      "authority_calls": 7301,
+      "authority_mean": 0.7424096519056781,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.13833721408026298,
+      "condition": "static",
+      "contacts": 10648,
+      "cost": 1206.4116427961562,
+      "distance": 98.90069346593414,
+      "early_efficiency": 0.18383265520848385,
+      "early_post_meals": 8,
+      "efficiency": 0.2458928346532621,
+      "feature_calls": 9260,
+      "feature_nonzero_fraction": 0.701201403887689,
+      "first_post_meal_s": 2.6500000000000057,
+      "gain": 296.64797860584554,
+      "input_change_fraction": 0.9987041036717063,
+      "input_nonzero_fraction": 0.659117556309781,
+      "late_efficiency": 0.4675882595083585,
+      "logical_neural_cost": 0,
+      "max_weight": 0.012514657978088158,
+      "meals": 43,
+      "meals_per_energy": 0.03564289208974882,
+      "midpoint_alive": 12,
+      "neutral_checks": 1959,
+      "post_meals": 21,
+      "pre_meals": 22,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42505,
+      "sites": [
+        [
+          7.567783999442124,
+          6.36734768068854
+        ],
+        [
+          19.282240959407954,
+          4.195601302879065
+        ]
+      ],
+      "updates": 7200,
+      "wall_s": 41.125692533000006
+    },
+    {
+      "actions": [
+        1964,
+        1814,
+        1829,
+        1772,
+        1875
+      ],
+      "alive": 2,
+      "arm": "bai_frozen_post",
+      "authority_calls": 7290,
+      "authority_mean": 0.738193996501939,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.14430727023319617,
+      "condition": "static",
+      "contacts": 11388,
+      "cost": 1208.2277864908935,
+      "distance": 100.86350497420466,
+      "early_efficiency": 0.18382118205577253,
+      "early_post_meals": 8,
+      "efficiency": 0.24566389293309285,
+      "feature_calls": 9254,
+      "feature_nonzero_fraction": 0.11700345796412362,
+      "first_post_meal_s": 2.3000000000000114,
+      "gain": 296.81794157928664,
+      "input_change_fraction": 0.9987032634536417,
+      "input_nonzero_fraction": 0.6628484979468338,
+      "late_efficiency": 0.4649616914964207,
+      "logical_neural_cost": 2981922,
+      "max_weight": 0.009731969969445612,
+      "meals": 40,
+      "meals_per_energy": 0.03310634008523647,
+      "midpoint_alive": 12,
+      "neutral_checks": 1964,
+      "post_meals": 18,
+      "pre_meals": 22,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42505,
+      "sites": [
+        [
+          7.567783999442124,
+          6.36734768068854
+        ],
+        [
+          19.282240959407954,
+          4.195601302879065
+        ]
+      ],
+      "updates": 7200,
+      "wall_s": 43.06680796699999
+    },
+    {
+      "actions": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "alive": 4,
+      "arm": "native",
+      "authority_calls": 0,
+      "authority_mean": null,
+      "authority_reverse": 0,
+      "authority_zero_fraction": null,
+      "condition": "shift",
+      "contacts": 9049,
+      "cost": 1339.0849701822958,
+      "distance": 124.8063283490494,
+      "early_efficiency": 0.17916494823540624,
+      "early_post_meals": 19,
+      "efficiency": 0.3644426416119161,
+      "feature_calls": 0,
+      "feature_nonzero_fraction": null,
+      "first_post_meal_s": 4.8500000000000085,
+      "gain": 488.0196638760498,
+      "input_change_fraction": null,
+      "input_nonzero_fraction": null,
+      "late_efficiency": 0.8267120312223829,
+      "logical_neural_cost": 0,
+      "max_weight": 0,
+      "meals": 59,
+      "meals_per_energy": 0.04405993743023496,
+      "midpoint_alive": 12,
+      "neutral_checks": 0,
+      "post_meals": 37,
+      "pre_meals": 22,
+      "relocated_units": 283,
+      "seconds": 240,
+      "seed": 42505,
+      "sites": [
+        [
+          7.567783999442124,
+          6.36734768068854
+        ],
+        [
+          19.282240959407954,
+          4.195601302879065
+        ]
+      ],
+      "updates": 0,
+      "wall_s": 49.14663806699997
+    },
+    {
+      "actions": [
+        1960,
+        1813,
+        1814,
+        1769,
+        1868
+      ],
+      "alive": 2,
+      "arm": "random_post",
+      "authority_calls": 7264,
+      "authority_mean": 0.7414132122060613,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.1393171806167401,
+      "condition": "shift",
+      "contacts": 9371,
+      "cost": 1214.1519577439174,
+      "distance": 116.75359549032305,
+      "early_efficiency": 0.183784585131873,
+      "early_post_meals": 0,
+      "efficiency": 0.14270329424133055,
+      "feature_calls": 9224,
+      "feature_nonzero_fraction": 0,
+      "first_post_meal_s": null,
+      "gain": 173.26348407961777,
+      "input_change_fraction": 0.9986990459670425,
+      "input_nonzero_fraction": 0.5635763845867923,
+      "late_efficiency": 0,
+      "logical_neural_cost": 0,
+      "max_weight": 0,
+      "meals": 22,
+      "meals_per_energy": 0.01811964298182199,
+      "midpoint_alive": 12,
+      "neutral_checks": 1960,
+      "post_meals": 0,
+      "pre_meals": 22,
+      "relocated_units": 283,
+      "seconds": 240,
+      "seed": 42505,
+      "sites": [
+        [
+          7.567783999442124,
+          6.36734768068854
+        ],
+        [
+          19.282240959407954,
+          4.195601302879065
+        ]
+      ],
+      "updates": 0,
+      "wall_s": 44.05484704300005
+    },
+    {
+      "actions": [
+        2045,
+        1918,
+        1928,
+        1852,
+        1965
+      ],
+      "alive": 3,
+      "arm": "raw_post",
+      "authority_calls": 7663,
+      "authority_mean": 0.7305986980512595,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.13428161294532168,
+      "condition": "shift",
+      "contacts": 9249,
+      "cost": 1271.3464957638116,
+      "distance": 123.50366593790116,
+      "early_efficiency": 0.18383265520848385,
+      "early_post_meals": 9,
+      "efficiency": 0.25914685322488334,
+      "feature_calls": 9708,
+      "feature_nonzero_fraction": 0.6315603110836424,
+      "first_post_meal_s": 18.200000000000017,
+      "gain": 329.4654437356743,
+      "input_change_fraction": 0.9987639060568603,
+      "input_nonzero_fraction": 0.5792718818058744,
+      "late_efficiency": 0.4750541098176678,
+      "logical_neural_cost": 0,
+      "max_weight": 0.012606869820285254,
+      "meals": 42,
+      "meals_per_energy": 0.03303584045729944,
+      "midpoint_alive": 12,
+      "neutral_checks": 2045,
+      "post_meals": 20,
+      "pre_meals": 22,
+      "relocated_units": 283,
+      "seconds": 240,
+      "seed": 42505,
+      "sites": [
+        [
+          7.567783999442124,
+          6.36734768068854
+        ],
+        [
+          19.282240959407954,
+          4.195601302879065
+        ]
+      ],
+      "updates": 9708,
+      "wall_s": 46.81943128300003
+    },
+    {
+      "actions": [
+        2051,
+        1908,
+        1922,
+        1863,
+        1964
+      ],
+      "alive": 3,
+      "arm": "bai_post",
+      "authority_calls": 7657,
+      "authority_mean": 0.7284095493642333,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.1351704322841844,
+      "condition": "shift",
+      "contacts": 9123,
+      "cost": 1271.299670507889,
+      "distance": 126.44934377038317,
+      "early_efficiency": 0.18382118205577253,
+      "early_post_meals": 9,
+      "efficiency": 0.2591330970175824,
+      "feature_calls": 9708,
+      "feature_nonzero_fraction": 0.09285511948908116,
+      "first_post_meal_s": 18.200000000000017,
+      "gain": 329.4358208561414,
+      "input_change_fraction": 0.9987639060568603,
+      "input_nonzero_fraction": 0.5781093648831597,
+      "late_efficiency": 0.4749720363827501,
+      "logical_neural_cost": 2952625,
+      "max_weight": 0.013698430414872802,
+      "meals": 42,
+      "meals_per_energy": 0.03303705725277254,
+      "midpoint_alive": 12,
+      "neutral_checks": 2051,
+      "post_meals": 20,
+      "pre_meals": 22,
+      "relocated_units": 283,
+      "seconds": 240,
+      "seed": 42505,
+      "sites": [
+        [
+          7.567783999442124,
+          6.36734768068854
+        ],
+        [
+          19.282240959407954,
+          4.195601302879065
+        ]
+      ],
+      "updates": 9708,
+      "wall_s": 47.68948264599999
+    },
+    {
+      "actions": [
+        2050,
+        1907,
+        1919,
+        1862,
+        1970
+      ],
+      "alive": 3,
+      "arm": "raw_frozen_post",
+      "authority_calls": 7658,
+      "authority_mean": 0.730411743202591,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.13489161661008095,
+      "condition": "shift",
+      "contacts": 9303,
+      "cost": 1271.644675998898,
+      "distance": 121.6147179418618,
+      "early_efficiency": 0.18383265520848385,
+      "early_post_meals": 9,
+      "efficiency": 0.25908635941327557,
+      "feature_calls": 9708,
+      "feature_nonzero_fraction": 0.6314057993407499,
+      "first_post_meal_s": 18.200000000000017,
+      "gain": 329.46578957182885,
+      "input_change_fraction": 0.9987639060568603,
+      "input_nonzero_fraction": 0.5790952969568545,
+      "late_efficiency": 0.47462472249135657,
+      "logical_neural_cost": 0,
+      "max_weight": 0.012514657978088158,
+      "meals": 42,
+      "meals_per_energy": 0.03302809408375677,
+      "midpoint_alive": 12,
+      "neutral_checks": 2050,
+      "post_meals": 20,
+      "pre_meals": 22,
+      "relocated_units": 283,
+      "seconds": 240,
+      "seed": 42505,
+      "sites": [
+        [
+          7.567783999442124,
+          6.36734768068854
+        ],
+        [
+          19.282240959407954,
+          4.195601302879065
+        ]
+      ],
+      "updates": 7200,
+      "wall_s": 46.61893780899999
+    },
+    {
+      "actions": [
+        2052,
+        1908,
+        1917,
+        1867,
+        1964
+      ],
+      "alive": 3,
+      "arm": "bai_frozen_post",
+      "authority_calls": 7656,
+      "authority_mean": 0.7285195435232363,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.13518808777429467,
+      "condition": "shift",
+      "contacts": 9123,
+      "cost": 1271.291632986728,
+      "distance": 126.43027139904083,
+      "early_efficiency": 0.18382118205577253,
+      "early_post_meals": 9,
+      "efficiency": 0.25913469653405696,
+      "feature_calls": 9708,
+      "feature_nonzero_fraction": 0.09283580552121962,
+      "first_post_meal_s": 18.200000000000017,
+      "gain": 329.4357715203015,
+      "input_change_fraction": 0.9987639060568603,
+      "input_nonzero_fraction": 0.5780799340749897,
+      "late_efficiency": 0.4749834956842005,
+      "logical_neural_cost": 2952714,
+      "max_weight": 0.009731969969445612,
+      "meals": 42,
+      "meals_per_energy": 0.033037266123844986,
+      "midpoint_alive": 12,
+      "neutral_checks": 2052,
+      "post_meals": 20,
+      "pre_meals": 22,
+      "relocated_units": 283,
+      "seconds": 240,
+      "seed": 42505,
+      "sites": [
+        [
+          7.567783999442124,
+          6.36734768068854
+        ],
+        [
+          19.282240959407954,
+          4.195601302879065
+        ]
+      ],
+      "updates": 7200,
+      "wall_s": 48.00376126900005
+    },
+    {
+      "actions": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "alive": 1,
+      "arm": "native",
+      "authority_calls": 0,
+      "authority_mean": null,
+      "authority_reverse": 0,
+      "authority_zero_fraction": null,
+      "condition": "static",
+      "contacts": 0,
+      "cost": 1135.210097502523,
+      "distance": 96.4407791350422,
+      "early_efficiency": 0.09217896916793557,
+      "early_post_meals": 3,
+      "efficiency": 0.133472345444262,
+      "feature_calls": 0,
+      "feature_nonzero_fraction": null,
+      "first_post_meal_s": 5.300000000000011,
+      "gain": 151.5191542856711,
+      "input_change_fraction": null,
+      "input_nonzero_fraction": null,
+      "late_efficiency": 0.27773421867492126,
+      "logical_neural_cost": 0,
+      "max_weight": 0,
+      "meals": 23,
+      "meals_per_energy": 0.020260566789002583,
+      "midpoint_alive": 12,
+      "neutral_checks": 0,
+      "post_meals": 14,
+      "pre_meals": 9,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42501,
+      "sites": [
+        [
+          16.833859686281496,
+          15.463863000852418
+        ],
+        [
+          14.240453453482088,
+          2.2463670185014517
+        ]
+      ],
+      "updates": 0,
+      "wall_s": 41.77258497300001
+    },
+    {
+      "actions": [
+        1871,
+        1791,
+        1926,
+        1806,
+        1803
+      ],
+      "alive": 1,
+      "arm": "random_post",
+      "authority_calls": 7326,
+      "authority_mean": 0.9690752719756761,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.022113022113022112,
+      "condition": "static",
+      "contacts": 14,
+      "cost": 1135.2458631614943,
+      "distance": 96.39495791156375,
+      "early_efficiency": 0.09031991672962339,
+      "early_post_meals": 4,
+      "efficiency": 0.1367244345043166,
+      "feature_calls": 9197,
+      "feature_nonzero_fraction": 0,
+      "first_post_meal_s": 3.0500000000000114,
+      "gain": 155.21584866412007,
+      "input_change_fraction": 0.9986952267043602,
+      "input_nonzero_fraction": 0.2973019152208018,
+      "late_efficiency": 0.3018014500960968,
+      "logical_neural_cost": 0,
+      "max_weight": 0,
+      "meals": 24,
+      "meals_per_energy": 0.021140794940369568,
+      "midpoint_alive": 12,
+      "neutral_checks": 1871,
+      "post_meals": 15,
+      "pre_meals": 9,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42501,
+      "sites": [
+        [
+          16.833859686281496,
+          15.463863000852418
+        ],
+        [
+          14.240453453482088,
+          2.2463670185014517
+        ]
+      ],
+      "updates": 0,
+      "wall_s": 41.663556873999994
+    },
+    {
+      "actions": [
+        1869,
+        1784,
+        1922,
+        1829,
+        1796
+      ],
+      "alive": 1,
+      "arm": "raw_post",
+      "authority_calls": 7331,
+      "authority_mean": 0.9691750599841998,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.022234347292320284,
+      "condition": "static",
+      "contacts": 0,
+      "cost": 1135.249323853328,
+      "distance": 97.6490663715443,
+      "early_efficiency": 0.09033730230700536,
+      "early_post_meals": 4,
+      "efficiency": 0.13672706602160276,
+      "feature_calls": 9200,
+      "feature_nonzero_fraction": 0.38853260869565215,
+      "first_post_meal_s": 3.0500000000000114,
+      "gain": 155.21930925347385,
+      "input_change_fraction": 0.9986956521739131,
+      "input_nonzero_fraction": 0.30145962732919257,
+      "late_efficiency": 0.30162780723092747,
+      "logical_neural_cost": 0,
+      "max_weight": 0.014583657001500846,
+      "meals": 24,
+      "meals_per_energy": 0.021140730494811334,
+      "midpoint_alive": 12,
+      "neutral_checks": 1869,
+      "post_meals": 15,
+      "pre_meals": 9,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42501,
+      "sites": [
+        [
+          16.833859686281496,
+          15.463863000852418
+        ],
+        [
+          14.240453453482088,
+          2.2463670185014517
+        ]
+      ],
+      "updates": 9200,
+      "wall_s": 42.14830401399999
+    },
+    {
+      "actions": [
+        1870,
+        1789,
+        1924,
+        1817,
+        1800
+      ],
+      "alive": 1,
+      "arm": "bai_post",
+      "authority_calls": 7330,
+      "authority_mean": 0.969170854671783,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.022237380627557982,
+      "condition": "static",
+      "contacts": 0,
+      "cost": 1135.2490962927145,
+      "distance": 97.64837145230295,
+      "early_efficiency": 0.0903373694449212,
+      "early_post_meals": 4,
+      "efficiency": 0.1367268930063268,
+      "feature_calls": 9200,
+      "feature_nonzero_fraction": 0.15506114130434784,
+      "first_post_meal_s": 3.0500000000000114,
+      "gain": 155.21908172434314,
+      "input_change_fraction": 0.9986956521739131,
+      "input_nonzero_fraction": 0.30240683229813664,
+      "late_efficiency": 0.3016269863676602,
+      "logical_neural_cost": 2635900,
+      "max_weight": 0.011358719191043812,
+      "meals": 24,
+      "meals_per_energy": 0.0211407347324695,
+      "midpoint_alive": 12,
+      "neutral_checks": 1870,
+      "post_meals": 15,
+      "pre_meals": 9,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42501,
+      "sites": [
+        [
+          16.833859686281496,
+          15.463863000852418
+        ],
+        [
+          14.240453453482088,
+          2.2463670185014517
+        ]
+      ],
+      "updates": 9200,
+      "wall_s": 43.215792212
+    },
+    {
+      "actions": [
+        1868,
+        1787,
+        1917,
+        1828,
+        1800
+      ],
+      "alive": 1,
+      "arm": "raw_frozen_post",
+      "authority_calls": 7332,
+      "authority_mean": 0.9691792641495047,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.022231314784506274,
+      "condition": "static",
+      "contacts": 0,
+      "cost": 1135.2489839239129,
+      "distance": 97.64143977031124,
+      "early_efficiency": 0.09033730230700536,
+      "early_post_meals": 4,
+      "efficiency": 0.13672680741276108,
+      "feature_calls": 9200,
+      "feature_nonzero_fraction": 0.38883152173913044,
+      "first_post_meal_s": 3.0500000000000114,
+      "gain": 155.21896919049755,
+      "input_change_fraction": 0.9986956521739131,
+      "input_nonzero_fraction": 0.30180124223602484,
+      "late_efficiency": 0.3016268542436239,
+      "logical_neural_cost": 0,
+      "max_weight": 0.01406757091957411,
+      "meals": 24,
+      "meals_per_energy": 0.02114073682501401,
+      "midpoint_alive": 12,
+      "neutral_checks": 1868,
+      "post_meals": 15,
+      "pre_meals": 9,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42501,
+      "sites": [
+        [
+          16.833859686281496,
+          15.463863000852418
+        ],
+        [
+          14.240453453482088,
+          2.2463670185014517
+        ]
+      ],
+      "updates": 7200,
+      "wall_s": 42.14839233499998
+    },
+    {
+      "actions": [
+        1871,
+        1788,
+        1922,
+        1817,
+        1802
+      ],
+      "alive": 1,
+      "arm": "bai_frozen_post",
+      "authority_calls": 7329,
+      "authority_mean": 0.9691666482117846,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.022240414790558057,
+      "condition": "static",
+      "contacts": 0,
+      "cost": 1135.2490125453287,
+      "distance": 97.64743369804452,
+      "early_efficiency": 0.0903373694449212,
+      "early_post_meals": 4,
+      "efficiency": 0.13672682930599647,
+      "feature_calls": 9200,
+      "feature_nonzero_fraction": 0.1550679347826087,
+      "first_post_meal_s": 3.0500000000000114,
+      "gain": 155.21899795808622,
+      "input_change_fraction": 0.9986956521739131,
+      "input_nonzero_fraction": 0.3026086956521739,
+      "late_efficiency": 0.30162675163904434,
+      "logical_neural_cost": 2636236,
+      "max_weight": 0.01357318405782635,
+      "meals": 24,
+      "meals_per_energy": 0.021140736292022733,
+      "midpoint_alive": 12,
+      "neutral_checks": 1871,
+      "post_meals": 15,
+      "pre_meals": 9,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42501,
+      "sites": [
+        [
+          16.833859686281496,
+          15.463863000852418
+        ],
+        [
+          14.240453453482088,
+          2.2463670185014517
+        ]
+      ],
+      "updates": 7200,
+      "wall_s": 43.15768892700004
+    },
+    {
+      "actions": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "alive": 3,
+      "arm": "native",
+      "authority_calls": 0,
+      "authority_mean": null,
+      "authority_reverse": 0,
+      "authority_zero_fraction": null,
+      "condition": "shift",
+      "contacts": 4247,
+      "cost": 1257.9465977353066,
+      "distance": 110.55094305989073,
+      "early_efficiency": 0.09217896916793557,
+      "early_post_meals": 19,
+      "efficiency": 0.26754698297969975,
+      "feature_calls": 0,
+      "feature_nonzero_fraction": null,
+      "first_post_meal_s": 1.6500000000000057,
+      "gain": 336.5598169736593,
+      "input_change_fraction": null,
+      "input_nonzero_fraction": null,
+      "late_efficiency": 0.6798822370581745,
+      "logical_neural_cost": 0,
+      "max_weight": 0,
+      "meals": 39,
+      "meals_per_energy": 0.031002905902533604,
+      "midpoint_alive": 12,
+      "neutral_checks": 0,
+      "post_meals": 30,
+      "pre_meals": 9,
+      "relocated_units": 296,
+      "seconds": 240,
+      "seed": 42501,
+      "sites": [
+        [
+          16.833859686281496,
+          15.463863000852418
+        ],
+        [
+          14.240453453482088,
+          2.2463670185014517
+        ]
+      ],
+      "updates": 0,
+      "wall_s": 50.186218912000015
+    },
+    {
+      "actions": [
+        2066,
+        1967,
+        2089,
+        1980,
+        1979
+      ],
+      "alive": 3,
+      "arm": "random_post",
+      "authority_calls": 8015,
+      "authority_mean": 0.9279421137497404,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.055645664379288834,
+      "condition": "shift",
+      "contacts": 3110,
+      "cost": 1255.0625636831096,
+      "distance": 110.50974534164772,
+      "early_efficiency": 0.09031991672962339,
+      "early_post_meals": 22,
+      "efficiency": 0.29111758368630686,
+      "feature_calls": 10081,
+      "feature_nonzero_fraction": 0,
+      "first_post_meal_s": 1.8500000000000085,
+      "gain": 365.3707809145685,
+      "input_change_fraction": 0.9988096419006051,
+      "input_nonzero_fraction": 0.37758442331401365,
+      "late_efficiency": 0.773433643072559,
+      "logical_neural_cost": 0,
+      "max_weight": 0,
+      "meals": 45,
+      "meals_per_energy": 0.03585478628885471,
+      "midpoint_alive": 12,
+      "neutral_checks": 2066,
+      "post_meals": 36,
+      "pre_meals": 9,
+      "relocated_units": 296,
+      "seconds": 240,
+      "seed": 42501,
+      "sites": [
+        [
+          16.833859686281496,
+          15.463863000852418
+        ],
+        [
+          14.240453453482088,
+          2.2463670185014517
+        ]
+      ],
+      "updates": 0,
+      "wall_s": 49.492339284000025
+    },
+    {
+      "actions": [
+        2077,
+        1964,
+        2076,
+        1991,
+        1980
+      ],
+      "alive": 3,
+      "arm": "raw_post",
+      "authority_calls": 8011,
+      "authority_mean": 0.9275111703340978,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.05642241917363625,
+      "condition": "shift",
+      "contacts": 2724,
+      "cost": 1253.2447347043772,
+      "distance": 112.15981384509028,
+      "early_efficiency": 0.09033730230700536,
+      "early_post_meals": 21,
+      "efficiency": 0.3117401394075762,
+      "feature_calls": 10088,
+      "feature_nonzero_fraction": 0.4495254262490087,
+      "first_post_meal_s": 1.8500000000000085,
+      "gain": 390.6866883085534,
+      "input_change_fraction": 0.9988104678826328,
+      "input_nonzero_fraction": 0.3714172425512632,
+      "late_efficiency": 0.8458884521195529,
+      "logical_neural_cost": 0,
+      "max_weight": 0.022311627347104773,
+      "meals": 48,
+      "meals_per_energy": 0.038300579823558986,
+      "midpoint_alive": 12,
+      "neutral_checks": 2077,
+      "post_meals": 39,
+      "pre_meals": 9,
+      "relocated_units": 296,
+      "seconds": 240,
+      "seed": 42501,
+      "sites": [
+        [
+          16.833859686281496,
+          15.463863000852418
+        ],
+        [
+          14.240453453482088,
+          2.2463670185014517
+        ]
+      ],
+      "updates": 10088,
+      "wall_s": 49.310157290999996
+    },
+    {
+      "actions": [
+        2072,
+        1964,
+        2081,
+        1990,
+        1981
+      ],
+      "alive": 3,
+      "arm": "bai_post",
+      "authority_calls": 8016,
+      "authority_mean": 0.9275366988310974,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.056387225548902194,
+      "condition": "shift",
+      "contacts": 2716,
+      "cost": 1253.2153401136536,
+      "distance": 112.1456343891774,
+      "early_efficiency": 0.0903373694449212,
+      "early_post_meals": 21,
+      "efficiency": 0.31153535140459643,
+      "feature_calls": 10088,
+      "feature_nonzero_fraction": 0.1712678429817605,
+      "first_post_meal_s": 1.8500000000000085,
+      "gain": 390.4208813679379,
+      "input_change_fraction": 0.9988104678826328,
+      "input_nonzero_fraction": 0.3707658321060383,
+      "late_efficiency": 0.8452322897911718,
+      "logical_neural_cost": 3009015,
+      "max_weight": 0.019251058217686506,
+      "meals": 48,
+      "meals_per_energy": 0.03830147817664512,
+      "midpoint_alive": 12,
+      "neutral_checks": 2072,
+      "post_meals": 39,
+      "pre_meals": 9,
+      "relocated_units": 296,
+      "seconds": 240,
+      "seed": 42501,
+      "sites": [
+        [
+          16.833859686281496,
+          15.463863000852418
+        ],
+        [
+          14.240453453482088,
+          2.2463670185014517
+        ]
+      ],
+      "updates": 10088,
+      "wall_s": 50.40216373199996
+    },
+    {
+      "actions": [
+        2065,
+        1966,
+        2083,
+        1995,
+        1979
+      ],
+      "alive": 3,
+      "arm": "raw_frozen_post",
+      "authority_calls": 8023,
+      "authority_mean": 0.9275044025446914,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.056338028169014086,
+      "condition": "shift",
+      "contacts": 2720,
+      "cost": 1253.270126175201,
+      "distance": 112.15643620436802,
+      "early_efficiency": 0.09033730230700536,
+      "early_post_meals": 21,
+      "efficiency": 0.31149054246119556,
+      "feature_calls": 10088,
+      "feature_nonzero_fraction": 0.4490483743061063,
+      "first_post_meal_s": 1.8500000000000085,
+      "gain": 390.38179145272437,
+      "input_change_fraction": 0.9988104678826328,
+      "input_nonzero_fraction": 0.37086495978248557,
+      "late_efficiency": 0.844999799684118,
+      "logical_neural_cost": 0,
+      "max_weight": 0.01406757091957411,
+      "meals": 48,
+      "meals_per_energy": 0.0382998038471475,
+      "midpoint_alive": 12,
+      "neutral_checks": 2065,
+      "post_meals": 39,
+      "pre_meals": 9,
+      "relocated_units": 296,
+      "seconds": 240,
+      "seed": 42501,
+      "sites": [
+        [
+          16.833859686281496,
+          15.463863000852418
+        ],
+        [
+          14.240453453482088,
+          2.2463670185014517
+        ]
+      ],
+      "updates": 7200,
+      "wall_s": 48.993727982999985
+    },
+    {
+      "actions": [
+        2065,
+        1966,
+        2085,
+        1993,
+        1979
+      ],
+      "alive": 3,
+      "arm": "bai_frozen_post",
+      "authority_calls": 8023,
+      "authority_mean": 0.9275044025446914,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.056338028169014086,
+      "condition": "shift",
+      "contacts": 2720,
+      "cost": 1253.2663987052815,
+      "distance": 112.14565414544339,
+      "early_efficiency": 0.0903373694449212,
+      "early_post_meals": 21,
+      "efficiency": 0.31149152106049527,
+      "feature_calls": 10088,
+      "feature_nonzero_fraction": 0.17209803727200634,
+      "first_post_meal_s": 1.8500000000000085,
+      "gain": 390.38185682671724,
+      "input_change_fraction": 0.9988104678826328,
+      "input_nonzero_fraction": 0.37085079868585025,
+      "late_efficiency": 0.8450085257931494,
+      "logical_neural_cost": 3009130,
+      "max_weight": 0.01357318405782635,
+      "meals": 48,
+      "meals_per_energy": 0.038299917758576794,
+      "midpoint_alive": 12,
+      "neutral_checks": 2065,
+      "post_meals": 39,
+      "pre_meals": 9,
+      "relocated_units": 296,
+      "seconds": 240,
+      "seed": 42501,
+      "sites": [
+        [
+          16.833859686281496,
+          15.463863000852418
+        ],
+        [
+          14.240453453482088,
+          2.2463670185014517
+        ]
+      ],
+      "updates": 7200,
+      "wall_s": 50.24080069499996
+    },
+    {
+      "actions": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "alive": 1,
+      "arm": "native",
+      "authority_calls": 0,
+      "authority_mean": null,
+      "authority_reverse": 0,
+      "authority_zero_fraction": null,
+      "condition": "static",
+      "contacts": 9706,
+      "cost": 1143.4351235766217,
+      "distance": 45.630218830511545,
+      "early_efficiency": 0.093338963661886,
+      "early_post_meals": 4,
+      "efficiency": 0.1411754606949098,
+      "feature_calls": 0,
+      "feature_nonzero_fraction": null,
+      "first_post_meal_s": 2.8000000000000114,
+      "gain": 161.4249803456707,
+      "input_change_fraction": null,
+      "input_nonzero_fraction": null,
+      "late_efficiency": 0.34255522530914195,
+      "logical_neural_cost": 0,
+      "max_weight": 0,
+      "meals": 28,
+      "meals_per_energy": 0.024487615801425677,
+      "midpoint_alive": 12,
+      "neutral_checks": 0,
+      "post_meals": 15,
+      "pre_meals": 13,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42503,
+      "sites": [
+        [
+          5.337297032704923,
+          3.8170675544403387
+        ],
+        [
+          20.17478465871377,
+          9.782175345744285
+        ]
+      ],
+      "updates": 0,
+      "wall_s": 34.557375901
+    },
+    {
+      "actions": [
+        1840,
+        1946,
+        1877,
+        1946,
+        1841
+      ],
+      "alive": 2,
+      "arm": "random_post",
+      "authority_calls": 7610,
+      "authority_mean": 0.8682224514165697,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.09540078843626806,
+      "condition": "static",
+      "contacts": 9079,
+      "cost": 1188.8993514620827,
+      "distance": 63.83159755727796,
+      "early_efficiency": 0.16872903371336176,
+      "early_post_meals": 6,
+      "efficiency": 0.2545194406130157,
+      "feature_calls": 9450,
+      "feature_nonzero_fraction": 0,
+      "first_post_meal_s": 6.450000000000003,
+      "gain": 302.5979978793064,
+      "input_change_fraction": 0.9987301587301587,
+      "input_nonzero_fraction": 0.5669538926681784,
+      "late_efficiency": 0.5316478072225367,
+      "logical_neural_cost": 0,
+      "max_weight": 0,
+      "meals": 44,
+      "meals_per_energy": 0.037009020104090184,
+      "midpoint_alive": 12,
+      "neutral_checks": 1840,
+      "post_meals": 24,
+      "pre_meals": 20,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42503,
+      "sites": [
+        [
+          5.337297032704923,
+          3.8170675544403387
+        ],
+        [
+          20.17478465871377,
+          9.782175345744285
+        ]
+      ],
+      "updates": 0,
+      "wall_s": 37.65781817200002
+    },
+    {
+      "actions": [
+        1838,
+        1974,
+        1871,
+        1943,
+        1825
+      ],
+      "alive": 2,
+      "arm": "raw_post",
+      "authority_calls": 7613,
+      "authority_mean": 0.8665368827516376,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.09536319453566268,
+      "condition": "static",
+      "contacts": 9216,
+      "cost": 1189.1345408284817,
+      "distance": 63.5925143631033,
+      "early_efficiency": 0.16579508610054133,
+      "early_post_meals": 7,
+      "efficiency": 0.25486924788437954,
+      "feature_calls": 9451,
+      "feature_nonzero_fraction": 0.6180298381123691,
+      "first_post_meal_s": 6.400000000000006,
+      "gain": 303.0738260542921,
+      "input_change_fraction": 0.9987302930906783,
+      "input_nonzero_fraction": 0.5639766011155282,
+      "late_efficiency": 0.5426492349706613,
+      "logical_neural_cost": 0,
+      "max_weight": 0.014571076198249289,
+      "meals": 45,
+      "meals_per_energy": 0.037842648123439473,
+      "midpoint_alive": 12,
+      "neutral_checks": 1838,
+      "post_meals": 26,
+      "pre_meals": 19,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42503,
+      "sites": [
+        [
+          5.337297032704923,
+          3.8170675544403387
+        ],
+        [
+          20.17478465871377,
+          9.782175345744285
+        ]
+      ],
+      "updates": 9451,
+      "wall_s": 37.49346734899996
+    },
+    {
+      "actions": [
+        1832,
+        1958,
+        1878,
+        1945,
+        1837
+      ],
+      "alive": 2,
+      "arm": "bai_post",
+      "authority_calls": 7618,
+      "authority_mean": 0.8550715986446883,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.10475190338671567,
+      "condition": "static",
+      "contacts": 10664,
+      "cost": 1196.5044189710102,
+      "distance": 65.43144956283314,
+      "early_efficiency": 0.17229340732818968,
+      "early_post_meals": 5,
+      "efficiency": 0.20885366321979343,
+      "feature_calls": 9450,
+      "feature_nonzero_fraction": 0.10203703703703704,
+      "first_post_meal_s": 6.450000000000003,
+      "gain": 249.89433096076598,
+      "input_change_fraction": 0.9987301587301587,
+      "input_nonzero_fraction": 0.5585034013605442,
+      "late_efficiency": 0.3238194032845018,
+      "logical_neural_cost": 2828118,
+      "max_weight": 0.014371129190955149,
+      "meals": 38,
+      "meals_per_energy": 0.03175918065783649,
+      "midpoint_alive": 12,
+      "neutral_checks": 1832,
+      "post_meals": 17,
+      "pre_meals": 21,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42503,
+      "sites": [
+        [
+          5.337297032704923,
+          3.8170675544403387
+        ],
+        [
+          20.17478465871377,
+          9.782175345744285
+        ]
+      ],
+      "updates": 9450,
+      "wall_s": 40.098847127
+    },
+    {
+      "actions": [
+        1839,
+        1964,
+        1876,
+        1942,
+        1830
+      ],
+      "alive": 2,
+      "arm": "raw_frozen_post",
+      "authority_calls": 7612,
+      "authority_mean": 0.8663978070324545,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.0953757225433526,
+      "condition": "static",
+      "contacts": 9272,
+      "cost": 1189.290358194513,
+      "distance": 63.577776121419745,
+      "early_efficiency": 0.16579508610054133,
+      "early_post_meals": 7,
+      "efficiency": 0.25181311298791936,
+      "feature_calls": 9451,
+      "feature_nonzero_fraction": 0.6178314464077875,
+      "first_post_meal_s": 6.400000000000006,
+      "gain": 299.478907343478,
+      "input_change_fraction": 0.9987302930906783,
+      "input_nonzero_fraction": 0.5637498677388636,
+      "late_efficiency": 0.5295653875024543,
+      "logical_neural_cost": 0,
+      "max_weight": 0.010811813699618752,
+      "meals": 43,
+      "meals_per_energy": 0.03615601497457628,
+      "midpoint_alive": 12,
+      "neutral_checks": 1839,
+      "post_meals": 24,
+      "pre_meals": 19,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42503,
+      "sites": [
+        [
+          5.337297032704923,
+          3.8170675544403387
+        ],
+        [
+          20.17478465871377,
+          9.782175345744285
+        ]
+      ],
+      "updates": 7200,
+      "wall_s": 37.97138591299995
+    },
+    {
+      "actions": [
+        1834,
+        1957,
+        1876,
+        1946,
+        1837
+      ],
+      "alive": 2,
+      "arm": "bai_frozen_post",
+      "authority_calls": 7616,
+      "authority_mean": 0.8551651466318569,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.10464810924369748,
+      "condition": "static",
+      "contacts": 10664,
+      "cost": 1196.5090109045962,
+      "distance": 65.43112089541417,
+      "early_efficiency": 0.17229340732818968,
+      "early_post_meals": 5,
+      "efficiency": 0.20885553170854795,
+      "feature_calls": 9450,
+      "feature_nonzero_fraction": 0.10181878306878307,
+      "first_post_meal_s": 6.450000000000003,
+      "gain": 249.89752566654823,
+      "input_change_fraction": 0.9987301587301587,
+      "input_nonzero_fraction": 0.5584882842025699,
+      "late_efficiency": 0.32382531863715386,
+      "logical_neural_cost": 2827677,
+      "max_weight": 0.014073482270477548,
+      "meals": 38,
+      "meals_per_energy": 0.03175905877321465,
+      "midpoint_alive": 12,
+      "neutral_checks": 1834,
+      "post_meals": 17,
+      "pre_meals": 21,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42503,
+      "sites": [
+        [
+          5.337297032704923,
+          3.8170675544403387
+        ],
+        [
+          20.17478465871377,
+          9.782175345744285
+        ]
+      ],
+      "updates": 7200,
+      "wall_s": 40.59022320000008
+    },
+    {
+      "actions": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "alive": 1,
+      "arm": "native",
+      "authority_calls": 0,
+      "authority_mean": null,
+      "authority_reverse": 0,
+      "authority_zero_fraction": null,
+      "condition": "shift",
+      "contacts": 8358,
+      "cost": 1143.334211746653,
+      "distance": 59.9406528115487,
+      "early_efficiency": 0.093338963661886,
+      "early_post_meals": 0,
+      "efficiency": 0.07542941785693634,
+      "feature_calls": 0,
+      "feature_nonzero_fraction": null,
+      "first_post_meal_s": null,
+      "gain": 86.24103400796922,
+      "input_change_fraction": null,
+      "input_nonzero_fraction": null,
+      "late_efficiency": 0,
+      "logical_neural_cost": 0,
+      "max_weight": 0,
+      "meals": 13,
+      "meals_per_energy": 0.011370253655000941,
+      "midpoint_alive": 12,
+      "neutral_checks": 0,
+      "post_meals": 0,
+      "pre_meals": 13,
+      "relocated_units": 292,
+      "seconds": 240,
+      "seed": 42503,
+      "sites": [
+        [
+          5.337297032704923,
+          3.8170675544403387
+        ],
+        [
+          20.17478465871377,
+          9.782175345744285
+        ]
+      ],
+      "updates": 0,
+      "wall_s": 37.16247530299995
+    },
+    {
+      "actions": [
+        1949,
+        2057,
+        1981,
+        2037,
+        1964
+      ],
+      "alive": 3,
+      "arm": "random_post",
+      "authority_calls": 8039,
+      "authority_mean": 0.885221301647796,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.07264585147406394,
+      "condition": "shift",
+      "contacts": 7370,
+      "cost": 1250.2910074932058,
+      "distance": 70.84702965170325,
+      "early_efficiency": 0.16872903371336176,
+      "early_post_meals": 7,
+      "efficiency": 0.24544089094308794,
+      "feature_calls": 9988,
+      "feature_nonzero_fraction": 0,
+      "first_post_meal_s": 11.75,
+      "gain": 306.8725388172635,
+      "input_change_fraction": 0.9987985582699239,
+      "input_nonzero_fraction": 0.4631557869443332,
+      "late_efficiency": 0.4488170786711106,
+      "logical_neural_cost": 0,
+      "max_weight": 0,
+      "meals": 37,
+      "meals_per_energy": 0.029593110546466968,
+      "midpoint_alive": 12,
+      "neutral_checks": 1949,
+      "post_meals": 17,
+      "pre_meals": 20,
+      "relocated_units": 285,
+      "seconds": 240,
+      "seed": 42503,
+      "sites": [
+        [
+          5.337297032704923,
+          3.8170675544403387
+        ],
+        [
+          20.17478465871377,
+          9.782175345744285
+        ]
+      ],
+      "updates": 0,
+      "wall_s": 44.46832537299997
+    },
+    {
+      "actions": [
+        1929,
+        2083,
+        1981,
+        2037,
+        1960
+      ],
+      "alive": 3,
+      "arm": "raw_post",
+      "authority_calls": 8061,
+      "authority_mean": 0.8841549189358691,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.07281974941074308,
+      "condition": "shift",
+      "contacts": 7513,
+      "cost": 1250.0915209533425,
+      "distance": 70.80378224611833,
+      "early_efficiency": 0.16579508610054133,
+      "early_post_meals": 7,
+      "efficiency": 0.2462625660024512,
+      "feature_calls": 9990,
+      "feature_nonzero_fraction": 0.5321008508508509,
+      "first_post_meal_s": 11.75,
+      "gain": 307.8507456878771,
+      "input_change_fraction": 0.9987987987987988,
+      "input_nonzero_fraction": 0.46553696553696555,
+      "late_efficiency": 0.45990251787663333,
+      "logical_neural_cost": 0,
+      "max_weight": 0.016396932271403288,
+      "meals": 37,
+      "meals_per_energy": 0.029597832942489785,
+      "midpoint_alive": 12,
+      "neutral_checks": 1929,
+      "post_meals": 18,
+      "pre_meals": 19,
+      "relocated_units": 286,
+      "seconds": 240,
+      "seed": 42503,
+      "sites": [
+        [
+          5.337297032704923,
+          3.8170675544403387
+        ],
+        [
+          20.17478465871377,
+          9.782175345744285
+        ]
+      ],
+      "updates": 9990,
+      "wall_s": 44.60609941400003
+    },
+    {
+      "actions": [
+        1945,
+        2064,
+        1984,
+        2033,
+        1963
+      ],
+      "alive": 3,
+      "arm": "bai_post",
+      "authority_calls": 8044,
+      "authority_mean": 0.8863461448446592,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.07297364495275982,
+      "condition": "shift",
+      "contacts": 7180,
+      "cost": 1249.921032410236,
+      "distance": 70.90823609988867,
+      "early_efficiency": 0.17229340732818968,
+      "early_post_meals": 7,
+      "efficiency": 0.24812033859058724,
+      "feature_calls": 9989,
+      "feature_nonzero_fraction": 0.08172114325758334,
+      "first_post_meal_s": 11.75,
+      "gain": 310.1308297731241,
+      "input_change_fraction": 0.998798678546401,
+      "input_nonzero_fraction": 0.46213692204281853,
+      "late_efficiency": 0.44933225107132513,
+      "logical_neural_cost": 2800419,
+      "max_weight": 0.014272203464796773,
+      "meals": 38,
+      "meals_per_energy": 0.030401920613116012,
+      "midpoint_alive": 12,
+      "neutral_checks": 1945,
+      "post_meals": 17,
+      "pre_meals": 21,
+      "relocated_units": 284,
+      "seconds": 240,
+      "seed": 42503,
+      "sites": [
+        [
+          5.337297032704923,
+          3.8170675544403387
+        ],
+        [
+          20.17478465871377,
+          9.782175345744285
+        ]
+      ],
+      "updates": 9989,
+      "wall_s": 45.89993346999995
+    },
+    {
+      "actions": [
+        1942,
+        2070,
+        1982,
+        2042,
+        1954
+      ],
+      "alive": 3,
+      "arm": "raw_frozen_post",
+      "authority_calls": 8048,
+      "authority_mean": 0.8837759655832175,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.07331013916500995,
+      "condition": "shift",
+      "contacts": 7555,
+      "cost": 1250.122965068394,
+      "distance": 70.8117956470984,
+      "early_efficiency": 0.16579508610054133,
+      "early_post_meals": 7,
+      "efficiency": 0.24330436975889472,
+      "feature_calls": 9990,
+      "feature_nonzero_fraction": 0.5322134634634634,
+      "first_post_meal_s": 11.75,
+      "gain": 304.16038013708635,
+      "input_change_fraction": 0.9987987987987988,
+      "input_nonzero_fraction": 0.46566566566566564,
+      "late_efficiency": 0.4490714376937486,
+      "logical_neural_cost": 0,
+      "max_weight": 0.010811813699618752,
+      "meals": 36,
+      "meals_per_energy": 0.02879716716349615,
+      "midpoint_alive": 12,
+      "neutral_checks": 1942,
+      "post_meals": 17,
+      "pre_meals": 19,
+      "relocated_units": 286,
+      "seconds": 240,
+      "seed": 42503,
+      "sites": [
+        [
+          5.337297032704923,
+          3.8170675544403387
+        ],
+        [
+          20.17478465871377,
+          9.782175345744285
+        ]
+      ],
+      "updates": 7200,
+      "wall_s": 44.463910781000095
+    },
+    {
+      "actions": [
+        1946,
+        2063,
+        1984,
+        2036,
+        1960
+      ],
+      "alive": 3,
+      "arm": "bai_frozen_post",
+      "authority_calls": 8043,
+      "authority_mean": 0.8861273400795032,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.07285838617431306,
+      "condition": "shift",
+      "contacts": 7180,
+      "cost": 1249.9211079944364,
+      "distance": 70.90814020990801,
+      "early_efficiency": 0.17229340732818968,
+      "early_post_meals": 7,
+      "efficiency": 0.24809637594940645,
+      "feature_calls": 9989,
+      "feature_nonzero_fraction": 0.0821153268595455,
+      "first_post_meal_s": 11.75,
+      "gain": 310.10089711608634,
+      "input_change_fraction": 0.998798678546401,
+      "input_nonzero_fraction": 0.4622084292721994,
+      "late_efficiency": 0.4492446574933526,
+      "logical_neural_cost": 2799538,
+      "max_weight": 0.014073482270477548,
+      "meals": 38,
+      "meals_per_energy": 0.030401918774676094,
+      "midpoint_alive": 12,
+      "neutral_checks": 1946,
+      "post_meals": 17,
+      "pre_meals": 21,
+      "relocated_units": 284,
+      "seconds": 240,
+      "seed": 42503,
+      "sites": [
+        [
+          5.337297032704923,
+          3.8170675544403387
+        ],
+        [
+          20.17478465871377,
+          9.782175345744285
+        ]
+      ],
+      "updates": 7200,
+      "wall_s": 45.82821749499999
+    },
+    {
+      "actions": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "alive": 1,
+      "arm": "native",
+      "authority_calls": 0,
+      "authority_mean": null,
+      "authority_reverse": 0,
+      "authority_zero_fraction": null,
+      "condition": "static",
+      "contacts": 16042,
+      "cost": 1138.7123341991828,
+      "distance": 82.64564746465543,
+      "early_efficiency": 0.08808770027422229,
+      "early_post_meals": 4,
+      "efficiency": 0.13908897606973755,
+      "feature_calls": 0,
+      "feature_nonzero_fraction": null,
+      "first_post_meal_s": 4.700000000000003,
+      "gain": 158.38233260174513,
+      "input_change_fraction": null,
+      "input_nonzero_fraction": null,
+      "late_efficiency": 0.4065949489731027,
+      "logical_neural_cost": 0,
+      "max_weight": 0,
+      "meals": 26,
+      "meals_per_energy": 0.022832807917449058,
+      "midpoint_alive": 12,
+      "neutral_checks": 0,
+      "post_meals": 12,
+      "pre_meals": 14,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42508,
+      "sites": [
+        [
+          6.903997405662982,
+          5.263733765558214
+        ],
+        [
+          3.5048747435832412,
+          16.177451755574662
+        ]
+      ],
+      "updates": 0,
+      "wall_s": 24.441844642999996
+    },
+    {
+      "actions": [
+        1705,
+        1762,
+        1754,
+        1761,
+        1753
+      ],
+      "alive": 1,
+      "arm": "random_post",
+      "authority_calls": 7030,
+      "authority_mean": 0.7764691934187895,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.1887624466571835,
+      "condition": "static",
+      "contacts": 17009,
+      "cost": 1138.9094160757643,
+      "distance": 72.07617597234884,
+      "early_efficiency": 0.08925875408242841,
+      "early_post_meals": 4,
+      "efficiency": 0.13552368380373225,
+      "feature_calls": 8735,
+      "feature_nonzero_fraction": 0,
+      "first_post_meal_s": 4.550000000000011,
+      "gain": 154.34919958534522,
+      "input_change_fraction": 0.9986262163709215,
+      "input_nonzero_fraction": 0.7104096819036716,
+      "late_efficiency": 0.35850573357016374,
+      "logical_neural_cost": 0,
+      "max_weight": 0,
+      "meals": 28,
+      "meals_per_energy": 0.024584922738172657,
+      "midpoint_alive": 12,
+      "neutral_checks": 1705,
+      "post_meals": 14,
+      "pre_meals": 14,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42508,
+      "sites": [
+        [
+          6.903997405662982,
+          5.263733765558214
+        ],
+        [
+          3.5048747435832412,
+          16.177451755574662
+        ]
+      ],
+      "updates": 0,
+      "wall_s": 24.507841892000002
+    },
+    {
+      "actions": [
+        1704,
+        1757,
+        1759,
+        1765,
+        1749
+      ],
+      "alive": 1,
+      "arm": "raw_post",
+      "authority_calls": 7030,
+      "authority_mean": 0.7767698478953191,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.18862019914651493,
+      "condition": "static",
+      "contacts": 17078,
+      "cost": 1138.9393498883958,
+      "distance": 71.85718935412557,
+      "early_efficiency": 0.08922884587210535,
+      "early_post_meals": 4,
+      "efficiency": 0.1355200471708128,
+      "feature_calls": 8734,
+      "feature_nonzero_fraction": 0.7459497366613236,
+      "first_post_meal_s": 4.550000000000011,
+      "gain": 154.34911442157028,
+      "input_change_fraction": 0.9986260590794596,
+      "input_nonzero_fraction": 0.7103110994798653,
+      "late_efficiency": 0.35877858499134224,
+      "logical_neural_cost": 0,
+      "max_weight": 0.010367680447064043,
+      "meals": 28,
+      "meals_per_energy": 0.02458427659272964,
+      "midpoint_alive": 12,
+      "neutral_checks": 1704,
+      "post_meals": 14,
+      "pre_meals": 14,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42508,
+      "sites": [
+        [
+          6.903997405662982,
+          5.263733765558214
+        ],
+        [
+          3.5048747435832412,
+          16.177451755574662
+        ]
+      ],
+      "updates": 8734,
+      "wall_s": 24.821593507000003
+    },
+    {
+      "actions": [
+        1701,
+        1760,
+        1752,
+        1759,
+        1745
+      ],
+      "alive": 1,
+      "arm": "bai_post",
+      "authority_calls": 7016,
+      "authority_mean": 0.7762103705683051,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.18842645381984036,
+      "condition": "static",
+      "contacts": 17006,
+      "cost": 1138.9289418499357,
+      "distance": 81.30370352104482,
+      "early_efficiency": 0.08915778245786149,
+      "early_post_meals": 4,
+      "efficiency": 0.1355121607010672,
+      "feature_calls": 8717,
+      "feature_nonzero_fraction": 0.20650739933463347,
+      "first_post_meal_s": 4.550000000000011,
+      "gain": 154.33872179506488,
+      "input_change_fraction": 0.9986233796030745,
+      "input_nonzero_fraction": 0.7118274635769186,
+      "late_efficiency": 0.36038217190858235,
+      "logical_neural_cost": 3571966,
+      "max_weight": 0.009044356812654421,
+      "meals": 28,
+      "meals_per_energy": 0.024584501254766827,
+      "midpoint_alive": 12,
+      "neutral_checks": 1701,
+      "post_meals": 14,
+      "pre_meals": 14,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42508,
+      "sites": [
+        [
+          6.903997405662982,
+          5.263733765558214
+        ],
+        [
+          3.5048747435832412,
+          16.177451755574662
+        ]
+      ],
+      "updates": 8717,
+      "wall_s": 25.816654690999997
+    },
+    {
+      "actions": [
+        1707,
+        1760,
+        1755,
+        1764,
+        1748
+      ],
+      "alive": 1,
+      "arm": "raw_frozen_post",
+      "authority_calls": 7027,
+      "authority_mean": 0.7765322371857256,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.18884303401166927,
+      "condition": "static",
+      "contacts": 17076,
+      "cost": 1138.9084946445737,
+      "distance": 71.85839901408669,
+      "early_efficiency": 0.08922884587210535,
+      "early_post_meals": 4,
+      "efficiency": 0.13549664022138191,
+      "feature_calls": 8734,
+      "feature_nonzero_fraction": 0.7459497366613236,
+      "first_post_meal_s": 4.550000000000011,
+      "gain": 154.31827454393147,
+      "input_change_fraction": 0.9986260590794596,
+      "input_nonzero_fraction": 0.7103110994798653,
+      "late_efficiency": 0.35867749504779795,
+      "logical_neural_cost": 0,
+      "max_weight": 0.003598294552048497,
+      "meals": 28,
+      "meals_per_energy": 0.02458494262854553,
+      "midpoint_alive": 12,
+      "neutral_checks": 1707,
+      "post_meals": 14,
+      "pre_meals": 14,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42508,
+      "sites": [
+        [
+          6.903997405662982,
+          5.263733765558214
+        ],
+        [
+          3.5048747435832412,
+          16.177451755574662
+        ]
+      ],
+      "updates": 7200,
+      "wall_s": 24.943179329000003
+    },
+    {
+      "actions": [
+        1701,
+        1760,
+        1752,
+        1760,
+        1744
+      ],
+      "alive": 1,
+      "arm": "bai_frozen_post",
+      "authority_calls": 7016,
+      "authority_mean": 0.7762103705683051,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.18842645381984036,
+      "condition": "static",
+      "contacts": 17006,
+      "cost": 1138.9289400881767,
+      "distance": 81.30361964305146,
+      "early_efficiency": 0.08915778245786149,
+      "early_post_meals": 4,
+      "efficiency": 0.13551215925732962,
+      "feature_calls": 8717,
+      "feature_nonzero_fraction": 0.20650739933463347,
+      "first_post_meal_s": 4.550000000000011,
+      "gain": 154.33871991201062,
+      "input_change_fraction": 0.9986233796030745,
+      "input_nonzero_fraction": 0.7118274635769186,
+      "late_efficiency": 0.36038216549637814,
+      "logical_neural_cost": 3571966,
+      "max_weight": 0.0037757780585676057,
+      "meals": 28,
+      "meals_per_energy": 0.02458450129279551,
+      "midpoint_alive": 12,
+      "neutral_checks": 1701,
+      "post_meals": 14,
+      "pre_meals": 14,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42508,
+      "sites": [
+        [
+          6.903997405662982,
+          5.263733765558214
+        ],
+        [
+          3.5048747435832412,
+          16.177451755574662
+        ]
+      ],
+      "updates": 7200,
+      "wall_s": 25.800023794999987
+    },
+    {
+      "actions": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "alive": 1,
+      "arm": "native",
+      "authority_calls": 0,
+      "authority_mean": null,
+      "authority_reverse": 0,
+      "authority_zero_fraction": null,
+      "condition": "shift",
+      "contacts": 15034,
+      "cost": 1139.986285866051,
+      "distance": 112.71281039046933,
+      "early_efficiency": 0.08808770027422229,
+      "early_post_meals": 0,
+      "efficiency": 0.07389989695140377,
+      "feature_calls": 0,
+      "feature_nonzero_fraction": null,
+      "first_post_meal_s": null,
+      "gain": 84.2448690515147,
+      "input_change_fraction": null,
+      "input_nonzero_fraction": null,
+      "late_efficiency": 0,
+      "logical_neural_cost": 0,
+      "max_weight": 0,
+      "meals": 14,
+      "meals_per_energy": 0.012280849492293812,
+      "midpoint_alive": 12,
+      "neutral_checks": 0,
+      "post_meals": 0,
+      "pre_meals": 14,
+      "relocated_units": 291,
+      "seconds": 240,
+      "seed": 42508,
+      "sites": [
+        [
+          6.903997405662982,
+          5.263733765558214
+        ],
+        [
+          3.5048747435832412,
+          16.177451755574662
+        ]
+      ],
+      "updates": 0,
+      "wall_s": 25.770847548000006
+    },
+    {
+      "actions": [
+        1707,
+        1769,
+        1758,
+        1759,
+        1759
+      ],
+      "alive": 1,
+      "arm": "random_post",
+      "authority_calls": 7045,
+      "authority_mean": 0.7924580640377107,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.16337828246983677,
+      "condition": "shift",
+      "contacts": 15227,
+      "cost": 1139.9674503892668,
+      "distance": 114.04132807499555,
+      "early_efficiency": 0.08925875408242841,
+      "early_post_meals": 0,
+      "efficiency": 0.07385274064267157,
+      "feature_calls": 8752,
+      "feature_nonzero_fraction": 0,
+      "first_post_meal_s": null,
+      "gain": 84.1897204546861,
+      "input_change_fraction": 0.9986288848263254,
+      "input_nonzero_fraction": 0.628982763123531,
+      "late_efficiency": 0,
+      "logical_neural_cost": 0,
+      "max_weight": 0,
+      "meals": 14,
+      "meals_per_energy": 0.012281052406557217,
+      "midpoint_alive": 12,
+      "neutral_checks": 1707,
+      "post_meals": 0,
+      "pre_meals": 14,
+      "relocated_units": 291,
+      "seconds": 240,
+      "seed": 42508,
+      "sites": [
+        [
+          6.903997405662982,
+          5.263733765558214
+        ],
+        [
+          3.5048747435832412,
+          16.177451755574662
+        ]
+      ],
+      "updates": 0,
+      "wall_s": 26.500763577000015
+    },
+    {
+      "actions": [
+        1713,
+        1768,
+        1756,
+        1765,
+        1752
+      ],
+      "alive": 1,
+      "arm": "raw_post",
+      "authority_calls": 7041,
+      "authority_mean": 0.7928439070402609,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.1651754012214174,
+      "condition": "shift",
+      "contacts": 15332,
+      "cost": 1140.038625707172,
+      "distance": 113.48428575084266,
+      "early_efficiency": 0.08922884587210535,
+      "early_post_meals": 0,
+      "efficiency": 0.07383384200579338,
+      "feature_calls": 8754,
+      "feature_nonzero_fraction": 0.6746772903815399,
+      "first_post_meal_s": null,
+      "gain": 84.17343177096515,
+      "input_change_fraction": 0.9986291980808774,
+      "input_nonzero_fraction": 0.6284637227063546,
+      "late_efficiency": 0,
+      "logical_neural_cost": 0,
+      "max_weight": 0.003582348730135438,
+      "meals": 14,
+      "meals_per_energy": 0.012280285671299712,
+      "midpoint_alive": 12,
+      "neutral_checks": 1713,
+      "post_meals": 0,
+      "pre_meals": 14,
+      "relocated_units": 291,
+      "seconds": 240,
+      "seed": 42508,
+      "sites": [
+        [
+          6.903997405662982,
+          5.263733765558214
+        ],
+        [
+          3.5048747435832412,
+          16.177451755574662
+        ]
+      ],
+      "updates": 8754,
+      "wall_s": 26.55261263699998
+    },
+    {
+      "actions": [
+        1710,
+        1768,
+        1756,
+        1758,
+        1753
+      ],
+      "alive": 1,
+      "arm": "bai_post",
+      "authority_calls": 7035,
+      "authority_mean": 0.7935406414562959,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.1638948116560057,
+      "condition": "shift",
+      "contacts": 15320,
+      "cost": 1139.8248431405314,
+      "distance": 117.16929516902705,
+      "early_efficiency": 0.08915778245786149,
+      "early_post_meals": 0,
+      "efficiency": 0.07386191616049402,
+      "feature_calls": 8745,
+      "feature_nonzero_fraction": 0.1888436249285306,
+      "first_post_meal_s": null,
+      "gain": 84.18964700169417,
+      "input_change_fraction": 0.9986277873070326,
+      "input_nonzero_fraction": 0.6295679163603692,
+      "late_efficiency": 0,
+      "logical_neural_cost": 3433997,
+      "max_weight": 0.0037828003865115335,
+      "meals": 14,
+      "meals_per_energy": 0.012282588929564076,
+      "midpoint_alive": 12,
+      "neutral_checks": 1710,
+      "post_meals": 0,
+      "pre_meals": 14,
+      "relocated_units": 291,
+      "seconds": 240,
+      "seed": 42508,
+      "sites": [
+        [
+          6.903997405662982,
+          5.263733765558214
+        ],
+        [
+          3.5048747435832412,
+          16.177451755574662
+        ]
+      ],
+      "updates": 8745,
+      "wall_s": 28.059892151999975
+    },
+    {
+      "actions": [
+        1712,
+        1769,
+        1757,
+        1764,
+        1752
+      ],
+      "alive": 1,
+      "arm": "raw_frozen_post",
+      "authority_calls": 7042,
+      "authority_mean": 0.7927252186291209,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.16529395058222096,
+      "condition": "shift",
+      "contacts": 15332,
+      "cost": 1140.0386257071718,
+      "distance": 113.51301623777971,
+      "early_efficiency": 0.08922884587210535,
+      "early_post_meals": 0,
+      "efficiency": 0.07383384200579339,
+      "feature_calls": 8754,
+      "feature_nonzero_fraction": 0.6746487320082248,
+      "first_post_meal_s": null,
+      "gain": 84.17343177096515,
+      "input_change_fraction": 0.9986291980808774,
+      "input_nonzero_fraction": 0.6284310845654232,
+      "late_efficiency": 0,
+      "logical_neural_cost": 0,
+      "max_weight": 0.003598294552048497,
+      "meals": 14,
+      "meals_per_energy": 0.012280285671299714,
+      "midpoint_alive": 12,
+      "neutral_checks": 1712,
+      "post_meals": 0,
+      "pre_meals": 14,
+      "relocated_units": 291,
+      "seconds": 240,
+      "seed": 42508,
+      "sites": [
+        [
+          6.903997405662982,
+          5.263733765558214
+        ],
+        [
+          3.5048747435832412,
+          16.177451755574662
+        ]
+      ],
+      "updates": 7200,
+      "wall_s": 26.76997638399996
+    },
+    {
+      "actions": [
+        1710,
+        1768,
+        1756,
+        1758,
+        1753
+      ],
+      "alive": 1,
+      "arm": "bai_frozen_post",
+      "authority_calls": 7035,
+      "authority_mean": 0.7935406414562959,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.1638948116560057,
+      "condition": "shift",
+      "contacts": 15320,
+      "cost": 1139.8248431405314,
+      "distance": 117.16929516902705,
+      "early_efficiency": 0.08915778245786149,
+      "early_post_meals": 0,
+      "efficiency": 0.07386191616049402,
+      "feature_calls": 8745,
+      "feature_nonzero_fraction": 0.1888436249285306,
+      "first_post_meal_s": null,
+      "gain": 84.18964700169417,
+      "input_change_fraction": 0.9986277873070326,
+      "input_nonzero_fraction": 0.6295679163603692,
+      "late_efficiency": 0,
+      "logical_neural_cost": 3433997,
+      "max_weight": 0.0037757780585676057,
+      "meals": 14,
+      "meals_per_energy": 0.012282588929564076,
+      "midpoint_alive": 12,
+      "neutral_checks": 1710,
+      "post_meals": 0,
+      "pre_meals": 14,
+      "relocated_units": 291,
+      "seconds": 240,
+      "seed": 42508,
+      "sites": [
+        [
+          6.903997405662982,
+          5.263733765558214
+        ],
+        [
+          3.5048747435832412,
+          16.177451755574662
+        ]
+      ],
+      "updates": 7200,
+      "wall_s": 27.64099692299999
+    },
+    {
+      "actions": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "alive": 1,
+      "arm": "native",
+      "authority_calls": 0,
+      "authority_mean": null,
+      "authority_reverse": 0,
+      "authority_zero_fraction": null,
+      "condition": "static",
+      "contacts": 11330,
+      "cost": 1225.7100867264162,
+      "distance": 69.10275050071417,
+      "early_efficiency": 0.18003784825835428,
+      "early_post_meals": 5,
+      "efficiency": 0.1767854695610448,
+      "feature_calls": 0,
+      "feature_nonzero_fraction": null,
+      "first_post_meal_s": 1.5,
+      "gain": 216.68773322763843,
+      "input_change_fraction": null,
+      "input_nonzero_fraction": null,
+      "late_efficiency": 0.16791477012726594,
+      "logical_neural_cost": 0,
+      "max_weight": 0,
+      "meals": 31,
+      "meals_per_energy": 0.02529146193354231,
+      "midpoint_alive": 12,
+      "neutral_checks": 0,
+      "post_meals": 11,
+      "pre_meals": 20,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42502,
+      "sites": [
+        [
+          8.667204059904531,
+          9.526318103154399
+        ],
+        [
+          21.085093960961277,
+          19.52709393461259
+        ]
+      ],
+      "updates": 0,
+      "wall_s": 24.101077756999985
+    },
+    {
+      "actions": [
+        1835,
+        1732,
+        1765,
+        1759,
+        1793
+      ],
+      "alive": 1,
+      "arm": "random_post",
+      "authority_calls": 7049,
+      "authority_mean": 0.8369116612094079,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.13150801532132217,
+      "condition": "static",
+      "contacts": 12523,
+      "cost": 1140.0062232764296,
+      "distance": 67.87243860956492,
+      "early_efficiency": 0.08798372202072562,
+      "early_post_meals": 4,
+      "efficiency": 0.1253509299917694,
+      "feature_calls": 8884,
+      "feature_nonzero_fraction": 0,
+      "first_post_meal_s": 0.05000000000001137,
+      "gain": 142.90084028410516,
+      "input_change_fraction": 0.9986492570914003,
+      "input_nonzero_fraction": 0.674390557663858,
+      "late_efficiency": 0.28554107791178396,
+      "logical_neural_cost": 0,
+      "max_weight": 0,
+      "meals": 20,
+      "meals_per_energy": 0.01754376387746296,
+      "midpoint_alive": 12,
+      "neutral_checks": 1835,
+      "post_meals": 9,
+      "pre_meals": 11,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42502,
+      "sites": [
+        [
+          8.667204059904531,
+          9.526318103154399
+        ],
+        [
+          21.085093960961277,
+          19.52709393461259
+        ]
+      ],
+      "updates": 0,
+      "wall_s": 22.017828254999984
+    },
+    {
+      "actions": [
+        1822,
+        1720,
+        1783,
+        1769,
+        1790
+      ],
+      "alive": 1,
+      "arm": "raw_post",
+      "authority_calls": 7062,
+      "authority_mean": 0.8372194422434756,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.1308411214953271,
+      "condition": "static",
+      "contacts": 12504,
+      "cost": 1139.930572186861,
+      "distance": 68.1468958477982,
+      "early_efficiency": 0.0880638457683394,
+      "early_post_meals": 4,
+      "efficiency": 0.125450845590824,
+      "feature_calls": 8884,
+      "feature_nonzero_fraction": 0.7148666141377757,
+      "first_post_meal_s": 0.25,
+      "gain": 143.00525419567356,
+      "input_change_fraction": 0.9986492570914003,
+      "input_nonzero_fraction": 0.6747282433910079,
+      "late_efficiency": 0.285626567692476,
+      "logical_neural_cost": 0,
+      "max_weight": 0.010158415002285532,
+      "meals": 20,
+      "meals_per_energy": 0.017544928163152677,
+      "midpoint_alive": 12,
+      "neutral_checks": 1822,
+      "post_meals": 9,
+      "pre_meals": 11,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42502,
+      "sites": [
+        [
+          8.667204059904531,
+          9.526318103154399
+        ],
+        [
+          21.085093960961277,
+          19.52709393461259
+        ]
+      ],
+      "updates": 8884,
+      "wall_s": 21.954866449999997
+    },
+    {
+      "actions": [
+        1827,
+        1727,
+        1775,
+        1762,
+        1794
+      ],
+      "alive": 1,
+      "arm": "bai_post",
+      "authority_calls": 7058,
+      "authority_mean": 0.837018379619339,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.1310569566449419,
+      "condition": "static",
+      "contacts": 12513,
+      "cost": 1139.9387928073281,
+      "distance": 67.88808305841626,
+      "early_efficiency": 0.08803424476840856,
+      "early_post_meals": 4,
+      "efficiency": 0.12511484686743515,
+      "feature_calls": 8885,
+      "feature_nonzero_fraction": 0.17154614518852,
+      "first_post_meal_s": 0.15000000000000568,
+      "gain": 142.62326750033776,
+      "input_change_fraction": 0.9986494091164885,
+      "input_nonzero_fraction": 0.6750703432751829,
+      "late_efficiency": 0.28403188302311244,
+      "logical_neural_cost": 3016180,
+      "max_weight": 0.01381534169922321,
+      "meals": 20,
+      "meals_per_energy": 0.017544801638644112,
+      "midpoint_alive": 12,
+      "neutral_checks": 1827,
+      "post_meals": 9,
+      "pre_meals": 11,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42502,
+      "sites": [
+        [
+          8.667204059904531,
+          9.526318103154399
+        ],
+        [
+          21.085093960961277,
+          19.52709393461259
+        ]
+      ],
+      "updates": 8885,
+      "wall_s": 22.594308114
+    },
+    {
+      "actions": [
+        1820,
+        1723,
+        1786,
+        1766,
+        1789
+      ],
+      "alive": 1,
+      "arm": "raw_frozen_post",
+      "authority_calls": 7064,
+      "authority_mean": 0.8370541950229197,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.1310872027180068,
+      "condition": "static",
+      "contacts": 12504,
+      "cost": 1139.937635854678,
+      "distance": 68.1197510567775,
+      "early_efficiency": 0.0880638457683394,
+      "early_post_meals": 4,
+      "efficiency": 0.1253244026215449,
+      "feature_calls": 8884,
+      "feature_nonzero_fraction": 0.7149651058081945,
+      "first_post_meal_s": 0.25,
+      "gain": 142.8620032393037,
+      "input_change_fraction": 0.9986492570914003,
+      "input_nonzero_fraction": 0.6748408053000579,
+      "late_efficiency": 0.28495318290972793,
+      "logical_neural_cost": 0,
+      "max_weight": 0.010891438375575383,
+      "meals": 20,
+      "meals_per_energy": 0.017544819445324152,
+      "midpoint_alive": 12,
+      "neutral_checks": 1820,
+      "post_meals": 9,
+      "pre_meals": 11,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42502,
+      "sites": [
+        [
+          8.667204059904531,
+          9.526318103154399
+        ],
+        [
+          21.085093960961277,
+          19.52709393461259
+        ]
+      ],
+      "updates": 7200,
+      "wall_s": 22.228481236999983
+    },
+    {
+      "actions": [
+        1828,
+        1727,
+        1777,
+        1761,
+        1792
+      ],
+      "alive": 1,
+      "arm": "bai_frozen_post",
+      "authority_calls": 7057,
+      "authority_mean": 0.8370387333609995,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.13093382457134758,
+      "condition": "static",
+      "contacts": 12493,
+      "cost": 1139.9593454804726,
+      "distance": 67.94113301803564,
+      "early_efficiency": 0.08803424476840856,
+      "early_post_meals": 4,
+      "efficiency": 0.12518324628686844,
+      "feature_calls": 8885,
+      "feature_nonzero_fraction": 0.17157428249859313,
+      "first_post_meal_s": 0.15000000000000568,
+      "gain": 142.70381150229935,
+      "input_change_fraction": 0.9986494091164885,
+      "input_nonzero_fraction": 0.6751668140525766,
+      "late_efficiency": 0.28437825191299987,
+      "logical_neural_cost": 3016578,
+      "max_weight": 0.011580451985823323,
+      "meals": 20,
+      "meals_per_energy": 0.017544485318088564,
+      "midpoint_alive": 12,
+      "neutral_checks": 1828,
+      "post_meals": 9,
+      "pre_meals": 11,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42502,
+      "sites": [
+        [
+          8.667204059904531,
+          9.526318103154399
+        ],
+        [
+          21.085093960961277,
+          19.52709393461259
+        ]
+      ],
+      "updates": 7200,
+      "wall_s": 22.295168912999998
+    },
+    {
+      "actions": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "alive": 1,
+      "arm": "native",
+      "authority_calls": 0,
+      "authority_mean": null,
+      "authority_reverse": 0,
+      "authority_zero_fraction": null,
+      "condition": "shift",
+      "contacts": 9786,
+      "cost": 1226.6545339804898,
+      "distance": 70.61331490230569,
+      "early_efficiency": 0.18003784825835428,
+      "early_post_meals": 0,
+      "efficiency": 0.1316358752946673,
+      "feature_calls": 0,
+      "feature_nonzero_fraction": null,
+      "first_post_meal_s": null,
+      "gain": 161.471743264694,
+      "input_change_fraction": null,
+      "input_nonzero_fraction": null,
+      "late_efficiency": 0,
+      "logical_neural_cost": 0,
+      "max_weight": 0,
+      "meals": 20,
+      "meals_per_energy": 0.01630450909034679,
+      "midpoint_alive": 12,
+      "neutral_checks": 0,
+      "post_meals": 0,
+      "pre_meals": 20,
+      "relocated_units": 285,
+      "seconds": 240,
+      "seed": 42502,
+      "sites": [
+        [
+          8.667204059904531,
+          9.526318103154399
+        ],
+        [
+          21.085093960961277,
+          19.52709393461259
+        ]
+      ],
+      "updates": 0,
+      "wall_s": 25.941024629000026
+    },
+    {
+      "actions": [
+        1846,
+        1741,
+        1777,
+        1766,
+        1803
+      ],
+      "alive": 1,
+      "arm": "random_post",
+      "authority_calls": 7087,
+      "authority_mean": 0.8543354554893807,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.1189501904896289,
+      "condition": "shift",
+      "contacts": 11245,
+      "cost": 1140.1799750488844,
+      "distance": 68.7811841792033,
+      "early_efficiency": 0.08798372202072562,
+      "early_post_meals": 0,
+      "efficiency": 0.0713310703155336,
+      "feature_calls": 8933,
+      "feature_nonzero_fraction": 0,
+      "first_post_meal_s": null,
+      "gain": 81.33025797257531,
+      "input_change_fraction": 0.9986566662935185,
+      "input_nonzero_fraction": 0.5875645679742848,
+      "late_efficiency": 0,
+      "logical_neural_cost": 0,
+      "max_weight": 0,
+      "meals": 11,
+      "meals_per_energy": 0.009647599712956178,
+      "midpoint_alive": 12,
+      "neutral_checks": 1846,
+      "post_meals": 0,
+      "pre_meals": 11,
+      "relocated_units": 294,
+      "seconds": 240,
+      "seed": 42502,
+      "sites": [
+        [
+          8.667204059904531,
+          9.526318103154399
+        ],
+        [
+          21.085093960961277,
+          19.52709393461259
+        ]
+      ],
+      "updates": 0,
+      "wall_s": 23.011266565000028
+    },
+    {
+      "actions": [
+        1834,
+        1735,
+        1793,
+        1770,
+        1801
+      ],
+      "alive": 1,
+      "arm": "raw_post",
+      "authority_calls": 7099,
+      "authority_mean": 0.8539163348705823,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.11874911959430906,
+      "condition": "shift",
+      "contacts": 11192,
+      "cost": 1140.1165009110093,
+      "distance": 69.41014318696075,
+      "early_efficiency": 0.0880638457683394,
+      "early_post_meals": 0,
+      "efficiency": 0.07138689734551862,
+      "feature_calls": 8933,
+      "feature_nonzero_fraction": 0.6391679726855479,
+      "first_post_meal_s": null,
+      "gain": 81.3893796124661,
+      "input_change_fraction": 0.9986566662935185,
+      "input_nonzero_fraction": 0.5879004014009052,
+      "late_efficiency": 0,
+      "logical_neural_cost": 0,
+      "max_weight": 0.010976711915800111,
+      "meals": 11,
+      "meals_per_energy": 0.009648136827429878,
+      "midpoint_alive": 12,
+      "neutral_checks": 1834,
+      "post_meals": 0,
+      "pre_meals": 11,
+      "relocated_units": 294,
+      "seconds": 240,
+      "seed": 42502,
+      "sites": [
+        [
+          8.667204059904531,
+          9.526318103154399
+        ],
+        [
+          21.085093960961277,
+          19.52709393461259
+        ]
+      ],
+      "updates": 8933,
+      "wall_s": 23.791040991999978
+    },
+    {
+      "actions": [
+        1838,
+        1736,
+        1789,
+        1767,
+        1803
+      ],
+      "alive": 1,
+      "arm": "bai_post",
+      "authority_calls": 7095,
+      "authority_mean": 0.8540117659319992,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.11839323467230443,
+      "condition": "shift",
+      "contacts": 11328,
+      "cost": 1140.1248359233768,
+      "distance": 68.59713873099491,
+      "early_efficiency": 0.08803424476840856,
+      "early_post_meals": 0,
+      "efficiency": 0.07136748433412944,
+      "feature_calls": 8933,
+      "feature_nonzero_fraction": 0.15104108362252322,
+      "first_post_meal_s": null,
+      "gain": 81.36784136671349,
+      "input_change_fraction": 0.9986566662935185,
+      "input_nonzero_fraction": 0.5875325838384161,
+      "late_efficiency": 0,
+      "logical_neural_cost": 2837974,
+      "max_weight": 0.01170402325943336,
+      "meals": 11,
+      "meals_per_energy": 0.009648066293627574,
+      "midpoint_alive": 12,
+      "neutral_checks": 1838,
+      "post_meals": 0,
+      "pre_meals": 11,
+      "relocated_units": 294,
+      "seconds": 240,
+      "seed": 42502,
+      "sites": [
+        [
+          8.667204059904531,
+          9.526318103154399
+        ],
+        [
+          21.085093960961277,
+          19.52709393461259
+        ]
+      ],
+      "updates": 8933,
+      "wall_s": 23.69302837099997
+    },
+    {
+      "actions": [
+        1834,
+        1735,
+        1793,
+        1770,
+        1801
+      ],
+      "alive": 1,
+      "arm": "raw_frozen_post",
+      "authority_calls": 7099,
+      "authority_mean": 0.8539163348705823,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.11874911959430906,
+      "condition": "shift",
+      "contacts": 11192,
+      "cost": 1140.1165009110093,
+      "distance": 69.41014318696075,
+      "early_efficiency": 0.0880638457683394,
+      "early_post_meals": 0,
+      "efficiency": 0.07138689734551862,
+      "feature_calls": 8933,
+      "feature_nonzero_fraction": 0.6391679726855479,
+      "first_post_meal_s": null,
+      "gain": 81.3893796124661,
+      "input_change_fraction": 0.9986566662935185,
+      "input_nonzero_fraction": 0.5879004014009052,
+      "late_efficiency": 0,
+      "logical_neural_cost": 0,
+      "max_weight": 0.010891438375575383,
+      "meals": 11,
+      "meals_per_energy": 0.009648136827429878,
+      "midpoint_alive": 12,
+      "neutral_checks": 1834,
+      "post_meals": 0,
+      "pre_meals": 11,
+      "relocated_units": 294,
+      "seconds": 240,
+      "seed": 42502,
+      "sites": [
+        [
+          8.667204059904531,
+          9.526318103154399
+        ],
+        [
+          21.085093960961277,
+          19.52709393461259
+        ]
+      ],
+      "updates": 7200,
+      "wall_s": 23.17461628899997
+    },
+    {
+      "actions": [
+        1838,
+        1736,
+        1789,
+        1767,
+        1803
+      ],
+      "alive": 1,
+      "arm": "bai_frozen_post",
+      "authority_calls": 7095,
+      "authority_mean": 0.8540117659319992,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.11839323467230443,
+      "condition": "shift",
+      "contacts": 11328,
+      "cost": 1140.1248359233768,
+      "distance": 68.59713873099491,
+      "early_efficiency": 0.08803424476840856,
+      "early_post_meals": 0,
+      "efficiency": 0.07136748433412944,
+      "feature_calls": 8933,
+      "feature_nonzero_fraction": 0.15104108362252322,
+      "first_post_meal_s": null,
+      "gain": 81.36784136671349,
+      "input_change_fraction": 0.9986566662935185,
+      "input_nonzero_fraction": 0.5875325838384161,
+      "late_efficiency": 0,
+      "logical_neural_cost": 2837974,
+      "max_weight": 0.011580451985823323,
+      "meals": 11,
+      "meals_per_energy": 0.009648066293627574,
+      "midpoint_alive": 12,
+      "neutral_checks": 1838,
+      "post_meals": 0,
+      "pre_meals": 11,
+      "relocated_units": 294,
+      "seconds": 240,
+      "seed": 42502,
+      "sites": [
+        [
+          8.667204059904531,
+          9.526318103154399
+        ],
+        [
+          21.085093960961277,
+          19.52709393461259
+        ]
+      ],
+      "updates": 7200,
+      "wall_s": 23.439987456999916
+    },
+    {
+      "actions": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "alive": 2,
+      "arm": "native",
+      "authority_calls": 0,
+      "authority_mean": null,
+      "authority_reverse": 0,
+      "authority_zero_fraction": null,
+      "condition": "static",
+      "contacts": 8348,
+      "cost": 1202.243450875761,
+      "distance": 280.3604458301868,
+      "early_efficiency": 0.07601607931184583,
+      "early_post_meals": 11,
+      "efficiency": 0.2032235582853478,
+      "feature_calls": 0,
+      "feature_nonzero_fraction": null,
+      "first_post_meal_s": 4.200000000000003,
+      "gain": 244.32419201222788,
+      "input_change_fraction": null,
+      "input_nonzero_fraction": null,
+      "late_efficiency": 0.6036948791497938,
+      "logical_neural_cost": 0,
+      "max_weight": 0,
+      "meals": 29,
+      "meals_per_energy": 0.024121570368193953,
+      "midpoint_alive": 12,
+      "neutral_checks": 0,
+      "post_meals": 21,
+      "pre_meals": 8,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42507,
+      "sites": [
+        [
+          2.1689622835759974,
+          8.674793282100092
+        ],
+        [
+          16.600018058048153,
+          4.856980748509054
+        ]
+      ],
+      "updates": 0,
+      "wall_s": 33.630603588
+    },
+    {
+      "actions": [
+        2011,
+        2071,
+        1892,
+        2015,
+        1987
+      ],
+      "alive": 3,
+      "arm": "random_post",
+      "authority_calls": 7965,
+      "authority_mean": 0.8764472953159775,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.059761456371625866,
+      "condition": "static",
+      "contacts": 10987,
+      "cost": 1279.2697908544783,
+      "distance": 276.1657254337441,
+      "early_efficiency": 0.2650543155441565,
+      "early_post_meals": 4,
+      "efficiency": 0.2789021418307134,
+      "feature_calls": 9976,
+      "feature_nonzero_fraction": 0,
+      "first_post_meal_s": 2.700000000000003,
+      "gain": 356.79108464864277,
+      "input_change_fraction": 0.9987971130713713,
+      "input_nonzero_fraction": 0.43422786115248024,
+      "late_efficiency": 0.31283663271564044,
+      "logical_neural_cost": 0,
+      "max_weight": 0,
+      "meals": 43,
+      "meals_per_energy": 0.03361292536367836,
+      "midpoint_alive": 12,
+      "neutral_checks": 2011,
+      "post_meals": 20,
+      "pre_meals": 23,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42507,
+      "sites": [
+        [
+          2.1689622835759974,
+          8.674793282100092
+        ],
+        [
+          16.600018058048153,
+          4.856980748509054
+        ]
+      ],
+      "updates": 0,
+      "wall_s": 36.750837859
+    },
+    {
+      "actions": [
+        2022,
+        2057,
+        1899,
+        2020,
+        1966
+      ],
+      "alive": 2,
+      "arm": "raw_post",
+      "authority_calls": 7942,
+      "authority_mean": 0.8934394613516378,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.04696549987408713,
+      "condition": "static",
+      "contacts": 10352,
+      "cost": 1278.864759146317,
+      "distance": 278.1051052138953,
+      "early_efficiency": 0.25326884198379324,
+      "early_post_meals": 4,
+      "efficiency": 0.2769119290418206,
+      "feature_calls": 9964,
+      "feature_nonzero_fraction": 0.4876430148534725,
+      "first_post_meal_s": 3.8000000000000114,
+      "gain": 354.13290743881,
+      "input_change_fraction": 0.9987956643918106,
+      "input_nonzero_fraction": 0.41492229167861444,
+      "late_efficiency": 0.33465664451929955,
+      "logical_neural_cost": 0,
+      "max_weight": 0.012679573445037687,
+      "meals": 44,
+      "meals_per_energy": 0.03440551448878097,
+      "midpoint_alive": 12,
+      "neutral_checks": 2022,
+      "post_meals": 22,
+      "pre_meals": 22,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42507,
+      "sites": [
+        [
+          2.1689622835759974,
+          8.674793282100092
+        ],
+        [
+          16.600018058048153,
+          4.856980748509054
+        ]
+      ],
+      "updates": 9964,
+      "wall_s": 36.94740626699999
+    },
+    {
+      "actions": [
+        2026,
+        2060,
+        1894,
+        2017,
+        1990
+      ],
+      "alive": 3,
+      "arm": "bai_post",
+      "authority_calls": 7961,
+      "authority_mean": 0.8896584303861468,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.056274337394799645,
+      "condition": "static",
+      "contacts": 7431,
+      "cost": 1263.3171235871964,
+      "distance": 289.0358994874697,
+      "early_efficiency": 0.17521373002026586,
+      "early_post_meals": 13,
+      "efficiency": 0.3286858575532382,
+      "feature_calls": 9987,
+      "feature_nonzero_fraction": 0.05863873034945429,
+      "first_post_meal_s": 0.5,
+      "gain": 415.23447212794787,
+      "input_change_fraction": 0.9987984379693602,
+      "input_nonzero_fraction": 0.4257105665937147,
+      "late_efficiency": 0.7199573566392472,
+      "logical_neural_cost": 2691292,
+      "max_weight": 0.027018255093818788,
+      "meals": 48,
+      "meals_per_energy": 0.037995210469168435,
+      "midpoint_alive": 12,
+      "neutral_checks": 2026,
+      "post_meals": 33,
+      "pre_meals": 15,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42507,
+      "sites": [
+        [
+          2.1689622835759974,
+          8.674793282100092
+        ],
+        [
+          16.600018058048153,
+          4.856980748509054
+        ]
+      ],
+      "updates": 9987,
+      "wall_s": 38.370918553999985
+    },
+    {
+      "actions": [
+        2020,
+        2058,
+        1902,
+        2011,
+        1973
+      ],
+      "alive": 2,
+      "arm": "raw_frozen_post",
+      "authority_calls": 7944,
+      "authority_mean": 0.8927375195199018,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.04745720040281974,
+      "condition": "static",
+      "contacts": 10023,
+      "cost": 1277.6230734978253,
+      "distance": 279.3847836525682,
+      "early_efficiency": 0.25326884198379324,
+      "early_post_meals": 4,
+      "efficiency": 0.3009117295596644,
+      "feature_calls": 9964,
+      "feature_nonzero_fraction": 0.4863822260136491,
+      "first_post_meal_s": 3.8000000000000114,
+      "gain": 384.45176877156484,
+      "input_change_fraction": 0.9987956643918106,
+      "input_nonzero_fraction": 0.4134742214830533,
+      "late_efficiency": 0.4176625934579727,
+      "logical_neural_cost": 0,
+      "max_weight": 0.014915324645259647,
+      "meals": 46,
+      "meals_per_energy": 0.03600435915270616,
+      "midpoint_alive": 12,
+      "neutral_checks": 2020,
+      "post_meals": 24,
+      "pre_meals": 22,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42507,
+      "sites": [
+        [
+          2.1689622835759974,
+          8.674793282100092
+        ],
+        [
+          16.600018058048153,
+          4.856980748509054
+        ]
+      ],
+      "updates": 7200,
+      "wall_s": 36.75300771600001
+    },
+    {
+      "actions": [
+        2026,
+        2061,
+        1896,
+        2019,
+        1985
+      ],
+      "alive": 3,
+      "arm": "bai_frozen_post",
+      "authority_calls": 7961,
+      "authority_mean": 0.8899053664512554,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.05677678683582465,
+      "condition": "static",
+      "contacts": 7451,
+      "cost": 1263.8434909667897,
+      "distance": 289.7827916109985,
+      "early_efficiency": 0.17521373002026586,
+      "early_post_meals": 13,
+      "efficiency": 0.32457836947438384,
+      "feature_calls": 9987,
+      "feature_nonzero_fraction": 0.05445203764894363,
+      "first_post_meal_s": 0.5,
+      "gain": 410.21625956881377,
+      "input_change_fraction": 0.9987984379693602,
+      "input_nonzero_fraction": 0.42076127537226965,
+      "late_efficiency": 0.7048156465384615,
+      "logical_neural_cost": 2666207,
+      "max_weight": 0.014200028776727311,
+      "meals": 47,
+      "meals_per_energy": 0.03718814895667729,
+      "midpoint_alive": 12,
+      "neutral_checks": 2026,
+      "post_meals": 32,
+      "pre_meals": 15,
+      "relocated_units": 0,
+      "seconds": 240,
+      "seed": 42507,
+      "sites": [
+        [
+          2.1689622835759974,
+          8.674793282100092
+        ],
+        [
+          16.600018058048153,
+          4.856980748509054
+        ]
+      ],
+      "updates": 7200,
+      "wall_s": 37.595211812
+    },
+    {
+      "actions": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "alive": 3,
+      "arm": "native",
+      "authority_calls": 0,
+      "authority_mean": null,
+      "authority_reverse": 0,
+      "authority_zero_fraction": null,
+      "condition": "shift",
+      "contacts": 6714,
+      "cost": 1259.9426884261331,
+      "distance": 304.2425261921438,
+      "early_efficiency": 0.07601607931184583,
+      "early_post_meals": 21,
+      "efficiency": 0.30042732404815753,
+      "feature_calls": 0,
+      "feature_nonzero_fraction": null,
+      "first_post_meal_s": 5.75,
+      "gain": 378.5212103379047,
+      "input_change_fraction": null,
+      "input_nonzero_fraction": null,
+      "late_efficiency": 0.8896155558810331,
+      "logical_neural_cost": 0,
+      "max_weight": 0,
+      "meals": 50,
+      "meals_per_energy": 0.03968434473988486,
+      "midpoint_alive": 12,
+      "neutral_checks": 0,
+      "post_meals": 42,
+      "pre_meals": 8,
+      "relocated_units": 297,
+      "seconds": 240,
+      "seed": 42507,
+      "sites": [
+        [
+          2.1689622835759974,
+          8.674793282100092
+        ],
+        [
+          16.600018058048153,
+          4.856980748509054
+        ]
+      ],
+      "updates": 0,
+      "wall_s": 34.84330104899999
+    },
+    {
+      "actions": [
+        2201,
+        2270,
+        2086,
+        2207,
+        2186
+      ],
+      "alive": 5,
+      "arm": "random_post",
+      "authority_calls": 8749,
+      "authority_mean": 0.8982012382265658,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.05234883986741342,
+      "condition": "shift",
+      "contacts": 7211,
+      "cost": 1389.3586138441847,
+      "distance": 343.4439233697962,
+      "early_efficiency": 0.2650543155441565,
+      "early_post_meals": 20,
+      "efficiency": 0.40208691373856764,
+      "feature_calls": 10950,
+      "feature_nonzero_fraction": 0,
+      "first_post_meal_s": 4.150000000000006,
+      "gain": 558.6429171167026,
+      "input_change_fraction": 0.9989041095890411,
+      "input_nonzero_fraction": 0.3984735812133072,
+      "late_efficiency": 0.6610060805773226,
+      "logical_neural_cost": 0,
+      "max_weight": 0,
+      "meals": 64,
+      "meals_per_energy": 0.046064420922197945,
+      "midpoint_alive": 12,
+      "neutral_checks": 2201,
+      "post_meals": 41,
+      "pre_meals": 23,
+      "relocated_units": 282,
+      "seconds": 240,
+      "seed": 42507,
+      "sites": [
+        [
+          2.1689622835759974,
+          8.674793282100092
+        ],
+        [
+          16.600018058048153,
+          4.856980748509054
+        ]
+      ],
+      "updates": 0,
+      "wall_s": 42.74700510399998
+    },
+    {
+      "actions": [
+        2195,
+        2304,
+        2079,
+        2197,
+        2183
+      ],
+      "alive": 5,
+      "arm": "raw_post",
+      "authority_calls": 8763,
+      "authority_mean": 0.9028076306869873,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.052151089809425996,
+      "condition": "shift",
+      "contacts": 7367,
+      "cost": 1387.8820381551147,
+      "distance": 327.76585703991856,
+      "early_efficiency": 0.25326884198379324,
+      "early_post_meals": 19,
+      "efficiency": 0.3933257672147899,
+      "feature_calls": 10958,
+      "feature_nonzero_fraction": 0.4739916043073554,
+      "first_post_meal_s": 4.150000000000006,
+      "gain": 545.8897674609868,
+      "input_change_fraction": 0.9989049096550465,
+      "input_nonzero_fraction": 0.39929079863374445,
+      "late_efficiency": 0.6577887425766231,
+      "logical_neural_cost": 0,
+      "max_weight": 0.02641682006221749,
+      "meals": 62,
+      "meals_per_energy": 0.0446723844646159,
+      "midpoint_alive": 12,
+      "neutral_checks": 2195,
+      "post_meals": 40,
+      "pre_meals": 22,
+      "relocated_units": 283,
+      "seconds": 240,
+      "seed": 42507,
+      "sites": [
+        [
+          2.1689622835759974,
+          8.674793282100092
+        ],
+        [
+          16.600018058048153,
+          4.856980748509054
+        ]
+      ],
+      "updates": 10958,
+      "wall_s": 43.15280677499999
+    },
+    {
+      "actions": [
+        2102,
+        2197,
+        2004,
+        2088,
+        2086
+      ],
+      "alive": 4,
+      "arm": "bai_post",
+      "authority_calls": 8375,
+      "authority_mean": 0.8981301244562314,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.052059701492537316,
+      "condition": "shift",
+      "contacts": 7231,
+      "cost": 1331.204166081685,
+      "distance": 312.06005324157167,
+      "early_efficiency": 0.17521373002026586,
+      "early_post_meals": 20,
+      "efficiency": 0.3567135245314732,
+      "feature_calls": 10477,
+      "feature_nonzero_fraction": 0.06164097547007731,
+      "first_post_meal_s": 4.150000000000006,
+      "gain": 474.8585299539784,
+      "input_change_fraction": 0.9988546339601031,
+      "input_nonzero_fraction": 0.40686401505338227,
+      "late_efficiency": 0.7453187504998754,
+      "logical_neural_cost": 2842292,
+      "max_weight": 0.025640885870604507,
+      "meals": 57,
+      "meals_per_energy": 0.04281837561234193,
+      "midpoint_alive": 12,
+      "neutral_checks": 2102,
+      "post_meals": 42,
+      "pre_meals": 15,
+      "relocated_units": 290,
+      "seconds": 240,
+      "seed": 42507,
+      "sites": [
+        [
+          2.1689622835759974,
+          8.674793282100092
+        ],
+        [
+          16.600018058048153,
+          4.856980748509054
+        ]
+      ],
+      "updates": 10477,
+      "wall_s": 40.437243505000026
+    },
+    {
+      "actions": [
+        2208,
+        2261,
+        2098,
+        2207,
+        2184
+      ],
+      "alive": 5,
+      "arm": "raw_frozen_post",
+      "authority_calls": 8750,
+      "authority_mean": 0.9023059847537179,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.053142857142857144,
+      "condition": "shift",
+      "contacts": 7324,
+      "cost": 1388.3806728368425,
+      "distance": 328.79997775853195,
+      "early_efficiency": 0.25326884198379324,
+      "early_post_meals": 19,
+      "efficiency": 0.3922556691773292,
+      "feature_calls": 10958,
+      "feature_nonzero_fraction": 0.47400301149844865,
+      "first_post_meal_s": 4.150000000000006,
+      "gain": 544.6001898964862,
+      "input_change_fraction": 0.9989049096550465,
+      "input_nonzero_fraction": 0.3993038354235653,
+      "late_efficiency": 0.6544259782003449,
+      "logical_neural_cost": 0,
+      "max_weight": 0.014915324645259647,
+      "meals": 62,
+      "meals_per_energy": 0.04465634044971038,
+      "midpoint_alive": 12,
+      "neutral_checks": 2208,
+      "post_meals": 40,
+      "pre_meals": 22,
+      "relocated_units": 283,
+      "seconds": 240,
+      "seed": 42507,
+      "sites": [
+        [
+          2.1689622835759974,
+          8.674793282100092
+        ],
+        [
+          16.600018058048153,
+          4.856980748509054
+        ]
+      ],
+      "updates": 7200,
+      "wall_s": 43.17114991700004
+    },
+    {
+      "actions": [
+        2111,
+        2164,
+        2015,
+        2100,
+        2087
+      ],
+      "alive": 4,
+      "arm": "bai_frozen_post",
+      "authority_calls": 8366,
+      "authority_mean": 0.8979465113657826,
+      "authority_reverse": 0,
+      "authority_zero_fraction": 0.052115706430791296,
+      "condition": "shift",
+      "contacts": 7270,
+      "cost": 1331.330139299359,
+      "distance": 312.28604809549574,
+      "early_efficiency": 0.17521373002026586,
+      "early_post_meals": 19,
+      "efficiency": 0.3558727316877206,
+      "feature_calls": 10477,
+      "feature_nonzero_fraction": 0.06268492889185835,
+      "first_post_meal_s": 4.150000000000006,
+      "gain": 473.7840934506564,
+      "input_change_fraction": 0.9988546339601031,
+      "input_nonzero_fraction": 0.4054732134335074,
+      "late_efficiency": 0.7425628134633726,
+      "logical_neural_cost": 2843741,
+      "max_weight": 0.014200028776727311,
+      "meals": 55,
+      "meals_per_energy": 0.04131206706470638,
+      "midpoint_alive": 12,
+      "neutral_checks": 2111,
+      "post_meals": 40,
+      "pre_meals": 15,
+      "relocated_units": 290,
+      "seconds": 240,
+      "seed": 42507,
+      "sites": [
+        [
+          2.1689622835759974,
+          8.674793282100092
+        ],
+        [
+          16.600018058048153,
+          4.856980748509054
+        ]
+      ],
+      "updates": 7200,
+      "wall_s": 41.165362387000016
+    }
+  ]
+}
