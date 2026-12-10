@@ -1,0 +1,28 @@
+name: BAI-LIFE08 motor authority audit
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths: [.github/workflows/bai-life08.yml]
+permissions:
+  contents: read
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [42461,42462,42463,42464]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.18'
+      - run: python -u -m neuroevolution.bai_life08_motor_audit --seed ${{ matrix.seed }} --out audit-${{ matrix.seed }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bai-life08-audit-${{ matrix.seed }}
+          path: audit-${{ matrix.seed }}.json
+          retention-days: 7
