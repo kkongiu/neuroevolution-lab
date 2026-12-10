@@ -1,0 +1,793 @@
+{
+  "run": 48538247558,
+  "rows": [
+    {
+      "alive": 12,
+      "calls": 7200,
+      "contacts": 9136,
+      "cost": 914.4729767971214,
+      "decisions": {
+        "all": 7200,
+        "food:strong": 7160,
+        "food:weak": 40,
+        "strength:0_25": 1542,
+        "strength:1": 1065,
+        "strength:25_75": 3435,
+        "strength:75_100": 1158
+      },
+      "gain": 552.6458189726291,
+      "groups": {
+        "all/throttle": {
+          "clipped": 0,
+          "mean_abs": 0.447602444751779,
+          "median_abs": 0.5470181182388643,
+          "queries": 14400,
+          "reversed": 0,
+          "valid": 14400,
+          "zero": 3870
+        },
+        "all/turn": {
+          "clipped": 125,
+          "mean_abs": 0.4784236740624665,
+          "median_abs": 0.5639153497957419,
+          "queries": 14400,
+          "reversed": 0,
+          "valid": 14400,
+          "zero": 2130
+        },
+        "food:strong/throttle": {
+          "clipped": 0,
+          "mean_abs": 0.4454902611935601,
+          "median_abs": 0.5461514366902436,
+          "queries": 14320,
+          "reversed": 0,
+          "valid": 14320,
+          "zero": 3870
+        },
+        "food:strong/turn": {
+          "clipped": 125,
+          "mean_abs": 0.47646948473575995,
+          "median_abs": 0.5626246064999454,
+          "queries": 14320,
+          "reversed": 0,
+          "valid": 14320,
+          "zero": 2130
+        },
+        "food:weak/throttle": {
+          "clipped": 0,
+          "mean_abs": 0.8256833016729317,
+          "median_abs": 0.9575847922149447,
+          "queries": 80,
+          "reversed": 0,
+          "valid": 80,
+          "zero": 0
+        },
+        "food:weak/turn": {
+          "clipped": 0,
+          "mean_abs": 0.8282235635427938,
+          "median_abs": 0.9575847922149447,
+          "queries": 80,
+          "reversed": 0,
+          "valid": 80,
+          "zero": 0
+        },
+        "strength:0_25/throttle": {
+          "clipped": 0,
+          "mean_abs": 0.864701769464764,
+          "median_abs": 0.8490314233896425,
+          "queries": 3084,
+          "reversed": 0,
+          "valid": 3084,
+          "zero": 0
+        },
+        "strength:0_25/turn": {
+          "clipped": 30,
+          "mean_abs": 0.864728043444045,
+          "median_abs": 0.8490314233896425,
+          "queries": 3084,
+          "reversed": 0,
+          "valid": 3084,
+          "zero": 0
+        },
+        "strength:1/throttle": {
+          "clipped": 0,
+          "mean_abs": 0,
+          "median_abs": 0,
+          "queries": 2130,
+          "reversed": 0,
+          "valid": 2130,
+          "zero": 2130
+        },
+        "strength:1/turn": {
+          "clipped": 0,
+          "mean_abs": 0,
+          "median_abs": 0,
+          "queries": 2130,
+          "reversed": 0,
+          "valid": 2130,
+          "zero": 2130
+        },
+        "strength:25_75/throttle": {
+          "clipped": 0,
+          "mean_abs": 0.5265456829943371,
+          "median_abs": 0.6014260027542015,
+          "queries": 6870,
+          "reversed": 0,
+          "valid": 6870,
+          "zero": 439
+        },
+        "strength:25_75/turn": {
+          "clipped": 95,
+          "mean_abs": 0.5683471118923392,
+          "median_abs": 0.6121756955713935,
+          "queries": 6870,
+          "reversed": 0,
+          "valid": 6870,
+          "zero": 0
+        },
+        "strength:75_100/throttle": {
+          "clipped": 0,
+          "mean_abs": 0.06967448412139271,
+          "median_abs": 0,
+          "queries": 2316,
+          "reversed": 0,
+          "valid": 2316,
+          "zero": 1301
+        },
+        "strength:75_100/turn": {
+          "clipped": 0,
+          "mean_abs": 0.13727761736514432,
+          "median_abs": 0.153553597114841,
+          "queries": 2316,
+          "reversed": 0,
+          "valid": 2316,
+          "zero": 0
+        }
+      },
+      "meals": 57,
+      "replay_equal": true,
+      "seed": 42464
+    },
+    {
+      "alive": 12,
+      "calls": 7200,
+      "contacts": 8428,
+      "cost": 907.9288830017284,
+      "decisions": {
+        "all": 7200,
+        "food:none": 90,
+        "food:strong": 6888,
+        "food:weak": 222,
+        "strength:0_25": 2553,
+        "strength:1": 723,
+        "strength:25_75": 3228,
+        "strength:75_100": 696
+      },
+      "gain": 580.6443520469043,
+      "groups": {
+        "all/throttle": {
+          "clipped": 0,
+          "mean_abs": 0.5117848783643925,
+          "median_abs": 0.578553027986103,
+          "queries": 14400,
+          "reversed": 0,
+          "valid": 14400,
+          "zero": 3333
+        },
+        "all/turn": {
+          "clipped": 0,
+          "mean_abs": 0.5780011359752772,
+          "median_abs": 0.6276590972599752,
+          "queries": 14400,
+          "reversed": 0,
+          "valid": 14400,
+          "zero": 1446
+        },
+        "food:none/throttle": {
+          "clipped": 0,
+          "mean_abs": 1,
+          "median_abs": 1,
+          "queries": 180,
+          "reversed": 0,
+          "valid": 180,
+          "zero": 0
+        },
+        "food:none/turn": {
+          "clipped": 0,
+          "mean_abs": 1,
+          "median_abs": 1,
+          "queries": 180,
+          "reversed": 0,
+          "valid": 180,
+          "zero": 0
+        },
+        "food:strong/throttle": {
+          "clipped": 0,
+          "mean_abs": 0.4919309847049285,
+          "median_abs": 0.5508897583909639,
+          "queries": 13776,
+          "reversed": 0,
+          "valid": 13776,
+          "zero": 3333
+        },
+        "food:strong/turn": {
+          "clipped": 0,
+          "mean_abs": 0.5611463738392806,
+          "median_abs": 0.6059394391152135,
+          "queries": 13776,
+          "reversed": 0,
+          "valid": 13776,
+          "zero": 1446
+        },
+        "food:weak/throttle": {
+          "clipped": 0,
+          "mean_abs": 0.9298671242165383,
+          "median_abs": 0.9663228804267152,
+          "queries": 444,
+          "reversed": 0,
+          "valid": 444,
+          "zero": 0
+        },
+        "food:weak/turn": {
+          "clipped": 0,
+          "mean_abs": 0.9298736757524155,
+          "median_abs": 0.9663228804267152,
+          "queries": 444,
+          "reversed": 0,
+          "valid": 444,
+          "zero": 0
+        },
+        "strength:0_25/throttle": {
+          "clipped": 0,
+          "mean_abs": 0.9017098454301168,
+          "median_abs": 0.9386425265700045,
+          "queries": 5106,
+          "reversed": 0,
+          "valid": 5106,
+          "zero": 0
+        },
+        "strength:0_25/turn": {
+          "clipped": 0,
+          "mean_abs": 0.9099691129518389,
+          "median_abs": 0.9402837296673835,
+          "queries": 5106,
+          "reversed": 0,
+          "valid": 5106,
+          "zero": 0
+        },
+        "strength:1/throttle": {
+          "clipped": 0,
+          "mean_abs": 0,
+          "median_abs": 0,
+          "queries": 1446,
+          "reversed": 0,
+          "valid": 1446,
+          "zero": 1446
+        },
+        "strength:1/turn": {
+          "clipped": 0,
+          "mean_abs": 0,
+          "median_abs": 0,
+          "queries": 1446,
+          "reversed": 0,
+          "valid": 1446,
+          "zero": 1446
+        },
+        "strength:25_75/throttle": {
+          "clipped": 0,
+          "mean_abs": 0.41993049949170497,
+          "median_abs": 0.4682704060992522,
+          "queries": 6456,
+          "reversed": 0,
+          "valid": 6456,
+          "zero": 861
+        },
+        "strength:25_75/turn": {
+          "clipped": 0,
+          "mean_abs": 0.5372346960171029,
+          "median_abs": 0.5468954959601598,
+          "queries": 6456,
+          "reversed": 0,
+          "valid": 6456,
+          "zero": 0
+        },
+        "strength:75_100/throttle": {
+          "clipped": 0,
+          "mean_abs": 0.039152638622563206,
+          "median_abs": 0,
+          "queries": 1392,
+          "reversed": 0,
+          "valid": 1392,
+          "zero": 1026
+        },
+        "strength:75_100/turn": {
+          "clipped": 0,
+          "mean_abs": 0.1498037857941822,
+          "median_abs": 0.16484976728526435,
+          "queries": 1392,
+          "reversed": 0,
+          "valid": 1392,
+          "zero": 0
+        }
+      },
+      "meals": 63,
+      "replay_equal": true,
+      "seed": 42462
+    },
+    {
+      "alive": 12,
+      "calls": 7200,
+      "contacts": 5557,
+      "cost": 905.2121926377224,
+      "decisions": {
+        "all": 7200,
+        "food:strong": 6995,
+        "food:weak": 205,
+        "strength:0_25": 2165,
+        "strength:1": 553,
+        "strength:25_75": 3460,
+        "strength:75_100": 1022
+      },
+      "gain": 773.4854794996857,
+      "groups": {
+        "all/throttle": {
+          "clipped": 0,
+          "mean_abs": 0.4353562775419058,
+          "median_abs": 0.4653956959042856,
+          "queries": 14400,
+          "reversed": 0,
+          "valid": 14400,
+          "zero": 4416
+        },
+        "all/turn": {
+          "clipped": 5758,
+          "mean_abs": 0.5330455488141134,
+          "median_abs": 0.5508510543792511,
+          "queries": 14400,
+          "reversed": 0,
+          "valid": 14400,
+          "zero": 1106
+        },
+        "food:strong/throttle": {
+          "clipped": 0,
+          "mean_abs": 0.42175608811882837,
+          "median_abs": 0.42796187437160893,
+          "queries": 13990,
+          "reversed": 0,
+          "valid": 13990,
+          "zero": 4416
+        },
+        "food:strong/turn": {
+          "clipped": 5586,
+          "mean_abs": 0.5216954388815747,
+          "median_abs": 0.5319637785175861,
+          "queries": 13990,
+          "reversed": 0,
+          "valid": 13990,
+          "zero": 1106
+        },
+        "food:weak/throttle": {
+          "clipped": 0,
+          "mean_abs": 0.899421277612356,
+          "median_abs": 0.9328085650877176,
+          "queries": 410,
+          "reversed": 0,
+          "valid": 410,
+          "zero": 0
+        },
+        "food:weak/turn": {
+          "clipped": 172,
+          "mean_abs": 0.9203334462682883,
+          "median_abs": 0.9476042467024848,
+          "queries": 410,
+          "reversed": 0,
+          "valid": 410,
+          "zero": 0
+        },
+        "strength:0_25/throttle": {
+          "clipped": 0,
+          "mean_abs": 0.8600019314002545,
+          "median_abs": 0.8846686756147758,
+          "queries": 4330,
+          "reversed": 0,
+          "valid": 4330,
+          "zero": 0
+        },
+        "strength:0_25/turn": {
+          "clipped": 1960,
+          "mean_abs": 0.9011951218078659,
+          "median_abs": 0.9356055037409616,
+          "queries": 4330,
+          "reversed": 0,
+          "valid": 4330,
+          "zero": 0
+        },
+        "strength:1/throttle": {
+          "clipped": 0,
+          "mean_abs": 0,
+          "median_abs": 0,
+          "queries": 1106,
+          "reversed": 0,
+          "valid": 1106,
+          "zero": 1106
+        },
+        "strength:1/turn": {
+          "clipped": 63,
+          "mean_abs": 0,
+          "median_abs": 0,
+          "queries": 1106,
+          "reversed": 0,
+          "valid": 1106,
+          "zero": 1106
+        },
+        "strength:25_75/throttle": {
+          "clipped": 0,
+          "mean_abs": 0.3528349219120339,
+          "median_abs": 0.3718304715802432,
+          "queries": 6920,
+          "reversed": 0,
+          "valid": 6920,
+          "zero": 1900
+        },
+        "strength:25_75/turn": {
+          "clipped": 3132,
+          "mean_abs": 0.5009162917165312,
+          "median_abs": 0.5057831341196506,
+          "queries": 6920,
+          "reversed": 0,
+          "valid": 6920,
+          "zero": 0
+        },
+        "strength:75_100/throttle": {
+          "clipped": 0,
+          "mean_abs": 0.05073599511208913,
+          "median_abs": 0,
+          "queries": 2044,
+          "reversed": 0,
+          "valid": 2044,
+          "zero": 1410
+        },
+        "strength:75_100/turn": {
+          "clipped": 603,
+          "mean_abs": 0.15036217554637127,
+          "median_abs": 0.15980177346738103,
+          "queries": 2044,
+          "reversed": 0,
+          "valid": 2044,
+          "zero": 0
+        }
+      },
+      "meals": 81,
+      "replay_equal": true,
+      "seed": 42461
+    },
+    {
+      "alive": 12,
+      "calls": 7200,
+      "contacts": 5096,
+      "cost": 897.4521731662952,
+      "decisions": {
+        "all": 7200,
+        "food:none": 60,
+        "food:strong": 6907,
+        "food:weak": 233,
+        "strength:0_25": 1346,
+        "strength:1": 1303,
+        "strength:25_75": 3812,
+        "strength:75_100": 739
+      },
+      "gain": 656.9883893152762,
+      "groups": {
+        "all/throttle": {
+          "clipped": 0,
+          "mean_abs": 0.4456940216178105,
+          "median_abs": 0.490296934507345,
+          "queries": 14400,
+          "reversed": 0,
+          "valid": 14400,
+          "zero": 3558
+        },
+        "all/turn": {
+          "clipped": 4757,
+          "mean_abs": 0.4575178236434385,
+          "median_abs": 0.4902969345073451,
+          "queries": 14400,
+          "reversed": 0,
+          "valid": 14400,
+          "zero": 2606
+        },
+        "food:none/throttle": {
+          "clipped": 0,
+          "mean_abs": 0.9472016067268848,
+          "median_abs": 1,
+          "queries": 120,
+          "reversed": 0,
+          "valid": 120,
+          "zero": 0
+        },
+        "food:none/turn": {
+          "clipped": 0,
+          "mean_abs": 0.9472016067268848,
+          "median_abs": 1,
+          "queries": 120,
+          "reversed": 0,
+          "valid": 120,
+          "zero": 0
+        },
+        "food:strong/throttle": {
+          "clipped": 0,
+          "mean_abs": 0.42516540489425797,
+          "median_abs": 0.4695332145366382,
+          "queries": 13814,
+          "reversed": 0,
+          "valid": 13814,
+          "zero": 3558
+        },
+        "food:strong/turn": {
+          "clipped": 4714,
+          "mean_abs": 0.4374907812638139,
+          "median_abs": 0.4695332145366382,
+          "queries": 13814,
+          "reversed": 0,
+          "valid": 13814,
+          "zero": 2606
+        },
+        "food:weak/throttle": {
+          "clipped": 0,
+          "mean_abs": 0.9250961701286494,
+          "median_abs": 0.9503743802919993,
+          "queries": 466,
+          "reversed": 0,
+          "valid": 466,
+          "zero": 0
+        },
+        "food:weak/turn": {
+          "clipped": 43,
+          "mean_abs": 0.9250961701286493,
+          "median_abs": 0.9503743802919995,
+          "queries": 466,
+          "reversed": 0,
+          "valid": 466,
+          "zero": 0
+        },
+        "strength:0_25/throttle": {
+          "clipped": 0,
+          "mean_abs": 0.8769756140032416,
+          "median_abs": 0.8803762360387561,
+          "queries": 2692,
+          "reversed": 0,
+          "valid": 2692,
+          "zero": 0
+        },
+        "strength:0_25/turn": {
+          "clipped": 749,
+          "mean_abs": 0.8769756140032416,
+          "median_abs": 0.8803762360387561,
+          "queries": 2692,
+          "reversed": 0,
+          "valid": 2692,
+          "zero": 0
+        },
+        "strength:1/throttle": {
+          "clipped": 0,
+          "mean_abs": 0,
+          "median_abs": 0,
+          "queries": 2606,
+          "reversed": 0,
+          "valid": 2606,
+          "zero": 2606
+        },
+        "strength:1/turn": {
+          "clipped": 633,
+          "mean_abs": 0,
+          "median_abs": 0,
+          "queries": 2606,
+          "reversed": 0,
+          "valid": 2606,
+          "zero": 2606
+        },
+        "strength:25_75/throttle": {
+          "clipped": 0,
+          "mean_abs": 0.5199747885596931,
+          "median_abs": 0.5386429642884165,
+          "queries": 7624,
+          "reversed": 0,
+          "valid": 7624,
+          "zero": 80
+        },
+        "strength:25_75/turn": {
+          "clipped": 3039,
+          "mean_abs": 0.5269069891581267,
+          "median_abs": 0.5386429642884165,
+          "queries": 7624,
+          "reversed": 0,
+          "valid": 7624,
+          "zero": 0
+        },
+        "strength:75_100/throttle": {
+          "clipped": 0,
+          "mean_abs": 0.06284693533199853,
+          "median_abs": 0,
+          "queries": 1478,
+          "reversed": 0,
+          "valid": 1478,
+          "zero": 872
+        },
+        "strength:75_100/turn": {
+          "clipped": 336,
+          "mean_abs": 0.14228648323902401,
+          "median_abs": 0.1509739624468318,
+          "queries": 1478,
+          "reversed": 0,
+          "valid": 1478,
+          "zero": 0
+        }
+      },
+      "meals": 60,
+      "replay_equal": true,
+      "seed": 42463
+    }
+  ],
+  "groups": {
+    "all/throttle": {
+      "queries": 57600,
+      "valid": 57600,
+      "zero": 15177,
+      "reversed": 0,
+      "clipped": 0,
+      "absSum": 26502.301760772785,
+      "mean_abs": 0.46010940556897195,
+      "zero_fraction": 0.26348958333333333
+    },
+    "all/turn": {
+      "queries": 57600,
+      "valid": 57600,
+      "zero": 7288,
+      "reversed": 0,
+      "clipped": 10640,
+      "absSum": 29476.62982793226,
+      "mean_abs": 0.5117470456238239,
+      "zero_fraction": 0.12652777777777777
+    },
+    "food:strong/throttle": {
+      "queries": 55900,
+      "valid": 55900,
+      "zero": 15177,
+      "reversed": 0,
+      "clipped": 0,
+      "absSum": 24929.864361578562,
+      "mean_abs": 0.44597252882967015,
+      "zero_fraction": 0.2715026833631485
+    },
+    "food:strong/turn": {
+      "queries": 55900,
+      "valid": 55900,
+      "zero": 7288,
+      "reversed": 0,
+      "clipped": 10425,
+      "absSum": 27895.412309757565,
+      "mean_abs": 0.4990234760242856,
+      "zero_fraction": 0.13037567084078713
+    },
+    "food:weak/throttle": {
+      "queries": 1400,
+      "valid": 1400,
+      "zero": 0,
+      "reversed": 0,
+      "clipped": 0,
+      "absSum": 1278.7732063869942,
+      "mean_abs": 0.9134094331335673,
+      "zero_fraction": 0
+    },
+    "food:weak/turn": {
+      "queries": 1400,
+      "valid": 1400,
+      "zero": 0,
+      "reversed": 0,
+      "clipped": 215,
+      "absSum": 1287.5533253674448,
+      "mean_abs": 0.9196809466910321,
+      "zero_fraction": 0
+    },
+    "strength:0_25/throttle": {
+      "queries": 15212,
+      "valid": 15212,
+      "zero": 0,
+      "reversed": 0,
+      "clipped": 0,
+      "absSum": 13355.497443655338,
+      "mean_abs": 0.8779580228540191,
+      "zero_fraction": 0
+    },
+    "strength:0_25/turn": {
+      "queries": 15212,
+      "valid": 15212,
+      "zero": 0,
+      "reversed": 0,
+      "clipped": 2739,
+      "absSum": 13576.11680703831,
+      "mean_abs": 0.8924610049328365,
+      "zero_fraction": 0
+    },
+    "strength:1/throttle": {
+      "queries": 7288,
+      "valid": 7288,
+      "zero": 7288,
+      "reversed": 0,
+      "clipped": 0,
+      "absSum": 0,
+      "mean_abs": 0,
+      "zero_fraction": 1
+    },
+    "strength:1/turn": {
+      "queries": 7288,
+      "valid": 7288,
+      "zero": 7288,
+      "reversed": 0,
+      "clipped": 696,
+      "absSum": 0,
+      "mean_abs": 0,
+      "zero_fraction": 1
+    },
+    "strength:25_75/throttle": {
+      "queries": 27870,
+      "valid": 27870,
+      "zero": 3280,
+      "reversed": 0,
+      "clipped": 0,
+      "absSum": 12734.345594499919,
+      "mean_abs": 0.45691946876569495,
+      "zero_fraction": 0.11768927161822748
+    },
+    "strength:25_75/turn": {
+      "queries": 27870,
+      "valid": 27870,
+      "zero": 0,
+      "reversed": 0,
+      "clipped": 6266,
+      "absSum": 14856.411480206742,
+      "mean_abs": 0.5330610505994525,
+      "zero_fraction": 0
+    },
+    "strength:75_100/throttle": {
+      "queries": 7230,
+      "valid": 7230,
+      "zero": 4609,
+      "reversed": 0,
+      "clipped": 0,
+      "absSum": 412.4587226175575,
+      "mean_abs": 0.05704823272718638,
+      "zero_fraction": 0.6374827109266943
+    },
+    "strength:75_100/turn": {
+      "queries": 7230,
+      "valid": 7230,
+      "zero": 0,
+      "reversed": 0,
+      "clipped": 939,
+      "absSum": 1044.1015406872361,
+      "mean_abs": 0.14441238460404374,
+      "zero_fraction": 0
+    },
+    "food:none/throttle": {
+      "queries": 300,
+      "valid": 300,
+      "zero": 0,
+      "reversed": 0,
+      "clipped": 0,
+      "absSum": 293.6641928072262,
+      "mean_abs": 0.9788806426907539,
+      "zero_fraction": 0
+    },
+    "food:none/turn": {
+      "queries": 300,
+      "valid": 300,
+      "zero": 0,
+      "reversed": 0,
+      "clipped": 0,
+      "absSum": 293.6641928072262,
+      "mean_abs": 0.9788806426907539,
+      "zero_fraction": 0
+    }
+  }
+}
