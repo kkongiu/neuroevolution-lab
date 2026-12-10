@@ -1,0 +1,77 @@
+name: BAI-LIFE01 FlyLoop pilot
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths: [.github/workflows/bai-life01.yml]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.18'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify vendored F65
+        run: |
+          test "$(git hash-object neuroevolution/bai_f65_core.js)" = 21c903e186928b38524966f75b527d30d68f8a97
+          node --check neuroevolution/bai_fly_worker.js
+          python -m py_compile neuroevolution/bai_life01.py
+      - name: Four-arm smoke, 20 physical seconds
+        run: python -u -m neuroevolution.bai_life01 --seed 42411 --seconds 20 --out smoke.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bai-life01-smoke
+          path: smoke.json
+          retention-days: 7
+  paired:
+    needs: smoke
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [42412,42413,42414,42415,42416,42417,42418,42419]
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.18'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -u -m neuroevolution.bai_life01 --seed ${{ matrix.seed }} --seconds 120 --out seed-${{ matrix.seed }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bai-life01-seed-${{ matrix.seed }}
+          path: seed-${{ matrix.seed }}.json
+          retention-days: 7
+  aggregate:
+    needs: paired
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.18'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: bai-life01-seed-*
+          path: data
+      - run: python -u -m neuroevolution.bai_life01 --aggregate data --out summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bai-life01-summary
+          path: summary.json
+          retention-days: 7
