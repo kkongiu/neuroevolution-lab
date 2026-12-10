@@ -1,0 +1,19 @@
+name: BAI-LIFE04 actor positive control
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths: [.github/workflows/bai-life04-control.yml]
+permissions:
+  contents: read
+jobs:
+  control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.18'
+      - run: python -u -m neuroevolution.bai_life04_actor_control
