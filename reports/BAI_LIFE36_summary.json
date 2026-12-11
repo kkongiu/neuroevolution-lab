@@ -1,0 +1,218 @@
+{
+  "contrasts": {
+    "adaptive_immediate/efficiency": {
+      "ci": [
+        -6.364038674102347e-7,
+        2.3760831078056832e-7
+      ],
+      "differences": [
+        0,
+        -1.0555459326044847e-7,
+        0,
+        -0.000001489627633258217,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean": -1.9939777831483319e-7
+    },
+    "fixed_memory/efficiency": {
+      "ci": [
+        -0.000004241641060051021,
+        0.000010329591753859525
+      ],
+      "differences": [
+        0,
+        1.7691950330439576e-7,
+        -3.1980702046990883e-7,
+        0.00002460539519187621,
+        0,
+        0,
+        0,
+        -1.1070489947667683e-7
+      ],
+      "mean": 0.0000030439753469042527
+    },
+    "native/alive": {
+      "ci": [
+        0,
+        0
+      ],
+      "differences": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean": 0
+    },
+    "native/cost": {
+      "ci": [
+        -0.0012150437344932148,
+        0.00041279759496675903
+      ],
+      "differences": [
+        0,
+        -0.0027824206699474095,
+        -0.000003964584850407188,
+        -0.0004219118633167942,
+        0,
+        0,
+        0,
+        -6.87439991211949e-7
+      ],
+      "mean": -0.00040112306976322783
+    },
+    "native/efficiency": {
+      "ci": [
+        -0.0007505418130812128,
+        0.0018664615542459447
+      ],
+      "differences": [
+        0,
+        0.004430800498826583,
+        1.7799305221388728e-7,
+        0.000032658476939742553,
+        0,
+        0,
+        0,
+        4.199584038855342e-8
+      ],
+      "mean": 0.000557959870582366
+    },
+    "native/meals": {
+      "ci": [
+        -0.6825000000000001,
+        1.6825
+      ],
+      "differences": [
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean": 0.5
+    },
+    "native/wall_collisions": {
+      "ci": [
+        0,
+        0
+      ],
+      "differences": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean": 0
+    },
+    "random_memory/efficiency": {
+      "ci": [
+        -2.9543452788516203e-7,
+        6.34674545687912e-7
+      ],
+      "differences": [
+        0,
+        1.7224014895594886e-7,
+        -3.1980702046990883e-7,
+        0.0000015045269427249597,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean": 1.6962000890137496e-7
+    }
+  },
+  "gate": {
+    "adaptive_immediate/efficiency": false,
+    "fixed_memory/efficiency": false,
+    "native/alive": true,
+    "native/cost": true,
+    "native/efficiency": false,
+    "native/meals": false,
+    "native/wall_collisions": true,
+    "random_memory/efficiency": false
+  },
+  "means": {
+    "adaptive_immediate": {
+      "alive": 12,
+      "contacts": 8262.375,
+      "cost": 916.7330761846598,
+      "distance": 92.19452747001934,
+      "efficiency": 0.0585506267221909,
+      "gain": 532.6999115587206,
+      "meals": 53.5,
+      "opportunities": 3.375,
+      "updates": 3.375,
+      "uses": 1.75,
+      "wall_collisions": 5.25
+    },
+    "adaptive_trace": {
+      "alive": 12,
+      "contacts": 8262.375,
+      "cost": 916.7354200495016,
+      "distance": 92.19743531043663,
+      "efficiency": 0.05855042732441258,
+      "gain": 532.6999115587206,
+      "meals": 53.5,
+      "opportunities": 3.5,
+      "updates": 316.25,
+      "uses": 1.75,
+      "wall_collisions": 5.25
+    },
+    "fixed_memory": {
+      "alive": 12,
+      "contacts": 8342.875,
+      "cost": 916.7701284898602,
+      "distance": 90.36884060214832,
+      "efficiency": 0.05854738334906568,
+      "gain": 532.6769799938705,
+      "meals": 53.5,
+      "opportunities": 2.5,
+      "updates": 0,
+      "uses": 2.5,
+      "wall_collisions": 5.25
+    },
+    "native": {
+      "alive": 12,
+      "contacts": 8467.125,
+      "cost": 917.109693059462,
+      "distance": 87.55043344724432,
+      "efficiency": 0.05799246745383022,
+      "gain": 524.9862664896159,
+      "meals": 53,
+      "opportunities": 0,
+      "updates": 0,
+      "uses": 0,
+      "wall_collisions": 5.25
+    },
+    "random_memory": {
+      "alive": 12,
+      "contacts": 8262.625,
+      "cost": 916.7370587306995,
+      "distance": 92.18839553070784,
+      "efficiency": 0.05855025770440368,
+      "gain": 532.6999115587206,
+      "meals": 53.5,
+      "opportunities": 3.25,
+      "updates": 0,
+      "uses": 2,
+      "wall_collisions": 5.25
+    }
+  },
+  "promote": false
+}
