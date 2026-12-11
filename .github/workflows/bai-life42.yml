@@ -1,0 +1,31 @@
+name: BAI-LIFE42 motor replay
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths: [.github/workflows/bai-life42.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.18'
+      - run: |
+          test "$(git hash-object neuroevolution/flyloop_r33b.py)" = b6619d277bb7de78abad3aead4a0300094f306bd
+          python -m py_compile neuroevolution/bai_life42_replay.py
+          python -u -m neuroevolution.bai_life42_replay --smoke --out smoke.json
+          python -u -m neuroevolution.bai_life42_replay --out replay.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bai-life42-replay
+          path: |
+            smoke.json
+            replay.json
+          retention-days: 7
