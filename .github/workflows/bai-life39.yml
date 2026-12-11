@@ -1,0 +1,71 @@
+name: BAI-LIFE39 continuous ecology
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths: [.github/workflows/bai-life39.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.18'
+      - run: |
+          test "$(git hash-object neuroevolution/flyloop_r33b.py)" = b6619d277bb7de78abad3aead4a0300094f306bd
+          test "$(git hash-object neuroevolution/flyloop_r30a_encounter.py)" = c411f8925cc73f58599d2f6e3368c0ed41d4071c
+          test "$(git hash-object neuroevolution/flyloop_r36b_memory.py)" = f960b24bfacb5261e25b25f2c36bb5363393945b
+          python -m py_compile neuroevolution/bai_life39_escape.py
+          python -u -m neuroevolution.bai_life39_escape --seed 42459 --seconds 20 --out smoke.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bai-life39-smoke
+          path: smoke.json
+          retention-days: 7
+  paired:
+    needs: smoke
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [42460,42461,42462,42463,42464,42465,42466,42467,42468,42469,42470,42471,42472,42473,42474,42475]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.18'
+      - run: python -u -m neuroevolution.bai_life39_escape --seed ${{ matrix.seed }} --seconds 120 --out seed-${{ matrix.seed }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bai-life39-seed-${{ matrix.seed }}
+          path: seed-${{ matrix.seed }}.json
+          retention-days: 7
+  aggregate:
+    needs: paired
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.18'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: bai-life39-seed-*
+          path: data
+      - run: python -u -m neuroevolution.bai_life39_escape --aggregate data --out summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bai-life39-summary
+          path: summary.json
+          retention-days: 7
