@@ -1,0 +1,70 @@
+name: BAI-LIFE36 continuous ecology
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths: [.github/workflows/bai-life36.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.18'
+      - run: |
+          test "$(git hash-object neuroevolution/flyloop_r33b.py)" = b6619d277bb7de78abad3aead4a0300094f306bd
+          test "$(git hash-object neuroevolution/flyloop_r30a_encounter.py)" = c411f8925cc73f58599d2f6e3368c0ed41d4071c
+          python -m py_compile neuroevolution/bai_life36_continuous.py
+          python -u -m neuroevolution.bai_life36_continuous --seed 42429 --seconds 20 --out smoke.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bai-life36-smoke
+          path: smoke.json
+          retention-days: 7
+  paired:
+    needs: smoke
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [42430,42431,42432,42433,42434,42435,42436,42437]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.18'
+      - run: python -u -m neuroevolution.bai_life36_continuous --seed ${{ matrix.seed }} --seconds 120 --out seed-${{ matrix.seed }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bai-life36-seed-${{ matrix.seed }}
+          path: seed-${{ matrix.seed }}.json
+          retention-days: 7
+  aggregate:
+    needs: paired
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.18'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: bai-life36-seed-*
+          path: data
+      - run: python -u -m neuroevolution.bai_life36_continuous --aggregate data --out summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bai-life36-summary
+          path: summary.json
+          retention-days: 7
