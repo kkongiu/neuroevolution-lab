@@ -1,0 +1,12 @@
+# LIFE41 — Diagnostica del controllo motorio (11 dicembre 2026, Europe/Rome)
+
+## Domanda
+In LIFE40 le correzioni sono state applicate, ma l'apprendimento contestuale non ha battuto i controlli. Prima di ritoccare il reward o reinserire F65, chiediamo se correzioni della stessa ampiezza possono migliorare l'alimentazione quando il loro segno è informativo. Questo è un controllo positivo geometrico, non un test di apprendimento.
+
+## Disegno preregistrato
+16 seed nuovi 42500–42515, tre bracci appaiati per seme, 240 s simulati, 12 mosche iniziali, no predatori o nascite, stesso ambiente, pausa anti-contatto, ciclo ed energia di LIFE40. Il seed 42499 (20 s) è smoke escluso. Il cibo resta randomizzato e lo schedule è uguale nei tre bracci per ogni seed, così come il roster iniziale. I bracci sono: pausa senza correzioni, segno casuale con probabilità 1/2, segno orientato verso la porzione più vicina (accesso alla geometria solo come controllo). Correzione invariabile ±0,3, clipping e veto fisico invariati. Applica la correzione solo con energia <90, senza contatto o pausa, distanza dal cibo più vicino (0,55; 1,20] e errore angolare assoluto ≥0,10 rad. Scelte a ogni decisione nativa eleggibile; bracci condividono la regola di esposizione, non i conteggi (le traiettorie divergono).
+
+## Criteri e decisioni fissati prima del test
+Almeno 100 correzioni effettive medie per mondo in entrambi i bracci attivi. Sulle 16 differenze appaiate, intervallo t bilaterale al 95%: limite inferiore >0 per pasti/costo contro entrambi i controlli e per pasti contro pausa. Contro pausa, limite superiore <5% per incremento relativo di costo e <5 punti per contatti, <2 punti per collisioni-muro, limite inferiore ≥−1/12 per sopravvivenza. Tutti i criteri richiesti. Registrare righe per seme e aggregate, senza selezionare seed. Nessuna promozione di F65 o del controller. Positivo: il motore offre un segnale utile con informazione privilegiata nel regime testato; prima di una conferma misurare osservabilità da sensori locali. Negativo: non ritoccare soglie o lanciare soglie a tappeto; separare raggiungibilità della fonte, latenza e granularità con un replay mirato. Non è un test di trasferimento o di adattamento a un cambio ambientale.
+
+Verifica pre-lancio: compilazione e smoke locale passati su base 33f14bfc8d9e2a5b3358b4c408b26aa1d0dad633; tre roster/schedule appaiati, correzioni 0/159/155 rispettivamente. Nessuna conclusione dal smoke.

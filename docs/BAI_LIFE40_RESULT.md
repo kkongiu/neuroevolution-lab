@@ -1,0 +1,7 @@
+# LIFE40 — Esito verificato l’11 dicembre 2026, Europe/Rome
+
+Run [48882509959](https://github.com/kkongiu/neuroevolution-lab/actions/runs/48882509959) al commit `33f14bfc8d9e2a5b3358b4c408b26aa1d0dad633`: smoke, 16 job appaiati e aggregazione riusciti. 64 mondi, 768 agenti iniziali. Protocollo: [BAI_LIFE40_PROTOCOL.md](BAI_LIFE40_PROTOCOL.md). Artefatto CI integrale: [16572931646](https://github.com/kkongiu/neuroevolution-lab/actions/runs/48882509959/artifacts/16572931646). Le righe di mondo e il riepilogo qui archiviati sono quelli stampati nei log ufficiali; i dettagli per individuo restano negli artefatti originali.
+
+Esposizione 3/3: 339,5 blocchi di addestramento e 82,625 finali medi, 829 correzioni finali effettive per mondo del contestuale. Criteri prestazionali 3/7, tutti di non inferiorità. Efficienza a pesi congelati, pasti/costo: pausa 0,09855; casuale 0,09522; scalare 0,10439; contestuale 0,10160. Contestuale meno pausa +0,00305 (IC95% −0,01268 a +0,01878); meno scalare −0,00279 (−0,01897 a +0,01339). Pasti finali +0,625 rispetto alla pausa (−3,953 a +5,203). Non promosso. Nessun vantaggio di apprendimento dimostrato e nessuna prova di adattamento fra ambienti. Quella di LIFE40 era una tecnica convenzionale, non F65.
+
+LIFE39 era già archiviato in [BAI_LIFE39_RESULT.md](BAI_LIFE39_RESULT.md): forte riduzione del contatto, ma non è stata dimostrata un’utilità alimentare o una superiorità rispetto alla pausa. Segue il controllo positivo LIFE41: separare l'autorità della correzione motoria dal problema di apprendimento.
