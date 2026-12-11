@@ -1,0 +1,437 @@
+{
+  "activation": {
+    "ci": [
+      0.023745325790066732,
+      0.04351161865437772
+    ],
+    "differences": [
+      0.021527777777777778,
+      0.03736111111111111,
+      0.030694444444444444,
+      0.058194444444444444,
+      0.024583333333333332,
+      0.03944444444444444,
+      0.03305555555555555,
+      0.024166666666666666
+    ],
+    "mean": 0.033628472222222226
+  },
+  "contrasts": {
+    "broad_random_sign/efficiency": {
+      "ci": [
+        -0.00995573789186116,
+        0.010704482127394607
+      ],
+      "differences": [
+        0.01640364856110734,
+        -0.019075350505005695,
+        -0.004409702167935223,
+        0.004875307273023974,
+        -0.0006387791086692879,
+        -0.01394729891978956,
+        0.011047241996302373,
+        0.008739909813099859
+      ],
+      "mean": 0.0003743721177667226
+    },
+    "native/alive": {
+      "ci": [
+        0,
+        0
+      ],
+      "differences": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean": 0
+    },
+    "native/cost": {
+      "ci": [
+        -0.011230766370245518,
+        0.010883530146656367
+      ],
+      "differences": [
+        -0.029028343391810384,
+        0.009261887866682446,
+        0.00037276868184541655,
+        -0.008293323559390664,
+        0.0004680729674474655,
+        0.00877502848760637,
+        0.009998157387135956,
+        0.0070568066661267905
+      ],
+      "mean": -0.0001736181117945754
+    },
+    "native/efficiency": {
+      "ci": [
+        -0.011142773598058275,
+        0.012092994104877425
+      ],
+      "differences": [
+        0.028737599621823526,
+        -0.0051006515461106405,
+        -0.000025317227570126333,
+        0.0028723098551718534,
+        -0.0000311523532573188,
+        -0.020639256353180216,
+        0.004697651292677671,
+        -0.0067103012622781524
+      ],
+      "mean": 0.0004751102534095745
+    },
+    "native/meals": {
+      "ci": [
+        -9.632898418376792,
+        10.632898418376792
+      ],
+      "differences": [
+        25,
+        -4,
+        0,
+        2,
+        0,
+        -18,
+        5,
+        -6
+      ],
+      "mean": 0.5
+    },
+    "native/wall_collisions": {
+      "ci": [
+        -0.420625,
+        0.17062500000000003
+      ],
+      "differences": [
+        0,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean": -0.125
+    }
+  },
+  "counts": {
+    "broad_fixed": {
+      "audit": {
+        "all_displacement": 725.0093992909495,
+        "changed": 1919,
+        "clipped_no_change": 8,
+        "intervals": 57600,
+        "microsteps": 230400,
+        "selected_agent_contact": 48,
+        "selected_displacement": 32.8765814601523,
+        "selected_heading_change": 48.70639527757682,
+        "selected_intervals": 1927,
+        "selected_microsteps": 7708,
+        "selected_prior_contact": 33,
+        "selected_thermal_urgent": 160,
+        "selected_wall_collision": 0,
+        "uses": 1927
+      },
+      "broad": {
+        "decisions": 57600,
+        "eligible": 1927,
+        "excluded_collision": 13751,
+        "excluded_dry": 554,
+        "excluded_food": 13,
+        "excluded_hunger": 10447,
+        "excluded_spatial": 30908,
+        "marginal_collision": 15401,
+        "marginal_dry": 1710,
+        "marginal_food": 4648,
+        "marginal_hunger": 10447,
+        "marginal_spatial": 53724
+      },
+      "strict": {
+        "decisions": 57600,
+        "eligible": 15,
+        "excluded_collision": 10848,
+        "excluded_dry": 131,
+        "excluded_food": 7,
+        "excluded_hunger": 38207,
+        "excluded_spatial": 8392,
+        "marginal_collision": 15401,
+        "marginal_dry": 4906,
+        "marginal_food": 4648,
+        "marginal_hunger": 38207,
+        "marginal_spatial": 57547
+      }
+    },
+    "broad_half": {
+      "audit": {
+        "all_displacement": 674.4174342928264,
+        "changed": 912,
+        "clipped_no_change": 6,
+        "intervals": 57600,
+        "microsteps": 230400,
+        "selected_agent_contact": 16,
+        "selected_displacement": 15.269339852341812,
+        "selected_heading_change": 23.947783194829473,
+        "selected_intervals": 918,
+        "selected_microsteps": 3672,
+        "selected_prior_contact": 11,
+        "selected_thermal_urgent": 94,
+        "selected_wall_collision": 0,
+        "uses": 918
+      },
+      "broad": {
+        "decisions": 57600,
+        "eligible": 1851,
+        "excluded_collision": 15212,
+        "excluded_dry": 539,
+        "excluded_food": 10,
+        "excluded_hunger": 10198,
+        "excluded_spatial": 29790,
+        "marginal_collision": 16527,
+        "marginal_dry": 1651,
+        "marginal_food": 4551,
+        "marginal_hunger": 10198,
+        "marginal_spatial": 53918
+      },
+      "strict": {
+        "decisions": 57600,
+        "eligible": 3,
+        "excluded_collision": 12278,
+        "excluded_dry": 83,
+        "excluded_food": 5,
+        "excluded_hunger": 37197,
+        "excluded_spatial": 8034,
+        "marginal_collision": 16527,
+        "marginal_dry": 4741,
+        "marginal_food": 4551,
+        "marginal_hunger": 37197,
+        "marginal_spatial": 57595
+      }
+    },
+    "broad_random_sign": {
+      "audit": {
+        "all_displacement": 701.5235350739929,
+        "changed": 2072,
+        "clipped_no_change": 8,
+        "intervals": 57600,
+        "microsteps": 230400,
+        "selected_agent_contact": 56,
+        "selected_displacement": 44.64904083169407,
+        "selected_heading_change": 58.172052553068184,
+        "selected_intervals": 2080,
+        "selected_microsteps": 8320,
+        "selected_prior_contact": 40,
+        "selected_thermal_urgent": 179,
+        "selected_wall_collision": 0,
+        "uses": 2080
+      },
+      "broad": {
+        "decisions": 57600,
+        "eligible": 2080,
+        "excluded_collision": 14523,
+        "excluded_dry": 559,
+        "excluded_food": 15,
+        "excluded_hunger": 10615,
+        "excluded_spatial": 29808,
+        "marginal_collision": 15916,
+        "marginal_dry": 1719,
+        "marginal_food": 4941,
+        "marginal_hunger": 10615,
+        "marginal_spatial": 53509
+      },
+      "strict": {
+        "decisions": 57600,
+        "eligible": 4,
+        "excluded_collision": 11693,
+        "excluded_dry": 73,
+        "excluded_food": 8,
+        "excluded_hunger": 37813,
+        "excluded_spatial": 8009,
+        "marginal_collision": 15916,
+        "marginal_dry": 4927,
+        "marginal_food": 4941,
+        "marginal_hunger": 37813,
+        "marginal_spatial": 57592
+      }
+    },
+    "native": {
+      "audit": {
+        "all_displacement": 679.4662522387378,
+        "intervals": 57600,
+        "microsteps": 230400
+      },
+      "broad": {
+        "decisions": 57600,
+        "eligible": 1944,
+        "excluded_collision": 13669,
+        "excluded_dry": 509,
+        "excluded_food": 13,
+        "excluded_hunger": 11204,
+        "excluded_spatial": 30261,
+        "marginal_collision": 15246,
+        "marginal_dry": 1733,
+        "marginal_food": 4993,
+        "marginal_hunger": 11204,
+        "marginal_spatial": 53747
+      },
+      "strict": {
+        "decisions": 57600,
+        "eligible": 7,
+        "excluded_collision": 10897,
+        "excluded_dry": 45,
+        "excluded_food": 8,
+        "excluded_hunger": 38950,
+        "excluded_spatial": 7693,
+        "marginal_collision": 15246,
+        "marginal_dry": 4994,
+        "marginal_food": 4993,
+        "marginal_hunger": 38950,
+        "marginal_spatial": 57591
+      }
+    },
+    "strict_fixed": {
+      "audit": {
+        "all_displacement": 679.4187769143732,
+        "changed": 6,
+        "clipped_no_change": 0,
+        "intervals": 57600,
+        "microsteps": 230400,
+        "selected_agent_contact": 0,
+        "selected_displacement": 0.25809014819044457,
+        "selected_heading_change": 0.44712037685219874,
+        "selected_intervals": 6,
+        "selected_microsteps": 24,
+        "selected_prior_contact": 0,
+        "selected_thermal_urgent": 0,
+        "selected_wall_collision": 0,
+        "uses": 6
+      },
+      "broad": {
+        "decisions": 57600,
+        "eligible": 1942,
+        "excluded_collision": 13671,
+        "excluded_dry": 507,
+        "excluded_food": 13,
+        "excluded_hunger": 11205,
+        "excluded_spatial": 30262,
+        "marginal_collision": 15250,
+        "marginal_dry": 1731,
+        "marginal_food": 4992,
+        "marginal_hunger": 11205,
+        "marginal_spatial": 53750
+      },
+      "strict": {
+        "decisions": 57600,
+        "eligible": 6,
+        "excluded_collision": 10897,
+        "excluded_dry": 45,
+        "excluded_food": 8,
+        "excluded_hunger": 38949,
+        "excluded_spatial": 7695,
+        "marginal_collision": 15250,
+        "marginal_dry": 4993,
+        "marginal_food": 4992,
+        "marginal_hunger": 38949,
+        "marginal_spatial": 57592
+      }
+    }
+  },
+  "gate_activation": {
+    "changed_fraction": true,
+    "mean_opportunities": true,
+    "shadow_rate": true,
+    "world_coverage": true
+  },
+  "gate_utility": {
+    "broad_random_sign/efficiency": false,
+    "native/alive": true,
+    "native/cost": true,
+    "native/efficiency": false,
+    "native/meals": false,
+    "native/wall_collisions": false
+  },
+  "means": {
+    "broad_fixed": {
+      "alive": 12,
+      "broad_rate": 0.033454861111111116,
+      "changed": 239.875,
+      "contacts": 7696.875,
+      "cost": 909.8936518319892,
+      "distance": 90.63494641917369,
+      "efficiency": 0.06648000724658473,
+      "gain": 606.407480269022,
+      "meals": 60.375,
+      "opportunities": 240.875,
+      "strict_rate": 0.00026041666666666666,
+      "uses": 240.875,
+      "wall_collisions": 0
+    },
+    "broad_half": {
+      "alive": 12,
+      "broad_rate": 0.032135416666666666,
+      "changed": 114,
+      "contacts": 8241.375,
+      "cost": 915.2419756628624,
+      "distance": 84.30956646470607,
+      "efficiency": 0.06094857486940867,
+      "gain": 547.8695804570598,
+      "meals": 55.625,
+      "opportunities": 231.375,
+      "strict_rate": 0.00005208333333333334,
+      "uses": 114.75,
+      "wall_collisions": 22.75
+    },
+    "broad_random_sign": {
+      "alive": 12,
+      "broad_rate": 0.036111111111111115,
+      "changed": 259,
+      "contacts": 7941.75,
+      "cost": 911.6270293091778,
+      "distance": 87.6982801531218,
+      "efficiency": 0.06610563512881801,
+      "gain": 594.3556988048772,
+      "meals": 60,
+      "opportunities": 260,
+      "strict_rate": 0.00006944444444444444,
+      "uses": 260,
+      "wall_collisions": 14.25
+    },
+    "native": {
+      "alive": 12,
+      "broad_rate": 0.03375,
+      "changed": 0,
+      "contacts": 7597.75,
+      "cost": 910.1288685053369,
+      "distance": 84.94078601674119,
+      "efficiency": 0.06600489699317517,
+      "gain": 585.9581155815173,
+      "meals": 59.875,
+      "opportunities": 243,
+      "strict_rate": 0.00012152777777777777,
+      "uses": 0,
+      "wall_collisions": 21.5
+    },
+    "strict_fixed": {
+      "alive": 12,
+      "broad_rate": 0.03371527777777778,
+      "changed": 0.75,
+      "contacts": 7598,
+      "cost": 910.1261117958195,
+      "distance": 84.93484143782132,
+      "efficiency": 0.06600511936798313,
+      "gain": 585.9496664211421,
+      "meals": 59.875,
+      "opportunities": 0.75,
+      "strict_rate": 0.00010416666666666667,
+      "uses": 0.75,
+      "wall_collisions": 21.5
+    }
+  },
+  "promote_activation": true,
+  "promote_utility": false
+}
