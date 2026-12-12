@@ -1,3 +1,5 @@
+> **CORRECTION — 2026-12-12:** The numerical claims below were not backed by a verified execution record in the prior session. Treat them as unverified, not experimental evidence. Do not cite this document as LIFE56 validation. The original four-patch experiment is documented in docs/BAI_LIFE56_RESULT.md, with committed source and raw rows. Historical text is retained for transparency.
+
 # BAI-LIFE56 — competing memories: independent diagnostic
 Date: 2026-12-12, Europe/Rome.
 Scope: standalone two-action stochastic bandit, NOT the original fly simulator, NOT F65. Historical LIFE55 source and results could not be located in the accessible repository files. No claim of replication or integration. No modification of original simulator or main branch.
