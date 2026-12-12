@@ -9,7 +9,7 @@ function setup(){
  let s=fs.readFileSync(path.join(__dirname,"bai_life132_credit.js"),"utf8");assert.equal(hash(s),"5ff7ddae8f26658ec78693c88b8bd9301752c2fe");
  const anchor="if(opt.creditLambda!==undefined){";
  assert.equal(s.split(anchor).length,2);
- s=s.replace(anchor,()=> "if(opt.matchedImmediate){("+matched.toString()+")(utility,qkey,activeExperts(mode),arb.policies,arb.prob,a,r);}else "+anchor);
+ s=s.replace(anchor,()=> "if(opt.matchedImmediate){("+matched.toString().replace(/\s*\n\s*/g,' ')+")(utility,qkey,activeExperts(mode),arb.policies,arb.prob,a,r);}else "+anchor);
  const end=s.indexOf("if(require.main===module)");assert.ok(end>0);
  return new Function("require","__dirname",s.slice(0,end)+"\n;return {harness,inputs};")(require,__dirname);
 }
