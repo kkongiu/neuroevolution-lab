@@ -1,0 +1,31 @@
+name: BAI-LIFE43 steering pipeline
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths: [.github/workflows/bai-life43.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.18'
+      - run: |
+          test "$(git hash-object neuroevolution/flyloop_r33b.py)" = b6619d277bb7de78abad3aead4a0300094f306bd
+          python -m py_compile neuroevolution/bai_life43_stages.py
+          python -u -m neuroevolution.bai_life43_stages --smoke --out smoke.json
+          python -u -m neuroevolution.bai_life43_stages --out diagnostic.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bai-life43-diagnostic
+          path: |
+            smoke.json
+            diagnostic.json
+          retention-days: 7
