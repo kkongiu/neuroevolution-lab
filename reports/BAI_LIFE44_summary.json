@@ -1,0 +1,515 @@
+{
+  "run": 48910675440,
+  "commit": "39eed60d1b08f2e9684a4b790b6068c1e3f24cf6",
+  "artifact_id": 16589830584,
+  "artifact_sha256": "61a9e3e0705f21bfeb5368191d7bedaebf88678fae4020785799477fbef4c75a",
+  "aggregate": {
+    "hungry": {
+      "4": {
+        "complete": 932,
+        "resource_survives": 931,
+        "native": 21,
+        "toward": 21,
+        "added": 0,
+        "lost": 0,
+        "net_pp_mean": 0
+      },
+      "12": {
+        "complete": 930,
+        "resource_survives": 890,
+        "native": 165,
+        "toward": 172,
+        "added": 7,
+        "lost": 0,
+        "net_pp_mean": 0.646216370854052
+      }
+    },
+    "medium": {
+      "4": {
+        "complete": 3239,
+        "resource_survives": 3225,
+        "native": 83,
+        "toward": 83,
+        "added": 0,
+        "lost": 0,
+        "net_pp_mean": 0
+      },
+      "12": {
+        "complete": 3235,
+        "resource_survives": 3191,
+        "native": 249,
+        "toward": 253,
+        "added": 4,
+        "lost": 0,
+        "net_pp_mean": 0.11776842823484203
+      }
+    },
+    "high": {
+      "4": {
+        "complete": 5653,
+        "resource_survives": 5651,
+        "native": 19,
+        "toward": 19,
+        "added": 0,
+        "lost": 0,
+        "net_pp_mean": 0
+      },
+      "12": {
+        "complete": 5641,
+        "resource_survives": 5629,
+        "native": 61,
+        "toward": 61,
+        "added": 0,
+        "lost": 0,
+        "net_pp_mean": 0
+      }
+    }
+  },
+  "per_world": [
+    {
+      "seed": 42540,
+      "bands": {
+        "hungry": {
+          "decisions": 791,
+          "sampled": 272,
+          "median_start_speed": 0,
+          "windows": {
+            "4": {
+              "complete": 272,
+              "resource_survives": 272,
+              "native": 2,
+              "toward": 2,
+              "added": 0,
+              "lost": 0
+            },
+            "12": {
+              "complete": 270,
+              "resource_survives": 265,
+              "native": 56,
+              "toward": 57,
+              "added": 1,
+              "lost": 0
+            }
+          }
+        },
+        "medium": {
+          "decisions": 2255,
+          "sampled": 629,
+          "median_start_speed": 0.06358738144001305,
+          "windows": {
+            "4": {
+              "complete": 629,
+              "resource_survives": 625,
+              "native": 9,
+              "toward": 9,
+              "added": 0,
+              "lost": 0
+            },
+            "12": {
+              "complete": 629,
+              "resource_survives": 619,
+              "native": 32,
+              "toward": 32,
+              "added": 0,
+              "lost": 0
+            }
+          }
+        },
+        "high": {
+          "decisions": 4252,
+          "sampled": 1107,
+          "median_start_speed": -0.007416092423689189,
+          "windows": {
+            "4": {
+              "complete": 1107,
+              "resource_survives": 1106,
+              "native": 1,
+              "toward": 1,
+              "added": 0,
+              "lost": 0
+            },
+            "12": {
+              "complete": 1103,
+              "resource_survives": 1100,
+              "native": 3,
+              "toward": 3,
+              "added": 0,
+              "lost": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 42541,
+      "bands": {
+        "hungry": {
+          "decisions": 568,
+          "sampled": 208,
+          "median_start_speed": 0,
+          "windows": {
+            "4": {
+              "complete": 208,
+              "resource_survives": 208,
+              "native": 1,
+              "toward": 1,
+              "added": 0,
+              "lost": 0
+            },
+            "12": {
+              "complete": 208,
+              "resource_survives": 204,
+              "native": 56,
+              "toward": 60,
+              "added": 4,
+              "lost": 0
+            }
+          }
+        },
+        "medium": {
+          "decisions": 2376,
+          "sampled": 836,
+          "median_start_speed": 0.11782768810867944,
+          "windows": {
+            "4": {
+              "complete": 836,
+              "resource_survives": 832,
+              "native": 19,
+              "toward": 19,
+              "added": 0,
+              "lost": 0
+            },
+            "12": {
+              "complete": 836,
+              "resource_survives": 824,
+              "native": 56,
+              "toward": 58,
+              "added": 2,
+              "lost": 0
+            }
+          }
+        },
+        "high": {
+          "decisions": 4318,
+          "sampled": 1041,
+          "median_start_speed": -0.01580238701695531,
+          "windows": {
+            "4": {
+              "complete": 1041,
+              "resource_survives": 1041,
+              "native": 1,
+              "toward": 1,
+              "added": 0,
+              "lost": 0
+            },
+            "12": {
+              "complete": 1041,
+              "resource_survives": 1041,
+              "native": 3,
+              "toward": 3,
+              "added": 0,
+              "lost": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 42542,
+      "bands": {
+        "hungry": {
+          "decisions": 589,
+          "sampled": 140,
+          "median_start_speed": 0.029991207857923124,
+          "windows": {
+            "4": {
+              "complete": 140,
+              "resource_survives": 139,
+              "native": 7,
+              "toward": 7,
+              "added": 0,
+              "lost": 0
+            },
+            "12": {
+              "complete": 140,
+              "resource_survives": 125,
+              "native": 21,
+              "toward": 22,
+              "added": 1,
+              "lost": 0
+            }
+          }
+        },
+        "medium": {
+          "decisions": 1443,
+          "sampled": 346,
+          "median_start_speed": 0.24398598771874302,
+          "windows": {
+            "4": {
+              "complete": 346,
+              "resource_survives": 346,
+              "native": 10,
+              "toward": 10,
+              "added": 0,
+              "lost": 0
+            },
+            "12": {
+              "complete": 344,
+              "resource_survives": 344,
+              "native": 29,
+              "toward": 30,
+              "added": 1,
+              "lost": 0
+            }
+          }
+        },
+        "high": {
+          "decisions": 4787,
+          "sampled": 1072,
+          "median_start_speed": 0.0669253323539864,
+          "windows": {
+            "4": {
+              "complete": 1072,
+              "resource_survives": 1072,
+              "native": 9,
+              "toward": 9,
+              "added": 0,
+              "lost": 0
+            },
+            "12": {
+              "complete": 1070,
+              "resource_survives": 1069,
+              "native": 27,
+              "toward": 27,
+              "added": 0,
+              "lost": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 42543,
+      "bands": {
+        "hungry": {
+          "decisions": 223,
+          "sampled": 144,
+          "median_start_speed": 0,
+          "windows": {
+            "4": {
+              "complete": 144,
+              "resource_survives": 144,
+              "native": 1,
+              "toward": 1,
+              "added": 0,
+              "lost": 0
+            },
+            "12": {
+              "complete": 144,
+              "resource_survives": 144,
+              "native": 1,
+              "toward": 1,
+              "added": 0,
+              "lost": 0
+            }
+          }
+        },
+        "medium": {
+          "decisions": 1781,
+          "sampled": 305,
+          "median_start_speed": 0.14347151660969326,
+          "windows": {
+            "4": {
+              "complete": 305,
+              "resource_survives": 303,
+              "native": 11,
+              "toward": 11,
+              "added": 0,
+              "lost": 0
+            },
+            "12": {
+              "complete": 305,
+              "resource_survives": 299,
+              "native": 33,
+              "toward": 33,
+              "added": 0,
+              "lost": 0
+            }
+          }
+        },
+        "high": {
+          "decisions": 4567,
+          "sampled": 747,
+          "median_start_speed": 0.009413985431459045,
+          "windows": {
+            "4": {
+              "complete": 747,
+              "resource_survives": 746,
+              "native": 6,
+              "toward": 6,
+              "added": 0,
+              "lost": 0
+            },
+            "12": {
+              "complete": 745,
+              "resource_survives": 742,
+              "native": 18,
+              "toward": 18,
+              "added": 0,
+              "lost": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 42544,
+      "bands": {
+        "hungry": {
+          "decisions": 374,
+          "sampled": 53,
+          "median_start_speed": 0.06712390858297088,
+          "windows": {
+            "4": {
+              "complete": 53,
+              "resource_survives": 53,
+              "native": 3,
+              "toward": 3,
+              "added": 0,
+              "lost": 0
+            },
+            "12": {
+              "complete": 53,
+              "resource_survives": 47,
+              "native": 11,
+              "toward": 11,
+              "added": 0,
+              "lost": 0
+            }
+          }
+        },
+        "medium": {
+          "decisions": 2555,
+          "sampled": 568,
+          "median_start_speed": 0.1547581024000224,
+          "windows": {
+            "4": {
+              "complete": 568,
+              "resource_survives": 565,
+              "native": 18,
+              "toward": 18,
+              "added": 0,
+              "lost": 0
+            },
+            "12": {
+              "complete": 566,
+              "resource_survives": 553,
+              "native": 51,
+              "toward": 52,
+              "added": 1,
+              "lost": 0
+            }
+          }
+        },
+        "high": {
+          "decisions": 5460,
+          "sampled": 834,
+          "median_start_speed": 0.006087376492674742,
+          "windows": {
+            "4": {
+              "complete": 834,
+              "resource_survives": 834,
+              "native": 2,
+              "toward": 2,
+              "added": 0,
+              "lost": 0
+            },
+            "12": {
+              "complete": 832,
+              "resource_survives": 830,
+              "native": 8,
+              "toward": 8,
+              "added": 0,
+              "lost": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 42545,
+      "bands": {
+        "hungry": {
+          "decisions": 593,
+          "sampled": 115,
+          "median_start_speed": 0.5525134676072361,
+          "windows": {
+            "4": {
+              "complete": 115,
+              "resource_survives": 115,
+              "native": 7,
+              "toward": 7,
+              "added": 0,
+              "lost": 0
+            },
+            "12": {
+              "complete": 115,
+              "resource_survives": 105,
+              "native": 20,
+              "toward": 21,
+              "added": 1,
+              "lost": 0
+            }
+          }
+        },
+        "medium": {
+          "decisions": 2987,
+          "sampled": 555,
+          "median_start_speed": 0.10736500782705388,
+          "windows": {
+            "4": {
+              "complete": 555,
+              "resource_survives": 554,
+              "native": 16,
+              "toward": 16,
+              "added": 0,
+              "lost": 0
+            },
+            "12": {
+              "complete": 555,
+              "resource_survives": 552,
+              "native": 48,
+              "toward": 48,
+              "added": 0,
+              "lost": 0
+            }
+          }
+        },
+        "high": {
+          "decisions": 5536,
+          "sampled": 852,
+          "median_start_speed": -0.019714030525246864,
+          "windows": {
+            "4": {
+              "complete": 852,
+              "resource_survives": 852,
+              "native": 0,
+              "toward": 0,
+              "added": 0,
+              "lost": 0
+            },
+            "12": {
+              "complete": 850,
+              "resource_survives": 847,
+              "native": 2,
+              "toward": 2,
+              "added": 0,
+              "lost": 0
+            }
+          }
+        }
+      }
+    }
+  ],
+  "decision": "adequately_exposed_no_signal_stop_small_steering"
+}

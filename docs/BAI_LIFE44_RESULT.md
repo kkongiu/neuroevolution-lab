@@ -1,0 +1,7 @@
+# LIFE44 — Esito, 12 dicembre 2026
+
+[Workflow riuscito](https://github.com/kkongiu/neuroevolution-lab/actions/runs/48910675440), commit `39eed60d1b08f2e9684a4b790b6068c1e3f24cf6`. Dettaglio aggregato e per seme in [JSON](../reports/BAI_LIFE44_summary.json); tracce e smoke nell'[artefatto](https://github.com/kkongiu/neuroevolution-lab/actions/runs/48910675440/artifacts/16589830584). Lo smoke è escluso dai risultati. Controlli di parità della traiettoria e del primo passo superati.
+
+Con energia ≤50, 932 finestre complete a quattro passi, con 53–272 stati per mondo: esposizione sufficiente in 6/6 semi (minimo preregistrato: 20 in almeno 4). La fonte era ancora presente alla fine in 931/932 casi. Modificare la sterzata ha lasciato invariato il risultato in tutti i casi: 21 raggiungimenti geometrici in ciascun braccio, 0 aggiunti e 0 persi; effetto netto 0 pp contro i +5 pp richiesti. Le fasce intermedia e alta non hanno aggiunto raggiungimenti a quattro passi (3.239 e 5.653 finestre). A 12 passi fissi, esplorativi, la fame registra sette raggiungimenti aggiunti, zero persi, +0,646 pp a peso uguale per mondo.
+
+Limiti: proiezioni appaiate su traiettoria e disponibilità del cibo native, non pasti né misure di apprendimento. Il test esclude un miglioramento con questa leva a questa scala, non in qualsiasi regime. Decisione preregistrata: chiudere la serie di microsterzate e usare un controllo a distanza più lunga in interazione.
