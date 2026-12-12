@@ -1,0 +1,49 @@
+{
+  "equivalence": 24,
+  "n": 256,
+  "decisions": 3145728,
+  "gates": {
+    "pooled_vs_triple": {
+      "mean": 0.000886281331380202,
+      "ci": [
+        0.00022300655096181338,
+        0.0015495561117985905
+      ],
+      "margin": -0.005,
+      "pass": true
+    },
+    "persistent_vs_triple": {
+      "mean": -0.0966796875,
+      "ci": [
+        -0.12654535798654293,
+        -0.06681401701345707
+      ],
+      "margin": 0,
+      "pass": false
+    },
+    "persistent_vs_lru": {
+      "mean": 0.244140625,
+      "ci": [
+        0.20774262053866116,
+        0.28053862946133884
+      ],
+      "margin": 0,
+      "pass": true
+    },
+    "reversal_vs_triple": {
+      "mean": -0.005859375,
+      "ci": [
+        -0.01379592789863316,
+        0.0020771778986331604
+      ],
+      "margin": -0.02,
+      "pass": true
+    },
+    "exposure": {
+      "pass": true
+    }
+  },
+  "promoted": false,
+  "source_commit": "78785231d9cefe67914a398591338ead1d2ab3d5",
+  "rows_sha256": "96be051e23af62fa0b234f1a0513d8a4cb8bae88084869959d31a12b14f1e7af"
+}
