@@ -1,0 +1,173 @@
+{
+  "adequate_worlds": 0,
+  "mean_paired_advantage": null,
+  "positive_worlds": 0,
+  "support": false,
+  "per_world": [
+    {
+      "seed": 42600,
+      "funnel": {
+        "hungry_outside_sensory": 96,
+        "meal_age_ok": 9,
+        "meal_distance_ok": 9,
+        "geometry_ok": 9,
+        "empty_at_query": 3
+      },
+      "paired": 3,
+      "missing_at_label": 0,
+      "hits": [
+        3,
+        0,
+        0
+      ],
+      "advantage": 1.0,
+      "native_meals": 105,
+      "native_alive": 7
+    },
+    {
+      "seed": 42601,
+      "funnel": {
+        "hungry_outside_sensory": 130,
+        "meal_age_ok": 2,
+        "meal_distance_ok": 2,
+        "geometry_ok": 2,
+        "empty_at_query": 2
+      },
+      "paired": 2,
+      "missing_at_label": 0,
+      "hits": [
+        0,
+        0,
+        0
+      ],
+      "advantage": 0.0,
+      "native_meals": 96,
+      "native_alive": 7
+    },
+    {
+      "seed": 42602,
+      "funnel": {
+        "hungry_outside_sensory": 45,
+        "meal_age_ok": 7,
+        "meal_distance_ok": 5,
+        "geometry_ok": 5,
+        "empty_at_query": 4
+      },
+      "paired": 4,
+      "missing_at_label": 0,
+      "hits": [
+        0,
+        0,
+        0
+      ],
+      "advantage": 0.0,
+      "native_meals": 156,
+      "native_alive": 11
+    },
+    {
+      "seed": 42603,
+      "funnel": {
+        "hungry_outside_sensory": 77
+      },
+      "paired": 0,
+      "missing_at_label": 0,
+      "hits": [
+        0,
+        0,
+        0
+      ],
+      "advantage": null,
+      "native_meals": 99,
+      "native_alive": 6
+    },
+    {
+      "seed": 42604,
+      "funnel": {
+        "hungry_outside_sensory": 90,
+        "meal_age_ok": 2,
+        "meal_distance_ok": 2,
+        "geometry_ok": 2,
+        "empty_at_query": 1
+      },
+      "paired": 1,
+      "missing_at_label": 0,
+      "hits": [
+        0,
+        0,
+        0
+      ],
+      "advantage": 0.0,
+      "native_meals": 104,
+      "native_alive": 7
+    },
+    {
+      "seed": 42605,
+      "funnel": {
+        "hungry_outside_sensory": 84,
+        "meal_age_ok": 8,
+        "meal_distance_ok": 5,
+        "geometry_ok": 5,
+        "empty_at_query": 3
+      },
+      "paired": 3,
+      "missing_at_label": 0,
+      "hits": [
+        0,
+        0,
+        0
+      ],
+      "advantage": 0.0,
+      "native_meals": 137,
+      "native_alive": 10
+    },
+    {
+      "seed": 42606,
+      "funnel": {
+        "hungry_outside_sensory": 84
+      },
+      "paired": 0,
+      "missing_at_label": 0,
+      "hits": [
+        0,
+        0,
+        0
+      ],
+      "advantage": null,
+      "native_meals": 144,
+      "native_alive": 8
+    },
+    {
+      "seed": 42607,
+      "funnel": {
+        "hungry_outside_sensory": 114,
+        "meal_age_ok": 6,
+        "meal_distance_ok": 1,
+        "geometry_ok": 1,
+        "empty_at_query": 1
+      },
+      "paired": 1,
+      "missing_at_label": 0,
+      "hits": [
+        0,
+        0,
+        0
+      ],
+      "advantage": 0.0,
+      "native_meals": 78,
+      "native_alive": 6
+    }
+  ],
+  "workflow": 48939938988,
+  "job": 150522175269,
+  "artifact": 16602172463,
+  "pooled_funnel": {
+    "hungry_outside_sensory": 720,
+    "meal_age_ok": 34,
+    "meal_distance_ok": 24,
+    "geometry_ok": 24,
+    "empty_at_query": 14
+  },
+  "paired_total": 14,
+  "artifact_sha256": "2618c55856ee26aa68230570df38769cf7d6dd4fa765e1a64f3f76a87f44edbd",
+  "conclusion": "insufficient_exposure_not_a_test_of_performance"
+}
