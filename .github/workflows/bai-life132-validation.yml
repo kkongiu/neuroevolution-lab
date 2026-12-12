@@ -1,0 +1,66 @@
+name: BioMatter LIFE132 independent validation
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life132_validation.js
+      - .github/workflows/bai-life132-validation.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node neuroevolution/bai_life132_credit.js test
+          node neuroevolution/bai_life132_validation.js test
+  validation:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        condition: [hidden, combined]
+        delay: [8, 32]
+        signal: [positive, negative]
+        exclude:
+          - condition: combined
+            signal: negative
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          mkdir -p results
+          node neuroevolution/bai_life132_validation.js run ${{ matrix.condition }} ${{ matrix.delay }} ${{ matrix.signal }} > results/validation-${{ matrix.condition }}-${{ matrix.delay }}-${{ matrix.signal }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: validation-${{ matrix.condition }}-${{ matrix.delay }}-${{ matrix.signal }}
+          path: results/*.json
+  aggregate:
+    needs: validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: validation-*
+          path: results
+          merge-multiple: true
+      - run: |
+          node neuroevolution/bai_life132_validation.js combine results/*.json > summary.json
+          cat summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life132-validation-summary
+          path: summary.json
