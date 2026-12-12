@@ -1,0 +1,9 @@
+# LIFE75 detector preflight — result
+
+12 December 2026. Frozen protocol and code: 8a197c54293949cad344f3ee8a33ae45d17c0e58. Executed the byte-identical GitHub source with Node; fixtures passed before evaluation on 128 fresh seeds × 4 paired profiles. 512 trials (262,144 shared observations across profiles, each scored by both detectors); 25 looks at steps of 16 observations, from 128 through 512 inclusive. No parameter tuning, no invalid trials.
+
+The detector detected all 128 global reversals within 128 observations (both methods), neither produced stationary alarms, and the paired median delay penalty was zero. In the hotspot-only condition, 69/128 pooled (53.9%) vs 52/128 breadth (40.6%) produced post-shift false alerts: only 13.3 percentage points less, and still above the 10% ceiling. Partial reversal (four contexts including the hot context): 119/128 vs 115/128 post alerts, descriptive. **Three of four gates pass. Do not integrate this rule into the global cache.** Seed-level rows and summary next to this report in reports/.
+
+Hypothesis for a later prospective test: one short favorable fluctuation is weak evidence when contexts have only three observations. Require coherent evidence in multiple independently occupied windows or accumulate bounded error evidence per context with a minimum supported sample count. Compare against a stronger context-balanced pooled detector as well as the original pooled control; report delays when context visits are skewed, without tuning on these 128 seeds. The test only uses synthetic Bernoulli observations, fixed known contexts and one skew setting. No inference about LIFE72 prediction, reward, autonomous control, F65, or continuous ecology.
+
+Independent preceding audit: recomputed all eight LIFE74 gates from the archived eight raw batches, including 1,152 unique paired trials and 6,635,520 predictions. All reported confidence intervals reproduced to 1e-12; no extra LIFE74 execution.
