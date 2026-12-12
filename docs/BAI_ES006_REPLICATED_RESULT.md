@@ -1,0 +1,10 @@
+# ES006 — replicated short-budget diagnostic result
+12 December 2026 CET. Protocol 6e850fe7aa0bfb86b5addfa6683b1c6b0f5fbf60; source 3eda7f2c25059ff048b36d65c0ab3fcd0605eb22; combined archived summary fca7c3b34a8180ac8c78271855d5fdea1059835a. Six independent optimizer-seed pairs, 10 generations each, 30 genomes per generation per method, two fixed training environments (59300 shared/59301 stress, H600), 1800 candidate evaluations per method; 7200 training episodes and 384 validation episodes on 16 fresh common seeds 59900–59915, two profiles H2400. 10,185,060 actual / 10,483,200 scheduled decisions. Equal candidate and scheduled training budgets, not necessarily equal actual decisions or CPU. All candidate identifiers, champion selections, and expected episode counts verified from six saved batches. Stock, energy, feedback and cache assertions pass.
+Held-out fitness by optimizer replicate (ES, random, difference):
+0 .8373876302 .8374035807 -.0000159505
+1 .8374095052 .8350714844 +.0023380208
+2 .8268393229 .7795379557 +.0473013672
+3 .8274932292 .8280349609 -.0005417318
+4 .8349308594 .8369442708 -.0020134115
+5 .7981692708 .8236754557 -.0255061849
+Mean ES minus random +.0035936849, paired t95 over six optimizer replicates [-.0213344606,+.0285218304], ES wins 2/6. Conditional superiority NOT established. No promotion or merge. This is a reduced 10-generation budget, not six full 100-generation replications; statistical power limited and held-out panel shared, all training runs use the same two environmental episodes. No conclusion that ES cannot work; no justification to prefer it to uniform random search at this budget. Do not select one of these six champions based on the validation panel for a final test. Future ES007 should broaden training environments and ES/random comparison, using matched-information reflex and memory-free parameterized controls, with a predeclared common held-out test. Do not use LIFE125 test outcomes to tune these existing results. The original LIFE branch and main remain untouched by ES work.
