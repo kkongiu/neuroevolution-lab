@@ -1,0 +1,553 @@
+{
+  "environmental_gate": true,
+  "paired_near_delta": [
+    0.39316239316239315,
+    0.32478632478632485,
+    0.3931623931623932,
+    0.3504273504273504,
+    0.37606837606837606,
+    0.3931623931623931,
+    0.35042735042735046,
+    0.41880341880341887
+  ],
+  "mean_near_delta": 0.375,
+  "sequential": {
+    "adequate_worlds": 0,
+    "mean_paired_advantage": null,
+    "positive_worlds": 0,
+    "support": false
+  },
+  "shuffled": {
+    "adequate_worlds": 0,
+    "mean_paired_advantage": null,
+    "positive_worlds": 0,
+    "support": false
+  },
+  "comparative_adequate": 0,
+  "comparative_sample_deltas": [],
+  "per_world": [
+    {
+      "seed": 42620,
+      "centers": [
+        [
+          16.952211088323217,
+          7.850725573594302
+        ],
+        [
+          4.4357823435986745,
+          11.722898438545291
+        ],
+        [
+          10.484534710105907,
+          9.56424360141156
+        ]
+      ],
+      "arms": {
+        "sequential": {
+          "seed": 42620,
+          "funnel": {
+            "hungry_outside_sensory": 68,
+            "meal_age_ok": 6,
+            "meal_distance_ok": 6,
+            "geometry_ok": 6,
+            "empty_at_query": 6
+          },
+          "paired": 6,
+          "missing_at_label": 0,
+          "hits": [
+            0,
+            0,
+            0
+          ],
+          "advantage": 0,
+          "native_meals": 94,
+          "native_alive": 5,
+          "food_structure": {
+            "pairs": 117,
+            "within_3": 73,
+            "near_rate": 0.6239316239316239
+          }
+        },
+        "shuffled": {
+          "seed": 42620,
+          "funnel": {
+            "hungry_outside_sensory": 93,
+            "meal_age_ok": 1
+          },
+          "paired": 0,
+          "missing_at_label": 0,
+          "hits": [
+            0,
+            0,
+            0
+          ],
+          "advantage": null,
+          "native_meals": 113,
+          "native_alive": 8,
+          "food_structure": {
+            "pairs": 117,
+            "within_3": 27,
+            "near_rate": 0.23076923076923078
+          }
+        }
+      }
+    },
+    {
+      "seed": 42621,
+      "centers": [
+        [
+          12.807607426814407,
+          9.36580866039599
+        ],
+        [
+          5.041593760787966,
+          19.334590860342495
+        ],
+        [
+          3.2752241381482934,
+          8.706936586441579
+        ]
+      ],
+      "arms": {
+        "sequential": {
+          "seed": 42621,
+          "funnel": {
+            "hungry_outside_sensory": 219,
+            "meal_age_ok": 14,
+            "meal_distance_ok": 6,
+            "geometry_ok": 4,
+            "empty_at_query": 4
+          },
+          "paired": 4,
+          "missing_at_label": 0,
+          "hits": [
+            0,
+            0,
+            0
+          ],
+          "advantage": 0,
+          "native_meals": 87,
+          "native_alive": 6,
+          "food_structure": {
+            "pairs": 117,
+            "within_3": 68,
+            "near_rate": 0.5811965811965812
+          }
+        },
+        "shuffled": {
+          "seed": 42621,
+          "funnel": {
+            "hungry_outside_sensory": 160,
+            "meal_age_ok": 4
+          },
+          "paired": 0,
+          "missing_at_label": 0,
+          "hits": [
+            0,
+            0,
+            0
+          ],
+          "advantage": null,
+          "native_meals": 95,
+          "native_alive": 5,
+          "food_structure": {
+            "pairs": 117,
+            "within_3": 30,
+            "near_rate": 0.2564102564102564
+          }
+        }
+      }
+    },
+    {
+      "seed": 42622,
+      "centers": [
+        [
+          18.966611493897386,
+          14.593106075279023
+        ],
+        [
+          12.111900786105718,
+          4.55265574044413
+        ],
+        [
+          19.98888396524523,
+          20.930850214337443
+        ]
+      ],
+      "arms": {
+        "sequential": {
+          "seed": 42622,
+          "funnel": {
+            "hungry_outside_sensory": 167,
+            "meal_age_ok": 4,
+            "meal_distance_ok": 4,
+            "geometry_ok": 4,
+            "empty_at_query": 4
+          },
+          "paired": 4,
+          "missing_at_label": 0,
+          "hits": [
+            0,
+            0,
+            0
+          ],
+          "advantage": 0,
+          "native_meals": 143,
+          "native_alive": 9,
+          "food_structure": {
+            "pairs": 117,
+            "within_3": 72,
+            "near_rate": 0.6153846153846154
+          }
+        },
+        "shuffled": {
+          "seed": 42622,
+          "funnel": {
+            "hungry_outside_sensory": 114,
+            "meal_age_ok": 7,
+            "meal_distance_ok": 5,
+            "geometry_ok": 5,
+            "empty_at_query": 5
+          },
+          "paired": 5,
+          "missing_at_label": 0,
+          "hits": [
+            0,
+            0,
+            0
+          ],
+          "advantage": 0,
+          "native_meals": 155,
+          "native_alive": 11,
+          "food_structure": {
+            "pairs": 117,
+            "within_3": 26,
+            "near_rate": 0.2222222222222222
+          }
+        }
+      }
+    },
+    {
+      "seed": 42623,
+      "centers": [
+        [
+          18.088579710375495,
+          8.857304765532087
+        ],
+        [
+          11.241949794207363,
+          15.087073428540565
+        ],
+        [
+          19.69923162867731,
+          17.39520382004353
+        ]
+      ],
+      "arms": {
+        "sequential": {
+          "seed": 42623,
+          "funnel": {
+            "hungry_outside_sensory": 167
+          },
+          "paired": 0,
+          "missing_at_label": 0,
+          "hits": [
+            0,
+            0,
+            0
+          ],
+          "advantage": null,
+          "native_meals": 97,
+          "native_alive": 6,
+          "food_structure": {
+            "pairs": 117,
+            "within_3": 70,
+            "near_rate": 0.5982905982905983
+          }
+        },
+        "shuffled": {
+          "seed": 42623,
+          "funnel": {
+            "hungry_outside_sensory": 174,
+            "meal_age_ok": 8,
+            "meal_distance_ok": 7,
+            "geometry_ok": 7,
+            "empty_at_query": 7
+          },
+          "paired": 7,
+          "missing_at_label": 0,
+          "hits": [
+            0,
+            0,
+            0
+          ],
+          "advantage": 0,
+          "native_meals": 100,
+          "native_alive": 6,
+          "food_structure": {
+            "pairs": 117,
+            "within_3": 29,
+            "near_rate": 0.24786324786324787
+          }
+        }
+      }
+    },
+    {
+      "seed": 42624,
+      "centers": [
+        [
+          14.486314730655437,
+          11.816227594661123
+        ],
+        [
+          9.131154286911574,
+          4.152425444818457
+        ],
+        [
+          5.307234289287543,
+          10.29958960084528
+        ]
+      ],
+      "arms": {
+        "sequential": {
+          "seed": 42624,
+          "funnel": {
+            "hungry_outside_sensory": 172
+          },
+          "paired": 0,
+          "missing_at_label": 0,
+          "hits": [
+            0,
+            0,
+            0
+          ],
+          "advantage": null,
+          "native_meals": 52,
+          "native_alive": 3,
+          "food_structure": {
+            "pairs": 117,
+            "within_3": 70,
+            "near_rate": 0.5982905982905983
+          }
+        },
+        "shuffled": {
+          "seed": 42624,
+          "funnel": {
+            "hungry_outside_sensory": 71,
+            "meal_age_ok": 2
+          },
+          "paired": 0,
+          "missing_at_label": 0,
+          "hits": [
+            0,
+            0,
+            0
+          ],
+          "advantage": null,
+          "native_meals": 120,
+          "native_alive": 8,
+          "food_structure": {
+            "pairs": 117,
+            "within_3": 26,
+            "near_rate": 0.2222222222222222
+          }
+        }
+      }
+    },
+    {
+      "seed": 42625,
+      "centers": [
+        [
+          11.36888465184087,
+          10.089817723821746
+        ],
+        [
+          14.336718447982875,
+          4.614434000553361
+        ],
+        [
+          3.793410786165214,
+          10.497393095705673
+        ]
+      ],
+      "arms": {
+        "sequential": {
+          "seed": 42625,
+          "funnel": {
+            "hungry_outside_sensory": 101
+          },
+          "paired": 0,
+          "missing_at_label": 0,
+          "hits": [
+            0,
+            0,
+            0
+          ],
+          "advantage": null,
+          "native_meals": 90,
+          "native_alive": 5,
+          "food_structure": {
+            "pairs": 117,
+            "within_3": 67,
+            "near_rate": 0.5726495726495726
+          }
+        },
+        "shuffled": {
+          "seed": 42625,
+          "funnel": {
+            "hungry_outside_sensory": 17
+          },
+          "paired": 0,
+          "missing_at_label": 0,
+          "hits": [
+            0,
+            0,
+            0
+          ],
+          "advantage": null,
+          "native_meals": 171,
+          "native_alive": 9,
+          "food_structure": {
+            "pairs": 117,
+            "within_3": 21,
+            "near_rate": 0.1794871794871795
+          }
+        }
+      }
+    },
+    {
+      "seed": 42626,
+      "centers": [
+        [
+          21.306989438656423,
+          6.796141161385046
+        ],
+        [
+          2.1233410403560615,
+          5.165825630706187
+        ],
+        [
+          20.61946541873319,
+          13.912796686471577
+        ]
+      ],
+      "arms": {
+        "sequential": {
+          "seed": 42626,
+          "funnel": {
+            "hungry_outside_sensory": 184,
+            "meal_age_ok": 11,
+            "meal_distance_ok": 5,
+            "geometry_ok": 5,
+            "empty_at_query": 5
+          },
+          "paired": 5,
+          "missing_at_label": 0,
+          "hits": [
+            0,
+            0,
+            0
+          ],
+          "advantage": 0,
+          "native_meals": 139,
+          "native_alive": 8,
+          "food_structure": {
+            "pairs": 117,
+            "within_3": 68,
+            "near_rate": 0.5811965811965812
+          }
+        },
+        "shuffled": {
+          "seed": 42626,
+          "funnel": {
+            "hungry_outside_sensory": 142,
+            "meal_age_ok": 14,
+            "meal_distance_ok": 9,
+            "geometry_ok": 9,
+            "empty_at_query": 5
+          },
+          "paired": 5,
+          "missing_at_label": 0,
+          "hits": [
+            0,
+            0,
+            0
+          ],
+          "advantage": 0,
+          "native_meals": 145,
+          "native_alive": 8,
+          "food_structure": {
+            "pairs": 117,
+            "within_3": 27,
+            "near_rate": 0.23076923076923078
+          }
+        }
+      }
+    },
+    {
+      "seed": 42627,
+      "centers": [
+        [
+          19.99668076136256,
+          18.38525253916027
+        ],
+        [
+          7.708841278297764,
+          20.97608963833285
+        ],
+        [
+          16.42362550594127,
+          7.590188100347233
+        ]
+      ],
+      "arms": {
+        "sequential": {
+          "seed": 42627,
+          "funnel": {
+            "hungry_outside_sensory": 267,
+            "meal_age_ok": 8,
+            "meal_distance_ok": 4,
+            "geometry_ok": 4,
+            "empty_at_query": 4
+          },
+          "paired": 4,
+          "missing_at_label": 0,
+          "hits": [
+            0,
+            0,
+            0
+          ],
+          "advantage": 0,
+          "native_meals": 61,
+          "native_alive": 4,
+          "food_structure": {
+            "pairs": 117,
+            "within_3": 72,
+            "near_rate": 0.6153846153846154
+          }
+        },
+        "shuffled": {
+          "seed": 42627,
+          "funnel": {
+            "hungry_outside_sensory": 126
+          },
+          "paired": 0,
+          "missing_at_label": 0,
+          "hits": [
+            0,
+            0,
+            0
+          ],
+          "advantage": null,
+          "native_meals": 103,
+          "native_alive": 6,
+          "food_structure": {
+            "pairs": 117,
+            "within_3": 23,
+            "near_rate": 0.19658119658119658
+          }
+        }
+      }
+    }
+  ]
+}
