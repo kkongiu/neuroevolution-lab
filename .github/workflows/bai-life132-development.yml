@@ -1,0 +1,44 @@
+name: BioMatter LIFE132 development
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life132_credit.js
+      - .github/workflows/bai-life132-development.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node neuroevolution/bai_life132_credit.js test
+  development:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        condition: [hidden, combined]
+        delay: [8, 32]
+        signal: [positive, negative]
+        exclude:
+          - condition: combined
+            signal: negative
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          mkdir -p results
+          node neuroevolution/bai_life132_credit.js develop ${{ matrix.condition }} ${{ matrix.delay }} ${{ matrix.signal }} > results/life132-${{ matrix.condition }}-${{ matrix.delay }}-${{ matrix.signal }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life132-${{ matrix.condition }}-${{ matrix.delay }}-${{ matrix.signal }}
+          path: results/*.json
