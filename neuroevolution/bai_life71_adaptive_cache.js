@@ -1,0 +1,88 @@
+"use strict";
+// LIFE71: shrinkage, local decay and utility-frequency. See docs/BAI_LIFE71_PROTOCOL.md
+const ARMS=["LRU","LFU","random","log_utility","shrink_LRU","shrink_utility","decay_LRU","decay_utility","decay_frequency"];
+const CAP=8;
+function rng(seed){let x=seed>>>0;return ()=>{x=(x+0x6D2B79F5)>>>0;let z=x;z=Math.imul(z^(z>>>15),z|1);z^=z+Math.imul(z^(z>>>7),z|61);return ((z^(z>>>14))>>>0)/4294967296;};}
+function shuffle(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const range=n=>Array.from({length:n},(_,i)=>i);
+const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const prob=(u,a)=>u?(a===0?.25:.75):(a===0?.75:.25);
+const ll=(p,y)=>Math.log(y?p:1-p);
+function environment(seed,stage,regime){
+ const r=rng(seed*7919+191), bg=[{n:0,s:0},{n:0,s:0}];
+ for(const a of shuffle(Array.from({length:512},(_,i)=>i%2),r)){bg[a].n++;bg[a].s+=Number(r()<prob(false,a));}
+ const global=bg.map(b=>(b.s+1)/(b.n+2));
+ const ids=range(stage===69?8:24),classes=shuffle(ids,r), useful=new Set(classes.slice(0,stage===69?4:8));
+ const stream=[],test=[],add=(id,kind,arr=stream)=>{const a=Math.floor(r()*2),u=useful.has(id);arr.push({id,a,y:Number(r()<prob(u,a)),u,kind});};
+ if(stage===69){
+  for(let i=0;i<160;i++)for(const id of shuffle(ids,r))add(id,i<96?"train":"score");
+  for(let id=8;id<12;id++)for(let i=0;i<32;i++)add(id,"distract");
+  for(let i=0;i<128;i++)for(const id of shuffle(ids,r))add(id,"test",test);
+ }else{
+  const hot=shuffle(ids,r).slice(0,8);let order=[];
+  for(let b=0;b<180;b++){
+   if(b===90){const old=shuffle([...useful],r).slice(0,4),fresh=shuffle(ids.filter(i=>!useful.has(i)),r).slice(0,4);for(const i of old)useful.delete(i);for(const i of fresh)useful.add(i);}
+   if(!order.length)order=shuffle(ids,r);
+   const id=regime==="equal"?order.shift():r()<.6?hot[Math.floor(r()*8)]:ids[Math.floor(r()*24)];
+   for(let j=0;j<32;j++){add(id,"online");Object.assign(stream[stream.length-1],{block:b,j});}
+  }
+ }
+ const tie=shuffle(range(stage===69?12:24),r);return {global,stream,test,tie,finalUseful:[...useful]};
+}
+function run(seed,stage,regime,arm,E){
+ const r=rng(seed*4357+37),cache=new Map(), rank=new Map(E.tie.map((id,i)=>[id,i])),shrink=arm.startsWith("shrink_")||arm.startsWith("decay_"),decay=arm.startsWith("decay_"),frequency=arm==="decay_frequency";
+ let clock=0,evictions=0,hit=0,admissions=0,peak=0;const evicted=[];
+ const measures=()=>({n:0,brier:0,loss:0,reward:0,usefulN:0,usefulBrier:0,usefulReward:0});
+ const all=measures(),early=measures(),post=measures();
+ function entry(id,kind){
+  if(cache.has(id)){hit++;return cache.get(id);}
+  if(arm!=="unbounded"&&cache.size>=CAP){
+   let choices=[...cache.values()].filter(b=>stage!==69||b.id<8);
+   if(!choices.length)throw Error("no eligible");
+   const key=b=>arm==="LRU"||arm.endsWith("_LRU")?b.last:arm==="LFU"?b.count:frequency?Math.max(0,b.log)*Math.sqrt(1+b.visits*.995**(clock-b.last))+Math.min(0,b.log):b.log;
+   let b;
+   if(arm==="random")b=choices[Math.floor(r()*choices.length)];
+   else b=choices.sort((a,b)=>key(a)-key(b)||(arm==="LFU"||frequency?a.last-b.last:0)||rank.get(a.id)-rank.get(b.id))[0];
+   cache.delete(b.id);evictions++;evicted.push(b.id);
+  }
+  const b={id,n:[0,0],s:[0,0],last:clock,count:0,visits:0,log:0,brier:0};cache.set(id,b);admissions++;peak=Math.max(peak,cache.size);return b;
+ }
+ function predictions(b){return b?b.n.map((n,a)=>shrink?(b.s[a]+8*E.global[a])/(n+8):(b.s[a]+1)/(n+2)):E.global;}
+ function measure(m,o,p){
+  const greedy=p[0]===p[1]?.5:prob(o.u,p[0]>p[1]?0:1),sq=(p[o.a]-o.y)**2;
+  m.n++;m.brier+=sq;m.loss-=ll(p[o.a],o.y);m.reward+=greedy;
+  if(o.u){m.usefulN++;m.usefulBrier+=sq;m.usefulReward+=greedy;}
+ }
+ for(const o of E.stream){
+  clock++;
+  // On cache miss, use the common frozen background estimate for the first prediction;
+  // the admitted slot learns that outcome, and uses its own posterior thereafter.
+  const prior=cache.get(o.id);if(decay&&prior){for(let a=0;a<2;a++){prior.n[a]*=.98;prior.s[a]*=.98;}}const p=predictions(prior),b=entry(o.id,o.kind),g=E.global[o.a];
+  if(stage===70){measure(all,o,p);if(o.j<8)measure(early,o,p);if(o.block>=90)measure(post,o,p);}
+  if(o.kind!=="train"){b.log=.95*b.log+.05*(ll(p[o.a],o.y)-ll(g,o.y));b.brier=.95*b.brier+.05*((g-o.y)**2-(p[o.a]-o.y)**2);}
+  b.n[o.a]++;b.s[o.a]+=o.y;b.count++;b.visits=b.visits*.995**(clock-b.last)+1;b.last=clock;
+ }
+ if(stage===69){
+  if(arm!=="unbounded"&&(evictions!==4||peak!==8))throw Error("matched turnover");
+  for(const o of E.test)measure(all,o,predictions(cache.get(o.id)));
+  const seen=new Map();for(const o of E.stream.filter(x=>x.id<8))seen.set(o.id,(seen.get(o.id)||0)+1);
+  if(seen.size!==8||[...seen.values()].some(n=>n!==160))throw Error("exposure");
+ }else if(arm!=="unbounded"&&(evictions<16||peak>CAP))throw Error("online exposure");
+ const usefulIds=new Set(E.finalUseful);
+ const out={seed,stage,regime,arm,evictions,admissions,peak,hits:hit,hitRate:hit/E.stream.length,usefulRetained:[...cache.keys()].filter(id=>usefulIds.has(id)).length,redundantRetained:[...cache.keys()].filter(id=>!usefulIds.has(id)).length,evicted};
+ for(const [name,m] of [["all",all],["early",early],["post",post]]){out[name]={n:m.n,brier:m.n?m.brier/m.n:null,loss:m.n?m.loss/m.n:null,reward:m.n?m.reward/m.n:null,usefulBrier:m.usefulN?m.usefulBrier/m.usefulN:null,usefulReward:m.usefulN?m.usefulReward/m.usefulN:null};}
+ return out;
+}
+function stageRun(stage){
+ const seeds=range(32).map(i=>52200+i),regimes=stage===69?["controlled"]:["equal","skew"],rows=[];
+ for(const seed of seeds)for(const regime of regimes){const E=environment(seed,stage,regime);for(const arm of ARMS)rows.push(run(seed,stage,regime,arm,E));}
+ const lookup=new Map(rows.map(r=>[r.seed+"/"+r.regime+"/"+r.arm,r]));if(lookup.size!==seeds.length*regimes.length*ARMS.length)throw Error("coverage");
+ const metric={ret:r=>r.usefulRetained,brier:r=>-r.all.brier,post:r=>-r.post.brier,reward:r=>r.all.reward};
+ const specs=[["LRU","brier",0],["log_utility","brier",0],["decay_LRU","brier",0],["decay_utility","brier",-.001],["log_utility","post",0],["LRU","reward",-.005]];
+ const gates=specs.map(([b,m,margin])=>{const ds=seeds.map(seed=>avg(regimes.map(reg=>metric[m](lookup.get(seed+"/"+reg+"/decay_frequency"))-metric[m](lookup.get(seed+"/"+reg+"/"+b))))),mean=avg(ds),se=Math.sqrt(ds.reduce((s,x)=>s+(x-mean)**2,0)/31/32),ci=[mean-2.040*se,mean+2.040*se];return {b,m,margin,mean,ci,pass:ci[0]>margin,differences:ds};});
+ const means={};
+ for(const reg of [...regimes,"all"])means[reg]=Object.fromEntries(ARMS.map(arm=>{const rr=rows.filter(x=>x.arm===arm&&(reg==="all"||x.regime===reg));const mean=f=>avg(rr.map(f));return [arm,{brier:mean(r=>r.all.brier),loss:mean(r=>r.all.loss),reward:mean(r=>r.all.reward),usefulBrier:mean(r=>r.all.usefulBrier),usefulReward:mean(r=>r.all.usefulReward),post:stage===70?mean(r=>r.post.brier):null,early:stage===70?mean(r=>r.early.brier):null,retained:mean(r=>r.usefulRetained),evictions:mean(r=>r.evictions),hitRate:mean(r=>r.hitRate),minEvictions:Math.min(...rr.map(r=>r.evictions))}];}));
+ return {stage,rows,means,gates,passed:gates.filter(g=>g.pass).length,total:gates.length,promote:gates.every(g=>g.pass),trials:rows.length,predictions:rows.reduce((s,r)=>s+r.all.n,0)};
+}
+if(typeof module!=="undefined")module.exports={stageRun};
+if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify(stageRun(71)));
