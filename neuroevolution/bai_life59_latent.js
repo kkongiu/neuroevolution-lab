@@ -1,0 +1,96 @@
+"use strict";
+// LIFE59: latent state inference, protocol docs/BAI_LIFE59_PROTOCOL.md
+const SEEDS=Array.from({length:32},(_,i)=>44000+i);
+const ARMS=["static","fixed_decay","discounted_ucb","predictive_independent","raw_context","temporal_context","hmm_sensor","hmm_joint","adaptive_joint"];
+const SCENARIOS=["stable",...["recurring","unseen"].flatMap(p=>["informative","ambiguous","noisy","blind"].map(c=>p+"_"+c))];
+function rng(seed){let x=seed>>>0;return ()=>{x=(x+0x6D2B79F5)>>>0;let z=x;z=Math.imul(z^(z>>>15),z|1);z^=z+Math.imul(z^(z>>>7),z|61);return ((z^(z>>>14))>>>0)/4294967296;};}
+function world(seed){
+  const r=rng(seed*7919+191);
+  const patches=[0,1,2,3];
+  for(let i=3;i>0;i--){const j=Math.floor(r()*(i+1));[patches[i],patches[j]]=[patches[j],patches[i]];}
+  return {patches,start:Math.floor(r()*4),draws:Array.from({length:720},()=>({food:Array.from({length:4},()=>r()),explore:r(),pick:r(),tie:r(),sham:Math.floor(r()*4)}))};
+}
+
+const norm=v=>{const z=v.reduce((a,b)=>a+b,0);if(!(z>0))throw Error("normalization");return v.map(x=>x/z);};
+const avg=v=>v.reduce((a,b)=>a+b,0)/v.length;
+const dist=(a,b)=>Number((a&1)!==(b&1))+Number((a&2)!==(b&2));
+function environment(seed,scenario,W){
+  const [A,B]=W.patches, stable=scenario==="stable", [pattern,sensor]=stable?["stable","informative"]:scenario.split("_");
+  const wr=rng(seed*1237+667),cr=rng(seed*3253+197);
+  const symbols=[0,1,2,3];for(let i=3;i>0;i--){const j=Math.floor(cr()*(i+1));[symbols[i],symbols[j]]=[symbols[j],symbols[i]];}
+  const phaseCtx=Array.from({length:8},(_,i)=>stable?0:pattern==="recurring"?i%2:i);
+  const sig=Array.from({length:8},(_,i)=>symbols[sensor==="ambiguous"?(pattern==="recurring"?0:i%2):i%4]);
+  const best=[];for(let i=0;i<8;i++){const avail=W.patches.filter(k=>k!==best[i-1]);best.push(stable?A:pattern==="recurring"?[A,B][i%2]:avail[Math.floor(wr()*avail.length)]);}
+  const noise=sensor==="noisy"?.35:.15;
+  const cues=Array.from({length:720},(_,t)=>{const a=cr(),b=cr(),q=sig[phaseCtx[Math.floor(t/90)]];return sensor==="blind"?-1:q^(a<noise?1:0)^(b<noise?2:0);});
+  return {best,cues,phaseCtx};
+}
+function trial(seed,scenario,arm,W,E){
+  const latent=["hmm_sensor","hmm_joint","adaptive_joint"].includes(arm), ctx=["raw_context","temporal_context"].includes(arm), adaptive=arm==="adaptive_joint", joint=latent&&arm!=="hmm_sensor";
+  const pr=rng(seed*2137+983);
+  const bank=Array.from({length:8},()=>Array.from({length:4},()=>({n:2,s:1+(pr()*2-1)*.1})));
+  const raw=Array.from({length:4},()=>Array.from({length:4},()=>({n:0,s:0})));
+  const mem=Array.from({length:4},()=>({n:0,s:0,t:0,nf:0,sf:0,g:0}));
+  let belief=Array(8).fill(1/8),surprise=0,patch=W.start,history=[],food=0,cost=0,moves=0,optimal=0,earlyFood=0,earlyCost=0,ent=0,maxp=0,gate=0;
+  const used=Array(8).fill(0),samples=Array(4).fill(0),firstVisit=Array(8).fill(90);
+  const phaseFood=Array(8).fill(0),phaseCost=Array(8).fill(0);
+  function trace(k,t){const m=mem[k],f=2**(-(t-m.t)/20),nf=m.nf*f,sf=m.sf*f;return {nf,sf,fast:(sf+1)/(nf+2),slow:(m.s+1)/(m.n+2),w:1/(1+Math.exp(-(Math.log(.25)+4*m.g)))};}
+  function pp(j,k){const m=bank[j][k];return (m.s+1)/(m.n+2);}
+  for(let t=0;t<720;t++){
+    const phase=Math.floor(t/90),best=E.best[phase],cue=E.cues[t],d=W.draws[t];
+    let obs=cue<0?0:cue;
+    if(ctx&&arm==="temporal_context"){
+      history.push(obs);if(history.length>5)history.shift();
+      const counts=Array.from({length:4},(_,j)=>history.filter(x=>x===j).length),max=Math.max(...counts);
+      obs=[...history].reverse().find(x=>counts[x]===max);
+    }
+    if(latent){
+      const h=adaptive?.02+.28*surprise:.02;
+      belief=norm(belief.map((p,j)=>{const ds=cue<0?0:dist(j%4,cue);return ((1-h)*p+h/8)*(cue<0?1:.2**ds*.8**(2-ds));}));
+      ent-=belief.reduce((s,p)=>s+p*Math.log(p),0);maxp+=Math.max(...belief);
+      const win=belief.indexOf(Math.max(...belief));used[win]++;
+    }
+    const choices=[patch,(patch+3)%4,(patch+1)%4],c=k=>k===patch?1:1.25;
+    function prediction(k){
+      if(latent)return belief.reduce((a,p,j)=>a+p*pp(j,k),0);
+      if(ctx){const m=raw[obs][k];return (m.s+1)/(m.n+2);}
+      const m=mem[k],q=trace(k,t);
+      if(arm==="predictive_independent")return (1-q.w)*q.slow+q.w*q.fast;
+      if(arm==="fixed_decay"||arm==="discounted_ucb")return q.fast;
+      return q.slow;
+    }
+    function score(k){const q=trace(k,t),m=mem[k];let bonus=.4/Math.sqrt(1+(arm==="static"?m.n:q.nf));if(arm==="discounted_ucb")bonus=.25*Math.sqrt(2*Math.log(1+mem.reduce((a,_,j)=>a+trace(j,t).nf,0))/(q.nf+1));return (prediction(k)+bonus)/c(k);}
+    const scores=choices.map(score),top=Math.max(...scores),ties=choices.filter((_,i)=>Math.abs(scores[i]-top)<1e-12);
+    const dest=d.explore<.1?choices[Math.floor(d.pick*3)]:ties[Math.floor(d.tie*ties.length)];
+    const p=prediction(dest),y=Number(d.food[dest]<(dest===best?.75:.20)),q=trace(dest,t),m=mem[dest];
+    if(latent){
+      if(joint)belief=norm(belief.map((v,j)=>v*(y?pp(j,dest):1-pp(j,dest))));
+      const weights=adaptive?norm(belief.map(v=>v*v)):belief;
+      for(let j=0;j<8;j++){const b=bank[j][dest];b.n+=weights[j];b.s+=weights[j]*y;}
+      if(adaptive)surprise=.9*surprise+.1*Math.max(0,p-y-.1);
+    }
+    if(ctx){raw[obs][dest].n++;raw[obs][dest].s+=y;}
+    const g=arm==="predictive_independent"?Math.max(-4,Math.min(4,.9*m.g+Math.log(y?q.fast:1-q.fast)-Math.log(y?q.slow:1-q.slow))):0;
+    mem[dest]={n:m.n+1,s:m.s+y,t,nf:q.nf+1,sf:q.sf+y,g};if(arm==="predictive_independent")gate+=q.w;
+    const cc=c(dest);food+=y;cost+=cc;moves+=Number(dest!==patch);optimal+=Number(dest===best);samples[dest]++;phaseFood[phase]+=y;phaseCost[phase]+=cc;
+    if(dest===best)firstVisit[phase]=Math.min(firstVisit[phase],t%90);
+    if(phase>0&&t%90<30){earlyFood+=y;earlyCost+=cc;}patch=dest;
+  }
+  if(samples.reduce((a,b)=>a+b,0)!==720||cost!==720+.25*moves||food>720)throw Error("ledger");
+  return {seed,scenario,arm,food,cost,moves,optimal,earlyFood,earlyCost,firstVisit:firstVisit.slice(1),samples,phaseEff:phaseFood.map((x,i)=>x/phaseCost[i]),entropy:latent?ent/720:null,maxp:latent?maxp/720:null,used,gate:gate/720};
+}
+function life59(lo=44000,hi=44032){const rows=[];for(const seed of SEEDS.filter(s=>s>=lo&&s<hi)){const W=world(seed);for(const sc of SCENARIOS){const E=environment(seed,sc,W);for(const arm of ARMS)rows.push(trial(seed,sc,arm,W,E));}}return rows;}
+function aggregate59(rows){
+  if(rows.length!==2592||new Set(rows.map(r=>r.seed+"/"+r.scenario+"/"+r.arm)).size!==2592)throw Error("coverage");
+  const lookup=new Map(rows.map(r=>[r.seed+"/"+r.scenario+"/"+r.arm,r])),eff=r=>r.food/r.cost,early=r=>r.earlyFood/r.earlyCost;
+  const changing=SCENARIOS.slice(1),recurring=changing.filter(s=>s.startsWith("recurring")),unseen=changing.filter(s=>s.startsWith("unseen")),readable=recurring.filter(s=>s.endsWith("informative")||s.endsWith("noisy")),hard=changing.filter(s=>s.endsWith("ambiguous")||s.endsWith("blind"));
+  const groups={changing,recurring,unseen,readable,hard,...Object.fromEntries(["informative","ambiguous","noisy","blind"].map(x=>[x,changing.filter(s=>s.endsWith(x))]))};
+  const means={};for(const sc of [...SCENARIOS,...Object.keys(groups)]){means[sc]={};for(const arm of ARMS){const rr=rows.filter(r=>r.arm===arm&&(groups[sc]?groups[sc].includes(r.scenario):r.scenario===sc));means[sc][arm]={eff:avg(rr.map(eff)),early:avg(rr.map(early)),firstVisit:avg(rr.map(r=>avg(r.firstVisit))),moves:avg(rr.map(r=>r.moves)),cost:avg(rr.map(r=>r.cost)),entropy:rr[0].entropy===null?null:avg(rr.map(r=>r.entropy)),maxp:rr[0].maxp===null?null:avg(rr.map(r=>r.maxp)),slots:avg(rr.map(r=>r.used.filter(x=>x>0).length))};}}
+  function contrast(sc,b,metric=eff,a="adaptive_joint"){const ds=SEEDS.map(seed=>avg(sc.map(s=>metric(lookup.get(seed+"/"+s+"/"+a))-metric(lookup.get(seed+"/"+s+"/"+b)))));const m=avg(ds),se=Math.sqrt(ds.reduce((z,d)=>z+(d-m)**2,0)/31/32);return {mean:m,ci:[m-2.040*se,m+2.040*se],differences:ds};}
+  const specs=[["stable/static",["stable"],"static",-.025],...["fixed_decay","discounted_ucb","hmm_joint"].map(b=>["changing/"+b,changing,b,-.025]),["readable/temporal_context",readable,"temporal_context",0],["recurring/hmm_sensor",recurring,"hmm_sensor",0],["hard/hmm_joint",hard,"hmm_joint",0],["unseen/raw_context",unseen,"raw_context",-.025]];
+  const contrasts=Object.fromEntries(specs.map(([k,sc,b,margin])=>[k,{...contrast(sc,b),margin}]));
+  const gates=Object.fromEntries(Object.entries(contrasts).map(([k,v])=>[k,v.ci[0]>v.margin]));
+  const secondary={};for(const [g,sc] of Object.entries(groups))for(const b of ARMS.filter(a=>a!=="adaptive_joint"))secondary[g+"/"+b]={total:contrast(sc,b),early:contrast(sc,b,early)};
+  return {means,contrasts,secondary,gates,promote:Object.values(gates).every(Boolean),trials:rows.length,decisions:rows.length*720,scope:"fixed latent slots and known emission vocabulary, no F65 or continuous physics"};
+}
+if(typeof require!=="undefined"&&require.main===module){const rows=life59();console.log(JSON.stringify({rows,...aggregate59(rows)}));}
