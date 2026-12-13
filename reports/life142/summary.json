@@ -1,0 +1,43 @@
+{
+  "stage": 142,
+  "n": 192,
+  "cells": {
+    "stable/15": {
+      "clairvoyantSurvivors": 32,
+      "stockGreedySurvivors": 32,
+      "worlds": 32,
+      "infeasible": 0
+    },
+    "stable/45": {
+      "clairvoyantSurvivors": 32,
+      "stockGreedySurvivors": 32,
+      "worlds": 32,
+      "infeasible": 0
+    },
+    "switch/15": {
+      "clairvoyantSurvivors": 32,
+      "stockGreedySurvivors": 32,
+      "worlds": 32,
+      "infeasible": 0
+    },
+    "switch/45": {
+      "clairvoyantSurvivors": 32,
+      "stockGreedySurvivors": 32,
+      "worlds": 32,
+      "infeasible": 0
+    },
+    "null/15": {
+      "clairvoyantSurvivors": 32,
+      "stockGreedySurvivors": 32,
+      "worlds": 32,
+      "infeasible": 0
+    },
+    "null/45": {
+      "clairvoyantSurvivors": 32,
+      "stockGreedySurvivors": 32,
+      "worlds": 32,
+      "infeasible": 0
+    }
+  },
+  "interpretation": "online full-stock sensing suffices on most tapes"
+}

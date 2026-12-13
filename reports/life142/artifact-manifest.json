@@ -1,0 +1,9 @@
+{
+  "commit": "1420281c58149ac10c4d5a1bebba548cf28c48ab",
+  "run_id": 49090841411,
+  "job_id": 151006746817,
+  "artifact_id": 16666601000,
+  "sha256": "745b45c45c0a43cd51849efa327c11a8b44aa1321376014001598c41d53fee58",
+  "bytes": 6750,
+  "replay": "worlds and summary byte-identical; independent cell counts 32/32 both groups across all six cells"
+}
