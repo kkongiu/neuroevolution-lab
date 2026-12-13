@@ -1,0 +1,11 @@
+{
+  "run_id": 49107945471,
+  "artifact_id": 16673483328,
+  "bytes": 94486,
+  "sha256": "97ef9d1c2d992a7cc1d2e2f6929e675b037d494af86913698ea2f9bc23c9e61b",
+  "original_entries": [
+    "summary.json",
+    "worlds.json"
+  ],
+  "result_commit": "280a2e6ad2c69490e494d8c1f58f06d5a9e04024"
+}
