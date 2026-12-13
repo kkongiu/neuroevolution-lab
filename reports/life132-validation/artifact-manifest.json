@@ -1,0 +1,49 @@
+{
+  "workflow_run": 49033493269,
+  "commit": "eed5892661c09a1d6d6bd447636200f41be7564f",
+  "archive_format": "unmodified GitHub Actions ZIP",
+  "artifacts": [
+    {
+      "artifact_id": 16642261579,
+      "file": "validation-hidden-8-negative.zip",
+      "sha256": "20ee02904f2a19441bce695c1b03a0d56950be18aa4c782a8773fcb2bd4479b5",
+      "size_bytes": 58454
+    },
+    {
+      "artifact_id": 16642121082,
+      "file": "validation-combined-8-positive.zip",
+      "sha256": "4bd99b56318622b63dc7793d4bef78836abcb73cabf773ea36626bceb41a2df4",
+      "size_bytes": 55337
+    },
+    {
+      "artifact_id": 16642022482,
+      "file": "validation-hidden-32-positive.zip",
+      "sha256": "357b84e55b7d06b88ffa0e9949ae6193a0214afa28750a580a75a1bd12f2f646",
+      "size_bytes": 59104
+    },
+    {
+      "artifact_id": 16641827921,
+      "file": "validation-hidden-32-negative.zip",
+      "sha256": "005fb3eccfe12ee763c5a53f93f208164f23b6bd4e8c634d95d68ac0853d99b3",
+      "size_bytes": 59011
+    },
+    {
+      "artifact_id": 16641678932,
+      "file": "validation-hidden-8-positive.zip",
+      "sha256": "f3c238de4a67cf50537a16776e5161f96dd96700c14bc5c4fdae4d13b5e3840c",
+      "size_bytes": 59459
+    },
+    {
+      "artifact_id": 16641518783,
+      "file": "summary.zip",
+      "sha256": "f7e6434799021a2d726557a904012348cfea242ac02ba5c7387c7791e28bf949",
+      "size_bytes": 1370
+    },
+    {
+      "artifact_id": 16641109438,
+      "file": "validation-combined-32-positive.zip",
+      "sha256": "a6bcbe89d86c8cdea5803d8137b2c47335d419c1bdeabea6451b5f228f4dc5b8",
+      "size_bytes": 55632
+    }
+  ]
+}
