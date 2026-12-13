@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1720">
+<title>BioMatter Life Viewer · LIFE148</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1720;--panel:#13232f;--line:#29404c;--text:#edf5f5;--muted:#9bb2bf;--mint:#69ddbd;--blue:#8ebdfb;--amber:#f7c875;--red:#f59993}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1220px;margin:auto;padding:28px 20px 50px}header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:22px}h1{font-size:clamp(23px,4vw,36px);line-height:1.15;letter-spacing:-.04em;margin:4px 0 8px}h2{font-size:17px;margin:0}p{margin:0}.eyebrow{font-size:11px;font-weight:700;letter-spacing:.13em;color:var(--mint)}.muted,small{color:var(--muted)}small{font-size:12px}.tag{border:1px solid var(--line);border-radius:100px;padding:6px 11px;font-size:12px;white-space:nowrap}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0}.settings{display:grid;grid-template-columns:repeat(5,minmax(120px,1fr)) auto;gap:12px;align-items:end}label{display:block;color:var(--muted);font-size:12px;font-weight:600;margin-bottom:5px}input,select,button{font:inherit;color:var(--text);border:1px solid #3c5260;background:#101d28;border-radius:8px;min-height:40px;padding:8px 11px;width:100%}button{cursor:pointer;white-space:nowrap}button:hover{border-color:var(--mint)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:3px}button.primary{background:var(--mint);color:#08241e;border-color:var(--mint);font-weight:750}button:disabled{opacity:.5;cursor:default}input[type=range]{accent-color:var(--mint);padding:0;min-height:28px;border:none;background:transparent}.statusline{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:14px 0;color:var(--muted);font-size:13px}.statusline[data-error=true]{color:var(--red)}.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.controls button{width:auto}.controls select{width:auto}.controls .counter{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700}.timeline{display:flex;align-items:center;gap:12px}.timeline span{font-size:12px;color:var(--muted);white-space:nowrap}.arenas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}.heading{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.armname{font-size:17px;font-weight:720}.state{color:var(--mint);font-size:12px;border:1px solid #476659;border-radius:20px;padding:4px 8px;white-space:nowrap}.state.dead{color:var(--red);border-color:#825657}.arena{width:100%;display:block;max-height:300px;aspect-ratio:2/1;background:#0e1b25;border-radius:12px;margin:12px 0 8px}.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:11px;color:var(--muted)}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.metric{padding:10px;border:1px solid var(--line);border-radius:9px;min-width:0}.metric .label{font-size:11px;color:var(--muted)}.number{font-size:21px;font-weight:680;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.track{height:5px;border-radius:10px;background:#283c48;overflow:hidden;margin-top:6px}.track b{display:block;height:100%;border-radius:10px;background:var(--mint)}.decision{border-top:1px solid var(--line);padding-top:13px;margin-top:13px}.decision strong{display:block;margin:4px 0;font-size:14px}.probs{display:grid;gap:7px;margin:9px 0}.prob{display:grid;grid-template-columns:50px 1fr 54px 60px;gap:9px;align-items:center;font-size:12px;font-variant-numeric:tabular-nums}.prob .track{margin:0}.prob .value{text-align:right;color:var(--muted)}.prob .chosen{color:var(--mint);font-weight:700}.summarygrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.summarygrid>div{border-left:2px solid var(--line);padding-left:9px}.summarygrid b{font-size:17px;font-variant-numeric:tabular-nums;display:block}.charthead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.chartlegend{display:flex;gap:15px;font-size:12px;color:var(--muted)}.chartlegend span:before{content:"";display:inline-block;width:16px;height:3px;vertical-align:middle;margin-right:5px;background:var(--c)}#chart{display:block;width:100%;height:230px;margin-top:12px}.foot{margin-top:16px;font-size:12px;color:var(--muted);max-width:1000px}.foot a{color:var(--mint)}.positive{color:var(--mint)}.negative{color:var(--red)}.export{width:auto;font-size:12px}.hidden{display:none!important}
+@media(max-width:850px){.settings{grid-template-columns:repeat(3,minmax(0,1fr))}.summarygrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){main{padding:18px 12px 28px}.arenas{grid-template-columns:1fr;gap:12px}.settings{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:13px}.controls .counter{width:100%;margin-left:0}.tag{display:none}header{margin-bottom:16px}.timeline{gap:7px}.prob{grid-template-columns:42px 1fr 45px 53px}.statusline{align-items:flex-start;flex-direction:column;gap:5px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="eyebrow">BIOMATTER V6 · LABORATORIO INTERATTIVO</div><h1>Life Viewer</h1><p class="muted">Osserva le decisioni reali di due organismi, nello stesso ambiente iniziale.</p></div><div class="tag">LIFE148 · v0.1.0</div></header>
+<section class="panel" aria-label="Configurazione">
+<div class="settings">
+<div><label for="seed">Seed</label><input id="seed" type="number" min="0" max="2147483647" step="1" value="163000"></div>
+<div><label for="pattern">Ambiente</label><select id="pattern"><option value="switch">Variabile</option><option value="stable">Stabile</option><option value="null">Senza segnali</option></select></div>
+<div><label for="cost">Costo movimento</label><select id="cost"><option value="45">Alto · 45</option><option value="15">Basso · 15</option></select></div>
+<div><label for="armA">Organismo A</label><select id="armA"></select></div>
+<div><label for="armB">Organismo B</label><select id="armB"></select></div>
+<button class="primary" id="run">Nuova simulazione</button>
+</div>
+</section>
+<div class="statusline" id="status" role="status" aria-live="polite"><span>Preparazione del motore scientifico…</span></div>
+<section class="panel" aria-label="Riproduzione">
+<div class="controls">
+<button class="primary" id="play" aria-label="Avvia riproduzione">▶ Play</button>
+<button id="prev" aria-label="Tick precedente">−1</button><button id="next" aria-label="Tick successivo">+1</button>
+<button id="reset">Inizio</button>
+<select id="speed" aria-label="Velocità riproduzione"><option value="2">2 tick/s</option><option value="10" selected>10 tick/s</option><option value="30">30 tick/s</option><option value="120">120 tick/s</option></select>
+<span class="counter" id="counter">Tick 0 / 3072</span>
+</div>
+<div class="timeline"><span>0</span><input id="timeline" type="range" min="0" max="3072" value="0" step="1" aria-label="Posizione temporale"><span>3072</span></div>
+<div class="muted" id="epoch" style="font-size:12px">Condizioni iniziali</div>
+</section>
+<div class="arenas" id="arenas"></div>
+<section class="panel"><div class="charthead"><h2>Riserva energetica</h2><div class="chartlegend"><span style="--c:var(--mint)" id="legendA">Organismo A</span><span style="--c:var(--blue)" id="legendB">Organismo B</span></div><button id="export" class="export">Esporta replay JSON</button></div><canvas id="chart" role="img" aria-label="Grafico della riserva energetica dei due organismi"></canvas><small>La linea si interrompe alla morte dell'organismo. Le curve mostrano soltanto i tick riprodotti.</small></section>
+<p class="foot">Motore LIFE148 originale, incorporato nel file. L'arena è una rappresentazione di tre zone discrete, non un ambiente fisico continuo. I due organismi ricevono la stessa sequenza di rifornimenti, segnali e numeri casuali; le risorse residue possono divergere in base alle loro azioni. La fame è visualizzata come complemento dell'energia. Lo stress è lo stato realmente calcolato nelle varianti residuali, anche quando non modula la politica. Le probabilità sono quelle effettivamente usate dal motore, non una spiegazione psicologica. <a href="https://github.com/kkongiu/neuroevolution-lab/blob/experiment/bai-life01-fly-brain/neuroevolution/bai_life148_exploration.js" target="_blank" rel="noopener">Codice scientifico</a>.</p>
+<button id="install" class="export hidden" style="margin-top:12px">Installa come app</button>
+</main>
+<script>
+/*__ENGINE__*/
+/*__BUNDLE__*/
+const $=id=>document.getElementById(id);
+const names={localFixed:"LocalFixed",costAdaptive:"CostAdaptive",sharedResidual:"SharedResidual",residualLow:"ResidualLow · 5%",residualEnergy:"ResidualEnergy",residualStress:"ResidualStress"};
+const descriptions={localFixed:"Riferimento V5 · regola di permanenza",costAdaptive:"Riferimento V5 · costo energetico",sharedResidual:"Memoria condivisa · ε 15%",residualLow:"Memoria condivisa · ε 5%",residualEnergy:"Esplorazione modulata dall’energia",residualStress:"Esplorazione modulata dallo stress"};
+const colors=["#69ddbd","#8ebdfb"],zones=[[64,61],[276,61],[170,145]],N=3072;
+let engine,data=null,tick=0,playing=false,raf=0,last=0,acc=0,activeConfig=null,worker=null,serial=0,installEvent=null;
+for(const id of ["armA","armB"]){for(const [v,n] of Object.entries(names)){const o=document.createElement("option");o.value=v;o.textContent=n;$(id).append(o);}}
+$("armA").value="residualLow";$("armB").value="localFixed";
+function fmt(v,d=0){return Number(v).toLocaleString("it-IT",{minimumFractionDigits:d,maximumFractionDigits:d});}
+function pct(v){return v==null?"—":fmt(100*v,1)+"%";}
+function signed(v,d=0){return (v>0?"+":"")+fmt(v,d);}
+function setStatus(s,error=false){$("status").textContent=s;$("status").dataset.error=String(error);}
+function pause(){playing=false;cancelAnimationFrame(raf);$("play").textContent="▶ Play";$("play").setAttribute("aria-label","Avvia riproduzione");}
+function initial(){return {step:0,from:0,to:0,stockBefore:[1,1,1],stockAfter:[1,1,1],cue:[],prob:null,values:null,energy:2700,net:0,food:0,moves:0,harvest:0,delta:0,epsilon:null,stress:null,draw:null,local:1};}
+function current(result){return tick===0?initial():result.frames[Math.min(tick,result.frames.length)-1]||initial();}
+function metric(label,value,bar,color){return '<div class="metric"><div class="label">'+label+'</div><div class="number">'+value+'</div>'+(bar==null?'':'<div class="track"><b style="width:'+Math.max(0,Math.min(100,bar))+'%;background:'+color+'"></b></div>')+'</div>';}
+function arena(f,dead,c){
+ let s='<svg class="arena" viewBox="0 0 340 190" role="img" aria-label="Tre zone e posizione dell’organismo"><defs><pattern id="grid'+c.slice(1)+'" width="17" height="17" patternUnits="userSpaceOnUse"><path d="M17 0H0V17" fill="none" stroke="#718a99" opacity=".10"/></pattern></defs><rect width="340" height="190" rx="10" fill="url(#grid'+c.slice(1)+')"/><path d="M64 61L276 61L170 145Z" stroke="#38505a" stroke-dasharray="4 5" fill="none"/>';
+ if(f.step&&f.from!==f.to){const p=zones[f.from],q=zones[f.to];s+='<path d="M'+p.join(' ')+'L'+q.join(' ')+'" stroke="'+c+'" stroke-width="2.5" stroke-dasharray="5 5" opacity=".8"/>';}
+ for(let i=0;i<3;i++){const [x,y]=zones[i],present=f.stockAfter[i],pre=f.stockBefore[i],cueCount=f.cue.filter(z=>z===i).length;s+='<circle cx="'+x+'" cy="'+y+'" r="36" fill="#172d34" stroke="'+(cueCount?"#f7c875":"#45616b")+'" stroke-width="'+(cueCount?2:1)+'" stroke-dasharray="'+(cueCount?"0":"3 4")+'"/><text x="'+x+'" y="'+(y-23)+'" fill="#b8cad0" text-anchor="middle" font-size="9">ZONA '+(i+1)+'</text>';
+ if(present)s+='<circle cx="'+(x+17)+'" cy="'+(y+11)+'" r="6" fill="#78d986"/>';
+ if(pre&&!present)s+='<circle cx="'+(x+17)+'" cy="'+(y+11)+'" r="6" stroke="#78d986" stroke-dasharray="2 2" fill="none" opacity=".65"/>';
+ if(cueCount)s+='<text x="'+(x-22)+'" y="'+(y+25)+'" text-anchor="middle" fill="#f7c875" font-size="10">'+("◆".repeat(cueCount))+'</text>';
+ }
+ const [x,y]=zones[f.to];s+='<circle cx="'+x+'" cy="'+y+'" r="15" fill="'+(dead?"#f59993":c)+'" opacity=".18"/><circle cx="'+x+'" cy="'+y+'" r="9" fill="'+(dead?"#f59993":c)+'" stroke="#eaf7ff" stroke-width="1"/>';
+ if(dead)s+='<path d="M'+(x-4)+' '+(y-4)+'l8 8m-8 0l8 -8" stroke="#18242c" stroke-width="2"/>';
+ return s+'</svg>';
+}
+function panel(result,index){
+ const f=current(result),row=result.row,dead=!row.live&&tick>=row.steps,ended=tick>=row.steps,energy=Math.max(0,f.energy)/5000,arm=row.arm,c=colors[index];
+ const state=dead?"Deceduto · "+row.steps:ended?"Sopravvissuto":"In vita";
+ const action=f.step?(f.from===f.to?"Resta in zona "+(f.to+1):"Si sposta da "+(f.from+1)+" a "+(f.to+1)):"Condizione iniziale";
+ const ps=f.prob?f.prob.map((p,i)=>'<div class="prob"><span class="'+(i===f.to?"chosen":"")+'">Zona '+(i+1)+'</span><div class="track"><b style="width:'+(100*p)+'%;background:'+c+'"></b></div><span class="value">'+pct(p)+'</span><span class="value">'+(f.values?fmt(f.values[i],3):"—")+'</span></div>').join(""):'<small>Avanza di un tick per osservare la prima decisione.</small>';
+ return '<article class="panel" aria-label="'+names[arm]+'"><div class="heading"><div><div class="eyebrow" style="color:'+c+'">ORGANISMO '+(index===0?"A":"B")+'</div><div class="armname">'+names[arm]+'</div><small>'+descriptions[arm]+'</small></div><span class="state '+(dead?"dead":"")+'">'+state+'</span></div>'+arena(f,dead,c)+'<div class="legend"><span><i style="background:'+c+'"></i>Organismo</span><span><i style="background:#78d986"></i>Nutrimento residuo</span><span><i style="background:#f7c875"></i>Segnale predittivo</span><span>◌ Consumato</span></div><div class="metrics">'+metric("Riserva energetica",fmt(Math.max(0,f.energy)/100,2)+" / 50",100*energy,c)+metric("Fame derivata",pct(1-energy),100*(1-energy),"#f7c875")+metric("Stress",pct(f.stress),f.stress==null?null:100*f.stress,"#f59993")+metric("Esplorazione ε",pct(f.epsilon),f.epsilon==null?null:100*f.epsilon,"#8ebdfb")+'</div><div class="decision"><small>'+(dead&&tick>row.steps?"Ultima decisione prima della morte":"Decisione del tick "+f.step)+'</small><strong>'+action+'</strong><p style="font-size:12px;color:var(--muted)">'+(f.step?"Sensore locale: "+(f.local?"nutrimento presente":"vuoto")+" · Raccolta: "+f.harvest+" · Δ energia: "+signed(f.delta/100,2):"Le risorse iniziali sono identiche.")+'</p><div class="probs">'+(f.prob?'<div class="prob"><small>Azione</small><small>Probabilità</small><small></small><small style="text-align:right">Valore</small></div>':'')+ps+'</div>'+(f.draw==null?'':'<small>Estrazione casuale: '+fmt(f.draw,4)+(f.values?" · ordine relativo alla posizione":" · ordine delle zone")+'</small>')+'</div><div class="summarygrid"><div><small>Passi</small><b>'+fmt(f.step)+'</b></div><div><small>Nutrimenti</small><b>'+fmt(f.food)+'</b></div><div><small>Spostamenti</small><b>'+fmt(f.moves)+'</b></div><div><small>Energia netta</small><b class="'+(f.net>=0?"positive":"negative")+'">'+signed(f.net/100,1)+'</b></div></div></article>';
+}
+function chart(){
+ if(!data)return;
+ const canvas=$("chart"),w=Math.max(280,canvas.clientWidth),h=230,dpr=Math.min(2,window.devicePixelRatio||1);
+ canvas.width=w*dpr;canvas.height=h*dpr;const ctx=canvas.getContext("2d");ctx.scale(dpr,dpr);
+ const left=34,right=w-12,top=12,bottom=h-27,X=x=>left+(right-left)*x/N,Y=e=>bottom-(bottom-top)*Math.max(0,e)/5000;
+ ctx.font="11px system-ui";ctx.fillStyle="#9bb2bf";ctx.strokeStyle="#29404c";ctx.lineWidth=1;
+ for(let e=0;e<=5000;e+=1000){ctx.beginPath();ctx.moveTo(left,Y(e));ctx.lineTo(right,Y(e));ctx.stroke();ctx.fillText(String(e/100),3,Y(e)+4);}
+ for(let t=0;t<=N;t+=512){ctx.beginPath();ctx.moveTo(X(t),top);ctx.lineTo(X(t),bottom);ctx.stroke();if(w>550||t%1024===0)ctx.fillText(String(t),X(t)-(t===N?27:4),bottom+16);}
+ data.forEach((result,i)=>{const end=Math.min(tick,result.frames.length);ctx.strokeStyle=colors[i];ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X(0),Y(2700));for(let j=0;j<end;j++)ctx.lineTo(X(j+1),Y(result.frames[j].energy));ctx.stroke();});
+ ctx.strokeStyle="#b0c1c9";ctx.setLineDash([3,5]);ctx.beginPath();ctx.moveTo(X(tick),top);ctx.lineTo(X(tick),bottom);ctx.stroke();ctx.setLineDash([]);
+}
+function render(){
+ if(!data)return;
+ $("timeline").value=tick;$("counter").textContent="Tick "+fmt(tick)+" / "+fmt(N);
+ const epoch=tick===0?0:Math.floor((tick-1)/512),informative=activeConfig.pattern==="stable"||(activeConfig.pattern==="switch"&&epoch%2===0);
+ $("epoch").textContent=tick===0?"Condizioni iniziali":"Fase "+(epoch+1)+"/6 · "+(informative?"Segnali informativi":"Segnali non informativi");
+ $("arenas").innerHTML=data.map(panel).join("");$("legendA").textContent=names[data[0].row.arm];$("legendB").textContent=names[data[1].row.arm];chart();
+}
+function stepTo(n){tick=Math.max(0,Math.min(N,Math.round(n)));render();}
+function loop(now){if(!playing)return;acc+=Math.min(.25,(now-last)/1000)*Number($("speed").value);last=now;const n=Math.floor(acc);if(n){acc-=n;stepTo(tick+n);}if(tick>=N||data.every(r=>tick>=r.row.steps)){pause();return;}raf=requestAnimationFrame(loop);}
+function play(){if(!data)return;if(playing){pause();return;}if(tick>=N||data.every(r=>tick>=r.row.steps))stepTo(0);playing=true;last=performance.now();acc=0;$("play").textContent="Ⅱ Pausa";$("play").setAttribute("aria-label","Metti in pausa");raf=requestAnimationFrame(loop);}
+function compute(config){if(!engine)engine=makeLife148Engine(BUNDLE);return config.arms.map(arm=>engine.simulate({seed:config.seed,pattern:config.pattern,cost:config.cost,arm,ticks:N}));}
+function computeAsync(config,id){
+ // Hosted version uses a worker when available. Local single-file fallback is fully offline.
+ if(location.protocol==="file:"||typeof Worker==="undefined")return Promise.resolve().then(()=>compute(config));
+ return new Promise((resolve,reject)=>{
+  try{
+   const code=makeLife148Engine.toString()+"\nconst BUNDLE="+JSON.stringify(BUNDLE)+";let engine;self.onmessage=e=>{try{engine=makeLife148Engine(BUNDLE);const c=e.data;self.postMessage({data:c.arms.map(arm=>engine.simulate({seed:c.seed,pattern:c.pattern,cost:c.cost,arm,ticks:3072}))});}catch(err){self.postMessage({error:String(err)});}};";
+   const url=URL.createObjectURL(new Blob([code],{type:"text/javascript"}));worker=new Worker(url);URL.revokeObjectURL(url);
+   worker.onmessage=e=>{if(id!==serial)return;worker.terminate();worker=null;e.data.error?reject(Error(e.data.error)):resolve(e.data.data);};
+   worker.onerror=()=>{if(id!==serial)return;worker.terminate();worker=null;try{resolve(compute(config));}catch(e){reject(e);}};
+   worker.postMessage(config);
+  }catch(e){try{resolve(compute(config));}catch(err){reject(err);}}
+ });
+}
+async function run(){
+ const seed=Number($("seed").value);
+ if($("seed").value.trim()===""||!Number.isSafeInteger(seed)||seed<0||seed>2147483647){setStatus("Inserisci un seed intero valido tra 0 e 2147483647.",true);return;}
+ pause();if(worker){worker.terminate();worker=null;}const id=++serial;
+ $("run").disabled=true;setStatus("Calcolo delle traiettorie con il motore LIFE148…");
+ try{
+  const c={seed,pattern:$("pattern").value,cost:Number($("cost").value),arms:[$("armA").value,$("armB").value]};
+  const result=await computeAsync(c,id);if(id!==serial)return;data=result;activeConfig=c;stepTo(0);
+  setStatus("Seed "+seed+" · "+fmt(data[0].row.steps+data[1].row.steps)+" decisioni calcolate e controllate · Motore locale");
+  document.documentElement.dataset.ready="true";
+  if(location.hash==="#smoke"){stepTo(17);if(!$("counter").textContent.includes("17")||$("arenas").children.length!==2)throw Error("UI smoke failed");$("prev").click();if(tick!==16)throw Error("Step control failed");$("timeline").value=25;$("timeline").dispatchEvent(new Event("input"));if(tick!==25)throw Error("Timeline failed");stepTo(0);document.documentElement.dataset.smoke="passed";}
+ }catch(e){setStatus("Errore di simulazione: "+e.message,true);document.documentElement.dataset.ready="error";console.error(e);}
+ finally{if(id===serial)$("run").disabled=false;}
+}
+$("run").onclick=run;$("play").onclick=play;$("prev").onclick=()=>{pause();stepTo(tick-1);};$("next").onclick=()=>{pause();stepTo(tick+1);};$("reset").onclick=()=>{pause();stepTo(0);};$("timeline").oninput=e=>{pause();stepTo(Number(e.target.value));};
+$("export").onclick=()=>{if(!data)return;const url=URL.createObjectURL(new Blob([JSON.stringify({stage:148,config:activeConfig,results:data})],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="biomatter-life148-"+activeConfig.seed+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);};
+window.addEventListener("resize",chart);
+if(location.protocol==="https:"||location.hostname==="localhost"){
+ const link=document.createElement("link");link.rel="manifest";link.href="./manifest.webmanifest";document.head.append(link);
+ if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
+}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvent=e;$("install").classList.remove("hidden");});$("install").onclick=async()=>{if(!installEvent)return;await installEvent.prompt();installEvent=null;$("install").classList.add("hidden");};
+run();
+</script>
+</body>
+</html>
