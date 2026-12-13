@@ -5,7 +5,7 @@ const avg=x=>x.reduce((s,v)=>s+v,0)/x.length;
 function base(){
  const s=fs.readFileSync(path.join(__dirname,"bai_life139_context.js"),"utf8");
  A.equal(crypto.createHash("sha1").update("blob "+Buffer.byteLength(s)+"\0").update(s).digest("hex"),"5fdbcb77c08cc74f5f4107f5df4c70f719094447");
- return new Function("require","__dirname",s.slice(0,s.indexOf("function summarize(rows)"))+"\n;return build();")(require,__dirname);
+ return new Function("require","__dirname",s.slice(0,s.indexOf("\nfunction summarize(rows)"))+"\n;return build();")(require,__dirname);
 }
 function learner(arm){
  const gamma=arm==="TD0"?0:.8,Q=Array.from({length:16},()=>[0,0,0]);let last=null,previous=0;
