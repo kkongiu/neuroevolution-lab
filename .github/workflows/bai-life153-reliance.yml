@@ -1,0 +1,25 @@
+name: BioMatter LIFE153 Reliance
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life153_reliance.js
+      - .github/workflows/bai-life153-reliance.yml
+permissions:
+  contents: read
+jobs:
+  reliance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node neuroevolution/bai_life153_reliance.js test
+      - run: node neuroevolution/bai_life153_reliance.js run life153-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life153-reliance
+          path: life153-output
+          if-no-files-found: error
