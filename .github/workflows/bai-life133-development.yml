@@ -1,0 +1,36 @@
+name: BioMatter LIFE133 no-oracle retention development
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life133_retention.js
+      - .github/workflows/bai-life133-development.yml
+permissions:
+  contents: read
+jobs:
+  development:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Pinned harness and retention checks
+        run: node neuroevolution/bai_life133_retention.js test
+      - name: Four prespecified development conditions
+        run: |
+          set -eu
+          mkdir results-life133
+          for delay in 8 32; do
+            for signal in positive negative; do
+              node neuroevolution/bai_life133_retention.js develop "$delay" "$signal" > "results-life133/hidden-$delay-$signal.json"
+            done
+          done
+          node neuroevolution/bai_life133_retention.js combine results-life133/hidden-*.json > results-life133/summary.json
+          cat results-life133/summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life133-retention-development
+          path: results-life133/
+          if-no-files-found: error
