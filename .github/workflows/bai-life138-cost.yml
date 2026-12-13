@@ -1,0 +1,22 @@
+name: BioMatter LIFE138 cost
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life138_cost.js
+      - .github/workflows/bai-life138-cost.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node neuroevolution/bai_life138_cost.js test
+      - run: node neuroevolution/bai_life138_cost.js run output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life138-results
+          path: output/
+          if-no-files-found: error
