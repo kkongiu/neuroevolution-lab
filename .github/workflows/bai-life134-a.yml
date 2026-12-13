@@ -1,0 +1,32 @@
+name: BioMatter LIFE134-A hidden delay identifiability
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life134_delay_identifiability.js
+      - .github/workflows/bai-life134-a.yml
+permissions:
+  contents: read
+jobs:
+  identifiability:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Smoke and analysis contracts
+        run: node neuroevolution/bai_life134_delay_identifiability.js test
+      - name: Preregistered unseen seed controls
+        run: |
+          set -eu
+          mkdir results-life134-a
+          node neuroevolution/bai_life134_delay_identifiability.js run > results-life134-a/worlds.json
+          node neuroevolution/bai_life134_delay_identifiability.js combine results-life134-a/worlds.json > results-life134-a/summary.json
+          cat results-life134-a/summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life134-a-results
+          path: results-life134-a/
+          if-no-files-found: error
