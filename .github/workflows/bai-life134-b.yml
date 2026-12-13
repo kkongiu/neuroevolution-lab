@@ -1,0 +1,32 @@
+name: BioMatter LIFE134-B chosen-action rewards
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life134_partial_feedback.js
+      - .github/workflows/bai-life134-b.yml
+permissions:
+  contents: read
+jobs:
+  partial-feedback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Smoke and observed-reward contracts
+        run: node neuroevolution/bai_life134_partial_feedback.js test
+      - name: Preregistered chosen-action reward controls
+        run: |
+          set -eu
+          mkdir results-life134-b
+          node neuroevolution/bai_life134_partial_feedback.js run > results-life134-b/worlds.json
+          node neuroevolution/bai_life134_partial_feedback.js combine results-life134-b/worlds.json > results-life134-b/summary.json
+          cat results-life134-b/summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life134-b-results
+          path: results-life134-b/
+          if-no-files-found: error
