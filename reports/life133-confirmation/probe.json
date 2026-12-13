@@ -1,0 +1,72 @@
+{
+  "retentionBlob": "d71d57fe53cb7563e55f63c2acce9abf70efe25c",
+  "scope": "observational replay, fresh diagnostic seeds; not validation",
+  "seeds": [
+    147000,
+    147001,
+    147002,
+    147003
+  ],
+  "conditions": [
+    {
+      "delay": 8,
+      "positive": true,
+      "rows": 56,
+      "n": 33334,
+      "min": 0.49561129618755007,
+      "p01": 0.49748956290631685,
+      "median": 0.5000209512916244,
+      "p99": 0.5034874395213524,
+      "max": 0.5064959598590706,
+      "within01": 33334,
+      "within05": 33334,
+      "meanAbsoluteDifference": 0.0008530337700490596,
+      "probeRowsEqual": true
+    },
+    {
+      "delay": 8,
+      "positive": false,
+      "rows": 56,
+      "n": 30970,
+      "min": 0.4965469105181578,
+      "p01": 0.49787817514182464,
+      "median": 0.5000178761430787,
+      "p99": 0.5034680639776986,
+      "max": 0.507348836704903,
+      "within01": 30970,
+      "within05": 30970,
+      "meanAbsoluteDifference": 0.0007941880614999059,
+      "probeRowsEqual": true
+    },
+    {
+      "delay": 32,
+      "positive": true,
+      "rows": 56,
+      "n": 33413,
+      "min": 0.4958689755961516,
+      "p01": 0.4977043408710939,
+      "median": 0.5001174305205242,
+      "p99": 0.5040807946623944,
+      "max": 0.5080589023050917,
+      "within01": 33413,
+      "within05": 33413,
+      "meanAbsoluteDifference": 0.0008342146351889221,
+      "probeRowsEqual": true
+    },
+    {
+      "delay": 32,
+      "positive": false,
+      "rows": 56,
+      "n": 32589,
+      "min": 0.4957984009496547,
+      "p01": 0.4978847113064396,
+      "median": 0.4999731697589729,
+      "p99": 0.5030059710734129,
+      "max": 0.508314343943802,
+      "within01": 32589,
+      "within05": 32589,
+      "meanAbsoluteDifference": 0.0006815081050854717,
+      "probeRowsEqual": true
+    }
+  ]
+}
