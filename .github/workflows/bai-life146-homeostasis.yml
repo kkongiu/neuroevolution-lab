@@ -1,0 +1,22 @@
+name: BioMatter LIFE146 Homeostasis
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life146_homeostasis.js
+      - .github/workflows/bai-life146-homeostasis.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node neuroevolution/bai_life146_homeostasis.js test
+      - run: node neuroevolution/bai_life146_homeostasis.js run output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life146-results
+          path: output/
+          if-no-files-found: error
