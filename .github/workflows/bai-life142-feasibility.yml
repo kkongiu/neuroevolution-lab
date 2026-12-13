@@ -1,0 +1,20 @@
+name: BioMatter LIFE142 Feasibility
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths: [neuroevolution/bai_life142_feasibility.js, .github/workflows/bai-life142-feasibility.yml]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: node neuroevolution/bai_life142_feasibility.js test
+      - run: node neuroevolution/bai_life142_feasibility.js run output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life142-feasibility-results
+          path: output/
+          if-no-files-found: error
