@@ -1,0 +1,27 @@
+name: BioMatter Life Viewer
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - viewer/**
+      - .github/workflows/biomatter-viewer.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node viewer/build-life148.js viewer-dist
+      - name: Browser smoke test
+        run: |
+          BROWSER=$(command -v google-chrome || command -v chromium)
+          "$BROWSER" --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=15000 --dump-dom "file://$PWD/viewer-dist/index.html#smoke" > /tmp/biomatter-viewer-dom.html
+          grep -q 'data-smoke="passed"' /tmp/biomatter-viewer-dom.html
+          echo "Browser UI smoke test passed"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: biomatter-life-viewer
+          path: viewer-dist/
+          if-no-files-found: error
