@@ -1,0 +1,38 @@
+name: BioMatter LIFE133 independent retention confirmation
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life133_confirmation.js
+      - .github/workflows/bai-life133-confirmation.yml
+permissions:
+  contents: read
+jobs:
+  confirmation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Pinned controller and paired-analysis tests
+        run: |
+          node neuroevolution/bai_life133_retention.js test
+          node neuroevolution/bai_life133_confirmation.js test
+      - name: Independent four-condition campaign
+        run: |
+          set -eu
+          mkdir results-life133-confirmation
+          for delay in 8 32; do
+            for signal in positive negative; do
+              node neuroevolution/bai_life133_confirmation.js run "$delay" "$signal" > "results-life133-confirmation/hidden-$delay-$signal.json"
+            done
+          done
+          node neuroevolution/bai_life133_confirmation.js combine results-life133-confirmation/hidden-*.json > results-life133-confirmation/summary.json
+          node -e 'const s=require("./results-life133-confirmation/summary.json"); console.log(JSON.stringify({trials:s.trials,decisions:s.decisions,passed:s.passed,gates:s.gates.map(({differences,...g})=>g)},null,2))'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life133-retention-confirmation
+          path: results-life133-confirmation/
+          if-no-files-found: error

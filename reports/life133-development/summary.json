@@ -1,0 +1,201 @@
+{
+  "stage": 133,
+  "phase": "development",
+  "promotion": "not_evaluated",
+  "trials": 224,
+  "decisions": 936936,
+  "cells": [
+    {
+      "delay": 32,
+      "positive": false,
+      "means": {
+        "adaptiveRetention": {
+          "fitness": 0.6909989583333316,
+          "survival": 0.8125,
+          "net": 0.020083854166663175,
+          "gross": 0.306796875
+        },
+        "fixedFast": {
+          "fitness": 0.6939299479166648,
+          "survival": 0.8125,
+          "net": 0.019591666666663024,
+          "gross": 0.30247395833333335
+        },
+        "fixedSlow": {
+          "fitness": 0.6560528645833316,
+          "survival": 0.75,
+          "net": 0.018902604166663183,
+          "gross": 0.2929947916666667
+        },
+        "uniformRetention": {
+          "fitness": 0.6909192708333315,
+          "survival": 0.8125,
+          "net": 0.02009374999999649,
+          "gross": 0.30645833333333333
+        },
+        "matchedImmediate": {
+          "fitness": 0.6300661458333315,
+          "survival": 0.6875,
+          "net": 0.01828333333332962,
+          "gross": 0.29161458333333334
+        },
+        "eventOnly": {
+          "fitness": 0.7014932291666653,
+          "survival": 0.8125,
+          "net": 0.02207499999999771,
+          "gross": 0.33807291666666667
+        },
+        "failure2": {
+          "fitness": 0.8231031249999978,
+          "survival": 1,
+          "net": 0.02313333333332881,
+          "gross": 0.3461458333333333
+        }
+      }
+    },
+    {
+      "delay": 32,
+      "positive": true,
+      "means": {
+        "adaptiveRetention": {
+          "fitness": 0.6224343749999982,
+          "survival": 0.6875,
+          "net": 0.015597916666662971,
+          "gross": 0.28653645833333335
+        },
+        "fixedFast": {
+          "fitness": 0.7446651041666646,
+          "survival": 0.875,
+          "net": 0.0215567708333294,
+          "gross": 0.3270833333333334
+        },
+        "fixedSlow": {
+          "fitness": 0.6163351562499982,
+          "survival": 0.6875,
+          "net": 0.01830833333332983,
+          "gross": 0.28575520833333334
+        },
+        "uniformRetention": {
+          "fitness": 0.6224343749999982,
+          "survival": 0.6875,
+          "net": 0.015597916666662971,
+          "gross": 0.28653645833333335
+        },
+        "matchedImmediate": {
+          "fitness": 0.6549359374999983,
+          "survival": 0.75,
+          "net": 0.01968958333332985,
+          "gross": 0.2978125
+        },
+        "eventOnly": {
+          "fitness": 0.7014932291666653,
+          "survival": 0.8125,
+          "net": 0.02207499999999771,
+          "gross": 0.33807291666666667
+        },
+        "failure2": {
+          "fitness": 0.8231031249999978,
+          "survival": 1,
+          "net": 0.02313333333332881,
+          "gross": 0.3461458333333333
+        }
+      }
+    },
+    {
+      "delay": 8,
+      "positive": false,
+      "means": {
+        "adaptiveRetention": {
+          "fitness": 0.5707416666666653,
+          "survival": 0.625,
+          "net": 0.01628802083333061,
+          "gross": 0.2709114583333333
+        },
+        "fixedFast": {
+          "fitness": 0.6958411458333313,
+          "survival": 0.8125,
+          "net": 0.020341145833329285,
+          "gross": 0.30130208333333336
+        },
+        "fixedSlow": {
+          "fitness": 0.645402604166665,
+          "survival": 0.75,
+          "net": 0.020648958333329647,
+          "gross": 0.2875520833333334
+        },
+        "uniformRetention": {
+          "fitness": 0.5707416666666653,
+          "survival": 0.625,
+          "net": 0.01628802083333061,
+          "gross": 0.2709114583333333
+        },
+        "matchedImmediate": {
+          "fitness": 0.6014893229166649,
+          "survival": 0.6875,
+          "net": 0.017145312499996623,
+          "gross": 0.27234375
+        },
+        "eventOnly": {
+          "fitness": 0.7056749999999986,
+          "survival": 0.8125,
+          "net": 0.02162343749999716,
+          "gross": 0.337265625
+        },
+        "failure2": {
+          "fitness": 0.7817018229166643,
+          "survival": 0.9375,
+          "net": 0.02242708333332896,
+          "gross": 0.3388802083333333
+        }
+      }
+    },
+    {
+      "delay": 8,
+      "positive": true,
+      "means": {
+        "adaptiveRetention": {
+          "fitness": 0.7437661458333317,
+          "survival": 0.875,
+          "net": 0.021659895833330278,
+          "gross": 0.35166666666666674
+        },
+        "fixedFast": {
+          "fitness": 0.7905677083333318,
+          "survival": 0.9375,
+          "net": 0.023687499999996788,
+          "gross": 0.36968750000000006
+        },
+        "fixedSlow": {
+          "fitness": 0.7124419270833318,
+          "survival": 0.8125,
+          "net": 0.02058697916666354,
+          "gross": 0.34640625
+        },
+        "uniformRetention": {
+          "fitness": 0.7435937499999984,
+          "survival": 0.875,
+          "net": 0.021445312499996955,
+          "gross": 0.3514062500000001
+        },
+        "matchedImmediate": {
+          "fitness": 0.7017911458333319,
+          "survival": 0.8125,
+          "net": 0.020392187499997036,
+          "gross": 0.3366145833333333
+        },
+        "eventOnly": {
+          "fitness": 0.7056749999999986,
+          "survival": 0.8125,
+          "net": 0.02162343749999716,
+          "gross": 0.337265625
+        },
+        "failure2": {
+          "fitness": 0.7817018229166643,
+          "survival": 0.9375,
+          "net": 0.02242708333332896,
+          "gross": 0.3388802083333333
+        }
+      }
+    }
+  ]
+}
