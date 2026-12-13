@@ -1,0 +1,6 @@
+# LIFE134-B: partial feedback, 2026-12-13
+320 unique runs / 1,310,720 decisions, 32 paired seeds 149000–149031. GitHub Actions run 49070029483, job 150941200370, commit daa21d2acea7f900b47754e4ab2c5b6395bb663f. Original archive SHA-256 verified; regenerate summary from raw JSON with the pinned executable; all six paired intervals also recalculated independently. The summary and raw world rows are archived.
+ 
+All six preregistered gates passed. Adaptive reward rate 70.44%, comparison 59.12% uniform, 59.26% fixed short, 59.24% fixed long. Paired gains +11.32 points [11.04,11.59], +11.18 [10.82,11.54], +11.21 [10.80,11.61], respectively. Null vs uniform −0.059 points [−0.201,+0.084] within the preregistered band. Correct confident arbitration was 93.81% of eligible disagreements after tick 32 of a regime, not all decisions. Privileged oracle averaged 78.32%. The chooser sees a sample only from its chosen action; no reconstruction of unchosen rewards.
+ 
+This is a positive control for selecting a useful lag from partial immediate feedback, not delayed credit, survival, energetic efficiency, or continuous ecological benefit. No promotion. LIFE135 isolates transition to action-dependent stock and finite energy with a stronger reactive comparator.

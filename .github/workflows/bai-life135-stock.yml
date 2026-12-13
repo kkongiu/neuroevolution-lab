@@ -1,0 +1,20 @@
+name: BioMatter LIFE135 Stock Bridge
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths: [neuroevolution/bai_life135_stock_bridge.js, .github/workflows/bai-life135-stock.yml]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: node neuroevolution/bai_life135_stock_bridge.js test
+      - run: node neuroevolution/bai_life135_stock_bridge.js run output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life135-stock-results
+          path: output/
+          if-no-files-found: error
