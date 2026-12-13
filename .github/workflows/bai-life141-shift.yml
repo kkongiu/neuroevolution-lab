@@ -1,0 +1,20 @@
+name: BioMatter LIFE141 Shift
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths: [neuroevolution/bai_life141_shift.js, .github/workflows/bai-life141-shift.yml]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: node neuroevolution/bai_life141_shift.js test
+      - run: node neuroevolution/bai_life141_shift.js run output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life141-shift-results
+          path: output/
+          if-no-files-found: error
