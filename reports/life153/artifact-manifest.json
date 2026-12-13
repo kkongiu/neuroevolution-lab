@@ -1,0 +1,10 @@
+{
+  "run": 49170378073,
+  "job": 151259546145,
+  "validation": 49170378002,
+  "artifact": 16699631704,
+  "bytes": 179428,
+  "sha256": "2c7e9968d147e9b740b68378eee4b1e09d433e94d87c775e8b54be927f1036a6",
+  "git_blob": "6ab2fb541c6be5e79d60b261fe71d9ca6d2763fb",
+  "source_commit": "506d0aab83650d1a6bc3808c69a3e53fae7ca157"
+}

@@ -1,0 +1,277 @@
+{
+  "steps": 8813328,
+  "scheduled": 9437184,
+  "trials": 3072,
+  "gates": [
+    {
+      "name": "null absolute survival",
+      "mean": 0.59375,
+      "lo": 0.5,
+      "pass": true
+    },
+    {
+      "name": "null experience/fixed .95 survival",
+      "mean": 0.171875,
+      "ci": [
+        0.020587398467554863,
+        0.32316260153244514
+      ],
+      "lo": 0,
+      "pass": true
+    },
+    {
+      "name": "null experience/clock survival",
+      "mean": 0,
+      "ci": [
+        -0.1335197437895103,
+        0.1335197437895103
+      ],
+      "lo": 0,
+      "pass": false
+    },
+    {
+      "name": "null experience/rate energy",
+      "mean": 0.0042104085286458325,
+      "ci": [
+        0.0019240074329909085,
+        0.006496809624300756
+      ],
+      "lo": 0,
+      "pass": true
+    },
+    {
+      "name": "switch experience/fixed .5 survival NI",
+      "mean": 0.046875,
+      "ci": [
+        -0.006341314680005476,
+        0.10009131468000548
+      ],
+      "lo": -0.05,
+      "pass": true
+    },
+    {
+      "name": "switch experience/fixed .5 energy NI",
+      "mean": -0.0024106343587239573,
+      "ci": [
+        -0.004980419891355878,
+        0.00015915117390796372
+      ],
+      "lo": -0.005,
+      "pass": true
+    },
+    {
+      "name": "null experience/fixed .5 energy NI",
+      "mean": 0.0024655659993489585,
+      "ci": [
+        0.0006265772825711088,
+        0.004304554716126808
+      ],
+      "lo": -0.005,
+      "pass": true
+    }
+  ],
+  "stats": {
+    "stable": {
+      "localFixed": {
+        "survivors": 64,
+        "energy": 0.09799728393554688
+      },
+      "residualZero": {
+        "survivors": 64,
+        "energy": 0.11236572265625
+      },
+      "residualZeroForecast": {
+        "survivors": 64,
+        "energy": 0.12252451578776041,
+        "mean_weight": 0.5,
+        "weight_range": [
+          0.5,
+          0.5
+        ]
+      },
+      "residualZeroRate": {
+        "survivors": 64,
+        "energy": 0.11194636027018229,
+        "mean_weight": 0.5,
+        "weight_range": [
+          0.5,
+          0.5
+        ]
+      },
+      "trustSkill": {
+        "survivors": 64,
+        "energy": 0.11929423014322917,
+        "mean_weight": 0.570280504626156,
+        "weight_range": [
+          0.32026666581918417,
+          0.8843259448513825
+        ]
+      },
+      "trustExperience": {
+        "survivors": 64,
+        "energy": 0.11826527913411458,
+        "mean_weight": 0.9663293215622483,
+        "weight_range": [
+          0,
+          0.9937316356513223
+        ]
+      },
+      "fixedHigh": {
+        "survivors": 64,
+        "energy": 0.11711196899414063,
+        "mean_weight": 0.9499999999999682,
+        "weight_range": [
+          0.95,
+          0.95
+        ]
+      },
+      "timeRamp": {
+        "survivors": 64,
+        "energy": 0.12054672241210937,
+        "mean_weight": 0.9190794255631651,
+        "weight_range": [
+          0.015384615384615385,
+          0.9795918367346939
+        ]
+      }
+    },
+    "switch": {
+      "localFixed": {
+        "survivors": 62,
+        "energy": 0.036295318603515626
+      },
+      "residualZero": {
+        "survivors": 61,
+        "energy": 0.04632110595703125
+      },
+      "residualZeroForecast": {
+        "survivors": 61,
+        "energy": 0.05216903686523437,
+        "mean_weight": 0.5,
+        "weight_range": [
+          0.5,
+          0.5
+        ]
+      },
+      "residualZeroRate": {
+        "survivors": 61,
+        "energy": 0.04720942179361979,
+        "mean_weight": 0.5,
+        "weight_range": [
+          0.5,
+          0.5
+        ]
+      },
+      "trustSkill": {
+        "survivors": 64,
+        "energy": 0.050004069010416666,
+        "mean_weight": 0.5581466923875753,
+        "weight_range": [
+          0.27356868231128967,
+          0.8843259448513825
+        ]
+      },
+      "trustExperience": {
+        "survivors": 64,
+        "energy": 0.04975840250651042,
+        "mean_weight": 0.9663181118379284,
+        "weight_range": [
+          0,
+          0.9937670432411375
+        ]
+      },
+      "fixedHigh": {
+        "survivors": 62,
+        "energy": 0.05043436686197916,
+        "mean_weight": 0.9499999999999688,
+        "weight_range": [
+          0.95,
+          0.95
+        ]
+      },
+      "timeRamp": {
+        "survivors": 64,
+        "energy": 0.05121917724609375,
+        "mean_weight": 0.9190794255631651,
+        "weight_range": [
+          0.015384615384615385,
+          0.9795918367346939
+        ]
+      }
+    },
+    "null": {
+      "localFixed": {
+        "survivors": 0,
+        "energy": -0.008873240152994791
+      },
+      "residualZero": {
+        "survivors": 11,
+        "energy": -0.0068242390950520836
+      },
+      "residualZeroForecast": {
+        "survivors": 25,
+        "energy": -0.0026308695475260415,
+        "mean_weight": 0.5,
+        "weight_range": [
+          0.5,
+          0.5
+        ]
+      },
+      "residualZeroRate": {
+        "survivors": 19,
+        "energy": -0.0043757120768229164,
+        "mean_weight": 0.5,
+        "weight_range": [
+          0.5,
+          0.5
+        ]
+      },
+      "trustSkill": {
+        "survivors": 19,
+        "energy": -0.004210917154947917,
+        "mean_weight": 0.5517004770149704,
+        "weight_range": [
+          0.35546139616907035,
+          0.8340603640015692
+        ]
+      },
+      "trustExperience": {
+        "survivors": 38,
+        "energy": -0.0001653035481770835,
+        "mean_weight": 0.9586951150769811,
+        "weight_range": [
+          0,
+          0.993705743509048
+        ]
+      },
+      "fixedHigh": {
+        "survivors": 27,
+        "energy": -0.002771759033203125,
+        "mean_weight": 0.9499999999999835,
+        "weight_range": [
+          0.95,
+          0.95
+        ]
+      },
+      "timeRamp": {
+        "survivors": 38,
+        "energy": -0.0009358723958333334,
+        "mean_weight": 0.9063484019167878,
+        "weight_range": [
+          0.015384615384615385,
+          0.9795918367346939
+        ]
+      }
+    }
+  },
+  "exploratory": {
+    "null_clock_survival_disagree": 18,
+    "null_clock_energy": [
+      0.0007705688476562499,
+      [
+        -0.0014316639631573556,
+        0.0029728016584698556
+      ]
+    ]
+  }
+}
