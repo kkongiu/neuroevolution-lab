@@ -1,0 +1,26 @@
+name: BioMatter LIFE160 Learned Belief
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life160_learned_belief.js
+      - .github/workflows/bai-life160-learned-belief.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node neuroevolution/bai_life160_learned_belief.js test
+      - run: node neuroevolution/bai_life160_learned_belief.js run life160-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life160-learned-belief
+          path: life160-output
+          if-no-files-found: error
