@@ -66,7 +66,7 @@ function summary(rows){
   cells[profile+"/"+cost]={arms,contrasts:{memoryVsReactive:contrast("memoryH10","reactiveH10"),memoryVsOne:contrast("memoryH10","memoryH1"),memoryVsQ:contrast("memoryH10","memoryQ"),memoryVsFull:contrast("memoryH10","fullH10"),memoryVsThree:contrast("memoryH10","memoryH3"),memoryQVsReactiveQ:contrast("memoryQ","reactiveQ")}};
  }
  const c=cells["long/45"],gates={exactViable:c.arms.exactH10.survivors/64>=.95,memoryViable:c.arms.memoryH10.survivors/64>=.95,memoryVsReactive:c.contrasts.memoryVsReactive.lo>0,memoryVsOne:c.contrasts.memoryVsOne.lo>0,memoryVsQ:c.contrasts.memoryVsQ.lo>0,memoryVsFull:c.contrasts.memoryVsFull.lo>-.05};
- return {stage:162,worlds:rows.length,horizon:N,steps:rows.reduce((s,r)=>s+Object.values(r.arms).reduce((a,v)=>a+v.steps,0),gates,passed:Object.values(gates).every(Boolean),promotion:false,cells};
+ return {stage:162,worlds:rows.length,horizon:N,steps:rows.reduce((s,r)=>s+Object.values(r.arms).reduce((a,v)=>a+v.steps,0),0),gates,passed:Object.values(gates).every(Boolean),promotion:false,cells};
 }
 if(process.argv[2]==="test"){
  for(const profile of Object.keys(profiles))for(const cost of costs){
@@ -80,6 +80,10 @@ if(process.argv[2]==="test"){
   const P=empirical(2,1);P.refresh();A.equal(P.choose(0,.1),0);P.observe(0,2,1,100);P.refresh();A.equal(P.choose(0,.1),2);P.observe(0,2,0,-300);P.refresh();A.equal(P.choose(0,.1),0);A.equal(P.report().transitions,2);
   for(const seed of [178900,178901]){const T=tape(seed,256);A.deepEqual(T,tape(seed,256));for(const mode of modes){const {cpuWallMs,...a}=simulate(seed,profile,cost,mode,T),{cpuWallMs:ms,...b}=simulate(seed,profile,cost,mode,T);A.deepEqual(a,b);}}
  }
+ // Test the output aggregator without running the confirmatory tapes.
+ const fake={live:1,net:1,life:2,moves:0,investments:0,harvests:0,uniqueEdges:0,transitions:0,qUpdates:0,explores:0,backups:0,unknownDecisions:0,cpuWallMs:0,steps:2};
+ const fixture=Array.from({length:64},(_,i)=>178900+i).flatMap(seed=>Object.keys(profiles).flatMap(profile=>costs.map(cost=>({seed,profile,cost,arms:Object.fromEntries(modes.map(k=>[k,fake]))}))));
+ A.equal(summary(fixture).steps,256*8*2);
  console.log("LIFE162 pass: hidden observation boundary, unknown clocks, deterministic memory propagation, full encoding, empirical transition fixture and deterministic ledger");
 }else if(process.argv[2]==="run"&&process.argv[3]){
  const out=process.argv[3],rows=seeds.flatMap(world);fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,"worlds.json"),JSON.stringify(rows));const report=JSON.stringify(summary(rows));fs.writeFileSync(path.join(out,"summary.json"),report);console.log(report);
