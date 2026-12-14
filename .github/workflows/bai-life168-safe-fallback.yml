@@ -1,0 +1,25 @@
+name: BioMatter LIFE168 Safe Fallback
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life168_safe_fallback.js
+      - .github/workflows/bai-life168-safe-fallback.yml
+permissions:
+  contents: read
+jobs:
+  adaptation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node neuroevolution/bai_life168_safe_fallback.js test
+      - run: node neuroevolution/bai_life168_safe_fallback.js run life168-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life168-safe-fallback
+          path: life168-output
+          if-no-files-found: error
