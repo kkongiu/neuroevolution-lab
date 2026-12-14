@@ -1,0 +1,40 @@
+{
+  "worlds": 384,
+  "causal_ledgers": 768,
+  "matched_seed_profile_hashes": 128,
+  "cells": 6,
+  "intervals": 12,
+  "gates": [
+    true,
+    true,
+    true
+  ],
+  "primary": {
+    "visible": {
+      "survivors": 64,
+      "meanLife": 3072
+    },
+    "hidden": {
+      "survivors": 0,
+      "meanLife": 129.046875
+    },
+    "timeRamp": {
+      "survivors": 0,
+      "meanLife": 261.234375
+    },
+    "oracle": {
+      "survivors": 64,
+      "meanLife": 3072
+    },
+    "survivalDiff": {
+      "mean": 1,
+      "lo": 1,
+      "hi": 1
+    },
+    "lifetimeFractionDiff": {
+      "mean": 0.9579925537109373,
+      "lo": 0.9560566844876525,
+      "hi": 0.9599284229342221
+    }
+  }
+}
