@@ -1,0 +1,166 @@
+{
+  "worlds": 256,
+  "ledgers": 2048,
+  "steps": 6291456,
+  "paired_intervals": 24,
+  "gates": {
+    "exactViable": true,
+    "historyViable": true,
+    "historyVsReactive": true,
+    "historyVsOne": true,
+    "historyVsQ": true,
+    "historyVsStructural": false
+  },
+  "primary": {
+    "arms": {
+      "historyQ": {
+        "survivors": 64,
+        "meanNet": 0.13193283081054688,
+        "life": 3072,
+        "moves": 1416.640625,
+        "investments": 129.234375,
+        "harvests": 129.765625,
+        "uniqueEdges": 440.703125,
+        "transitions": 0,
+        "qUpdates": 3072,
+        "explores": 306.171875,
+        "backups": 0,
+        "cpuWallMs": 3.355376078125,
+        "representations": 285.75
+      },
+      "historyH1": {
+        "survivors": 64,
+        "meanNet": 0.09302520751953125,
+        "life": 3072,
+        "moves": 1792.203125,
+        "investments": 111.90625,
+        "harvests": 112.484375,
+        "uniqueEdges": 407.375,
+        "transitions": 407.375,
+        "qUpdates": 0,
+        "explores": 306.171875,
+        "backups": 63988.40625,
+        "cpuWallMs": 9.599391890625,
+        "representations": 266.796875
+      },
+      "historyH3": {
+        "survivors": 64,
+        "meanNet": 0.14849777221679689,
+        "life": 3072,
+        "moves": 986.5625,
+        "investments": 121.5625,
+        "harvests": 122.03125,
+        "uniqueEdges": 516.5625,
+        "transitions": 516.5625,
+        "qUpdates": 0,
+        "explores": 306.171875,
+        "backups": 237420.984375,
+        "cpuWallMs": 30.44163121875,
+        "representations": 330.46875
+      },
+      "historyH10": {
+        "survivors": 64,
+        "meanNet": 0.2648302714029948,
+        "life": 3072,
+        "moves": 1848.40625,
+        "investments": 368.53125,
+        "harvests": 368.484375,
+        "uniqueEdges": 329.0625,
+        "transitions": 329.0625,
+        "qUpdates": 0,
+        "explores": 306.171875,
+        "backups": 529160.625,
+        "cpuWallMs": 56.310373953125,
+        "representations": 239.984375
+      },
+      "reactiveH10": {
+        "survivors": 64,
+        "meanNet": 0.11691487630208333,
+        "life": 3072,
+        "moves": 1856.125,
+        "investments": 302.921875,
+        "harvests": 303,
+        "uniqueEdges": 30.28125,
+        "transitions": 48.4375,
+        "qUpdates": 0,
+        "explores": 306.171875,
+        "backups": 276480,
+        "cpuWallMs": 2.6756805468750002
+      },
+      "memoryH10": {
+        "survivors": 64,
+        "meanNet": 0.31698150634765626,
+        "life": 3072,
+        "moves": 1486,
+        "investments": 349.53125,
+        "harvests": 349.578125,
+        "uniqueEdges": 73.96875,
+        "transitions": 73.96875,
+        "qUpdates": 0,
+        "explores": 306.171875,
+        "backups": 276480,
+        "cpuWallMs": 2.996779859375
+      },
+      "fullH10": {
+        "survivors": 64,
+        "meanNet": 0.3229456583658854,
+        "life": 3072,
+        "moves": 1512.125,
+        "investments": 357.421875,
+        "harvests": 357.484375,
+        "uniqueEdges": 71.9375,
+        "transitions": 71.9375,
+        "qUpdates": 0,
+        "explores": 306.171875,
+        "backups": 276480,
+        "cpuWallMs": 3.003390828125
+      },
+      "exactH10": {
+        "survivors": 64,
+        "meanNet": 0.4660547892252604,
+        "life": 3072,
+        "moves": 1417.015625,
+        "investments": 404.546875,
+        "harvests": 404.5625,
+        "uniqueEdges": 11.03125,
+        "transitions": 0,
+        "qUpdates": 0,
+        "explores": 0,
+        "backups": 10200.421875,
+        "cpuWallMs": 1.4711933125
+      }
+    },
+    "contrasts": {
+      "historyVsReactive": {
+        "mean": 0.14791539510091145,
+        "lo": 0.13841273557136496,
+        "hi": 0.15741805463045794
+      },
+      "historyVsOne": {
+        "mean": 0.17180506388346353,
+        "lo": 0.1627932809066525,
+        "hi": 0.18081684686027458
+      },
+      "historyVsQ": {
+        "mean": 0.13289744059244793,
+        "lo": 0.12175628976033051,
+        "hi": 0.14403859142456535
+      },
+      "historyVsStructural": {
+        "mean": -0.05215123494466146,
+        "lo": -0.0703577234475478,
+        "hi": -0.033944746441775114
+      },
+      "historyVsThree": {
+        "mean": 0.11633249918619791,
+        "lo": 0.10730290398668015,
+        "hi": 0.12536209438571566
+      },
+      "historyVsFull": {
+        "mean": -0.058115386962890626,
+        "lo": -0.07398310021041778,
+        "hi": -0.042247673715363476
+      }
+    }
+  }
+}
