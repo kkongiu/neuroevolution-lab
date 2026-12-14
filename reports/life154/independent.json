@@ -1,0 +1,651 @@
+{
+  "steps": 10253329,
+  "scheduled": 12582912,
+  "trials": 4096,
+  "gates": [
+    {
+      "name": "null45 absolute survival",
+      "mean": 0.625,
+      "lo": 0.5,
+      "pass": true
+    },
+    {
+      "name": "null45 clock age vs pooled clock energy",
+      "mean": 0.004742431640625,
+      "ci": [
+        0.0026980941157791296,
+        0.006786769165470871
+      ],
+      "lo": 0,
+      "pass": true
+    },
+    {
+      "name": "null45 clock age vs frozen clock energy",
+      "mean": 0.007481892903645834,
+      "ci": [
+        0.004950753624493839,
+        0.010013032182797829
+      ],
+      "lo": 0,
+      "pass": true
+    },
+    {
+      "name": "burst45 clock age vs pooled clock energy",
+      "mean": 5.3405761718749675e-06,
+      "ci": [
+        -1.90430597122716e-05,
+        2.9724212056021535e-05
+      ],
+      "lo": 0,
+      "pass": false
+    },
+    {
+      "name": "burst45 clock age vs pooled clock survival NI",
+      "mean": 0,
+      "ci": [
+        0,
+        0
+      ],
+      "lo": -0.05,
+      "pass": true
+    },
+    {
+      "name": "switch45 clock age vs fixed .5 survival NI",
+      "mean": -0.015625,
+      "ci": [
+        -0.04684907097688658,
+        0.015599070976886578
+      ],
+      "lo": -0.05,
+      "pass": true
+    },
+    {
+      "name": "switch45 clock age vs fixed .5 energy NI",
+      "mean": -0.0016426086425781247,
+      "ci": [
+        -0.004365031854598694,
+        0.0010798145694424451
+      ],
+      "lo": -0.005,
+      "pass": true
+    }
+  ],
+  "stats": {
+    "stable/15": {
+      "localFixed": {
+        "survivors": 64,
+        "energy": 0.24963887532552084,
+        "mean_ticks": 3072
+      },
+      "residualZero": {
+        "survivors": 64,
+        "energy": 0.30504964192708334,
+        "mean_ticks": 3072
+      },
+      "residualZeroForecast": {
+        "survivors": 64,
+        "energy": 0.3038263956705729,
+        "mean_ticks": 3072,
+        "mean_weight": 0.5,
+        "weight_range": [
+          0.5,
+          0.5
+        ]
+      },
+      "residualZeroRate": {
+        "survivors": 64,
+        "energy": 0.3066930135091146,
+        "mean_ticks": 3072,
+        "mean_weight": 0.5,
+        "weight_range": [
+          0.5,
+          0.5
+        ]
+      },
+      "trustExperience": {
+        "survivors": 64,
+        "energy": 0.29585444132486977,
+        "mean_ticks": 3072,
+        "mean_weight": 0.9674273731245079,
+        "weight_range": [
+          0,
+          0.993908242908814
+        ]
+      },
+      "timeRamp": {
+        "survivors": 64,
+        "energy": 0.29494908650716145,
+        "mean_ticks": 3072,
+        "mean_weight": 0.9190794255631651,
+        "weight_range": [
+          0.015384615384615385,
+          0.9795918367346939
+        ]
+      },
+      "clockPooled": {
+        "survivors": 64,
+        "energy": 0.30509694417317706,
+        "mean_ticks": 3072,
+        "mean_weight": 0.9190794255631651,
+        "weight_range": [
+          0.015384615384615385,
+          0.9795918367346939
+        ]
+      },
+      "clockFrozen": {
+        "survivors": 64,
+        "energy": 0.295404307047526,
+        "mean_ticks": 3072,
+        "mean_weight": 0.9190794255631651,
+        "weight_range": [
+          0.015384615384615385,
+          0.9795918367346939
+        ]
+      }
+    },
+    "stable/45": {
+      "localFixed": {
+        "survivors": 64,
+        "energy": 0.09519627888997396,
+        "mean_ticks": 3072
+      },
+      "residualZero": {
+        "survivors": 64,
+        "energy": 0.10997034708658854,
+        "mean_ticks": 3072
+      },
+      "residualZeroForecast": {
+        "survivors": 64,
+        "energy": 0.1198516845703125,
+        "mean_ticks": 3072,
+        "mean_weight": 0.5,
+        "weight_range": [
+          0.5,
+          0.5
+        ]
+      },
+      "residualZeroRate": {
+        "survivors": 64,
+        "energy": 0.10816268920898438,
+        "mean_ticks": 3072,
+        "mean_weight": 0.5,
+        "weight_range": [
+          0.5,
+          0.5
+        ]
+      },
+      "trustExperience": {
+        "survivors": 63,
+        "energy": 0.11505889892578125,
+        "mean_ticks": 3032.859375,
+        "mean_weight": 0.9659975894371144,
+        "weight_range": [
+          0,
+          0.9937463357435997
+        ]
+      },
+      "timeRamp": {
+        "survivors": 64,
+        "energy": 0.11838328043619792,
+        "mean_ticks": 3072,
+        "mean_weight": 0.9190794255631651,
+        "weight_range": [
+          0.015384615384615385,
+          0.9795918367346939
+        ]
+      },
+      "clockPooled": {
+        "survivors": 64,
+        "energy": 0.10449803670247396,
+        "mean_ticks": 3072,
+        "mean_weight": 0.9190794255631651,
+        "weight_range": [
+          0.015384615384615385,
+          0.9795918367346939
+        ]
+      },
+      "clockFrozen": {
+        "survivors": 64,
+        "energy": 0.10806681315104166,
+        "mean_ticks": 3072,
+        "mean_weight": 0.9190794255631651,
+        "weight_range": [
+          0.015384615384615385,
+          0.9795918367346939
+        ]
+      }
+    },
+    "switch/15": {
+      "localFixed": {
+        "survivors": 64,
+        "energy": 0.17185287475585936,
+        "mean_ticks": 3072
+      },
+      "residualZero": {
+        "survivors": 64,
+        "energy": 0.24003372192382813,
+        "mean_ticks": 3072
+      },
+      "residualZeroForecast": {
+        "survivors": 64,
+        "energy": 0.241217041015625,
+        "mean_ticks": 3072,
+        "mean_weight": 0.5,
+        "weight_range": [
+          0.5,
+          0.5
+        ]
+      },
+      "residualZeroRate": {
+        "survivors": 64,
+        "energy": 0.23908971150716146,
+        "mean_ticks": 3072,
+        "mean_weight": 0.5,
+        "weight_range": [
+          0.5,
+          0.5
+        ]
+      },
+      "trustExperience": {
+        "survivors": 64,
+        "energy": 0.2401763916015625,
+        "mean_ticks": 3072,
+        "mean_weight": 0.9674695723071824,
+        "weight_range": [
+          0,
+          0.9939359484555619
+        ]
+      },
+      "timeRamp": {
+        "survivors": 64,
+        "energy": 0.2387273152669271,
+        "mean_ticks": 3072,
+        "mean_weight": 0.9190794255631651,
+        "weight_range": [
+          0.015384615384615385,
+          0.9795918367346939
+        ]
+      },
+      "clockPooled": {
+        "survivors": 64,
+        "energy": 0.2387585957845052,
+        "mean_ticks": 3072,
+        "mean_weight": 0.9190794255631651,
+        "weight_range": [
+          0.015384615384615385,
+          0.9795918367346939
+        ]
+      },
+      "clockFrozen": {
+        "survivors": 64,
+        "energy": 0.2293469746907552,
+        "mean_ticks": 3072,
+        "mean_weight": 0.9190794255631651,
+        "weight_range": [
+          0.015384615384615385,
+          0.9795918367346939
+        ]
+      }
+    },
+    "switch/45": {
+      "localFixed": {
+        "survivors": 63,
+        "energy": 0.03662261962890625,
+        "mean_ticks": 3056.203125
+      },
+      "residualZero": {
+        "survivors": 62,
+        "energy": 0.048559315999348956,
+        "mean_ticks": 3040.078125
+      },
+      "residualZeroForecast": {
+        "survivors": 64,
+        "energy": 0.05347569783528646,
+        "mean_ticks": 3072,
+        "mean_weight": 0.5,
+        "weight_range": [
+          0.5,
+          0.5
+        ]
+      },
+      "residualZeroRate": {
+        "survivors": 63,
+        "energy": 0.05135701497395833,
+        "mean_ticks": 3071.71875,
+        "mean_weight": 0.5,
+        "weight_range": [
+          0.5,
+          0.5
+        ]
+      },
+      "trustExperience": {
+        "survivors": 62,
+        "energy": 0.05090306599934896,
+        "mean_ticks": 3016.15625,
+        "mean_weight": 0.9658343440460659,
+        "weight_range": [
+          0,
+          0.9937803692905733
+        ]
+      },
+      "timeRamp": {
+        "survivors": 63,
+        "energy": 0.051833089192708334,
+        "mean_ticks": 3055.046875,
+        "mean_weight": 0.9187693418353958,
+        "weight_range": [
+          0.015384615384615385,
+          0.9795918367346939
+        ]
+      },
+      "clockPooled": {
+        "survivors": 64,
+        "energy": 0.04775288899739583,
+        "mean_ticks": 3072,
+        "mean_weight": 0.9190794255631651,
+        "weight_range": [
+          0.015384615384615385,
+          0.9795918367346939
+        ]
+      },
+      "clockFrozen": {
+        "survivors": 64,
+        "energy": 0.04792149861653646,
+        "mean_ticks": 3072,
+        "mean_weight": 0.9190794255631651,
+        "weight_range": [
+          0.015384615384615385,
+          0.9795918367346939
+        ]
+      }
+    },
+    "null/15": {
+      "localFixed": {
+        "survivors": 64,
+        "energy": 0.09536259969075521,
+        "mean_ticks": 3072
+      },
+      "residualZero": {
+        "survivors": 64,
+        "energy": 0.18170115152994792,
+        "mean_ticks": 3072
+      },
+      "residualZeroForecast": {
+        "survivors": 64,
+        "energy": 0.19356155395507812,
+        "mean_ticks": 3072,
+        "mean_weight": 0.5,
+        "weight_range": [
+          0.5,
+          0.5
+        ]
+      },
+      "residualZeroRate": {
+        "survivors": 64,
+        "energy": 0.18427734375,
+        "mean_ticks": 3072,
+        "mean_weight": 0.5,
+        "weight_range": [
+          0.5,
+          0.5
+        ]
+      },
+      "trustExperience": {
+        "survivors": 64,
+        "energy": 0.19552536010742189,
+        "mean_ticks": 3072,
+        "mean_weight": 0.9670928114657892,
+        "weight_range": [
+          0,
+          0.9939474181955741
+        ]
+      },
+      "timeRamp": {
+        "survivors": 64,
+        "energy": 0.19505360921223958,
+        "mean_ticks": 3072,
+        "mean_weight": 0.9190794255631651,
+        "weight_range": [
+          0.015384615384615385,
+          0.9795918367346939
+        ]
+      },
+      "clockPooled": {
+        "survivors": 64,
+        "energy": 0.18185323079427085,
+        "mean_ticks": 3072,
+        "mean_weight": 0.9190794255631651,
+        "weight_range": [
+          0.015384615384615385,
+          0.9795918367346939
+        ]
+      },
+      "clockFrozen": {
+        "survivors": 64,
+        "energy": 0.17612686157226562,
+        "mean_ticks": 3072,
+        "mean_weight": 0.9190794255631651,
+        "weight_range": [
+          0.015384615384615385,
+          0.9795918367346939
+        ]
+      }
+    },
+    "null/45": {
+      "localFixed": {
+        "survivors": 3,
+        "energy": -0.00858306884765625,
+        "mean_ticks": 1297.4375
+      },
+      "residualZero": {
+        "survivors": 16,
+        "energy": -0.00457763671875,
+        "mean_ticks": 1504.953125
+      },
+      "residualZeroForecast": {
+        "survivors": 30,
+        "energy": -0.00036773681640625013,
+        "mean_ticks": 2382.03125,
+        "mean_weight": 0.5,
+        "weight_range": [
+          0.5,
+          0.5
+        ]
+      },
+      "residualZeroRate": {
+        "survivors": 26,
+        "energy": -0.0019368489583333334,
+        "mean_ticks": 1817.40625,
+        "mean_weight": 0.5,
+        "weight_range": [
+          0.5,
+          0.5
+        ]
+      },
+      "trustExperience": {
+        "survivors": 38,
+        "energy": 0.0027575174967447917,
+        "mean_ticks": 2399.453125,
+        "mean_weight": 0.9593049350852361,
+        "weight_range": [
+          0,
+          0.9937082186394023
+        ]
+      },
+      "timeRamp": {
+        "survivors": 40,
+        "energy": 0.00212249755859375,
+        "mean_ticks": 2431.796875,
+        "mean_weight": 0.9089268924456056,
+        "weight_range": [
+          0.015384615384615385,
+          0.9795918367346939
+        ]
+      },
+      "clockPooled": {
+        "survivors": 26,
+        "energy": -0.00261993408203125,
+        "mean_ticks": 1963.453125,
+        "mean_weight": 0.8950939515577627,
+        "weight_range": [
+          0.015384615384615385,
+          0.9795918367346939
+        ]
+      },
+      "clockFrozen": {
+        "survivors": 14,
+        "energy": -0.0053593953450520836,
+        "mean_ticks": 1354.390625,
+        "mean_weight": 0.8701841515240472,
+        "weight_range": [
+          0.015384615384615385,
+          0.9795918367346939
+        ]
+      }
+    },
+    "burst/15": {
+      "localFixed": {
+        "survivors": 54,
+        "energy": 0.006760152180989583,
+        "mean_ticks": 2810.546875
+      },
+      "residualZero": {
+        "survivors": 25,
+        "energy": 0.014772288004557292,
+        "mean_ticks": 1632.265625
+      },
+      "residualZeroForecast": {
+        "survivors": 60,
+        "energy": 0.044504038492838544,
+        "mean_ticks": 2953.890625,
+        "mean_weight": 0.5,
+        "weight_range": [
+          0.5,
+          0.5
+        ]
+      },
+      "residualZeroRate": {
+        "survivors": 58,
+        "energy": 0.033179982503255205,
+        "mean_ticks": 2883.65625,
+        "mean_weight": 0.5,
+        "weight_range": [
+          0.5,
+          0.5
+        ]
+      },
+      "trustExperience": {
+        "survivors": 63,
+        "energy": 0.05956904093424479,
+        "mean_ticks": 3039.875,
+        "mean_weight": 0.9647286879670491,
+        "weight_range": [
+          0,
+          0.9938080495356038
+        ]
+      },
+      "timeRamp": {
+        "survivors": 63,
+        "energy": 0.05699030558268229,
+        "mean_ticks": 3040.296875,
+        "mean_weight": 0.9185780163675383,
+        "weight_range": [
+          0.015384615384615385,
+          0.9795918367346939
+        ]
+      },
+      "clockPooled": {
+        "survivors": 50,
+        "energy": 0.010371653238932292,
+        "mean_ticks": 2571.421875,
+        "mean_weight": 0.9110148870807471,
+        "weight_range": [
+          0.015384615384615385,
+          0.9795918367346939
+        ]
+      },
+      "clockFrozen": {
+        "survivors": 8,
+        "energy": -0.0058624267578125,
+        "mean_ticks": 1381.3125,
+        "mean_weight": 0.8640660452112835,
+        "weight_range": [
+          0.015384615384615385,
+          0.9795918367346939
+        ]
+      }
+    },
+    "burst/45": {
+      "localFixed": {
+        "survivors": 0,
+        "energy": -0.00886815388997396,
+        "mean_ticks": 315.390625
+      },
+      "residualZero": {
+        "survivors": 0,
+        "energy": -0.008886464436848958,
+        "mean_ticks": 176.484375
+      },
+      "residualZeroForecast": {
+        "survivors": 0,
+        "energy": -0.00887603759765625,
+        "mean_ticks": 264.4375,
+        "mean_weight": 0.5,
+        "weight_range": [
+          0.5,
+          0.5
+        ]
+      },
+      "residualZeroRate": {
+        "survivors": 0,
+        "energy": -0.00887603759765625,
+        "mean_ticks": 278.765625,
+        "mean_weight": 0.5,
+        "weight_range": [
+          0.5,
+          0.5
+        ]
+      },
+      "trustExperience": {
+        "survivors": 0,
+        "energy": -0.008877309163411458,
+        "mean_ticks": 263.4375,
+        "mean_weight": 0.7783165011865233,
+        "weight_range": [
+          0,
+          0.961768219832736
+        ]
+      },
+      "timeRamp": {
+        "survivors": 0,
+        "energy": -0.008868662516276042,
+        "mean_ticks": 270.09375,
+        "mean_weight": 0.6228981529220796,
+        "weight_range": [
+          0.015384615384615385,
+          0.9034690799396682
+        ]
+      },
+      "clockPooled": {
+        "survivors": 0,
+        "energy": -0.008874003092447917,
+        "mean_ticks": 281.984375,
+        "mean_weight": 0.6295867893452463,
+        "weight_range": [
+          0.015384615384615385,
+          0.9119669876203577
+        ]
+      },
+      "clockFrozen": {
+        "survivors": 0,
+        "energy": -0.0088775634765625,
+        "mean_ticks": 173.421875,
+        "mean_weight": 0.5362133116556914,
+        "weight_range": [
+          0.015384615384615385,
+          0.879472693032015
+        ]
+      }
+    }
+  }
+}
