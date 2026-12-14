@@ -1,0 +1,26 @@
+name: BioMatter LIFE163 History
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life163_history.js
+      - .github/workflows/bai-life163-history.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node neuroevolution/bai_life163_history.js test
+      - run: node neuroevolution/bai_life163_history.js run life163-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life163-history
+          path: life163-output
+          if-no-files-found: error
