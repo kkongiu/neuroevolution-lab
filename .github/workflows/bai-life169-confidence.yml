@@ -1,0 +1,23 @@
+name: BioMatter LIFE169 Confidence
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life169_confidence.js
+      - .github/workflows/bai-life169-confidence.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node neuroevolution/bai_life169_confidence.js test
+      - run: node neuroevolution/bai_life169_confidence.js run life169-output
+      - run: cat life169-output/summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life169-confidence
+          path: life169-output/
+          if-no-files-found: error
