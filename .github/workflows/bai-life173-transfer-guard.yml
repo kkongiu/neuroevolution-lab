@@ -1,0 +1,25 @@
+name: BioMatter LIFE173 Transfer Guard
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life173_transfer_guard.js
+      - .github/workflows/bai-life173-transfer-guard.yml
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node neuroevolution/bai_life173_transfer_guard.js test
+      - run: node neuroevolution/bai_life173_transfer_guard.js run life173-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life173-transfer-guard
+          path: life173-output
+          if-no-files-found: error
