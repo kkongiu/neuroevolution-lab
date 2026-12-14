@@ -1,0 +1,98 @@
+{
+  "worlds": 384,
+  "causal_ledgers": 1920,
+  "coin_streams": 64,
+  "paired_intervals": 36,
+  "gates": [
+    true,
+    false,
+    true,
+    true,
+    true
+  ],
+  "primary": {
+    "arms": {
+      "hidden": {
+        "survivors": 0,
+        "meanLife": 128.609375,
+        "meanNet": -0.008853658040364585,
+        "remoteAgreement": 0,
+        "remoteReadings": 0
+      },
+      "local": {
+        "survivors": 0,
+        "meanLife": 176.28125,
+        "meanNet": -0.008911895751953126,
+        "remoteAgreement": 0,
+        "remoteReadings": 0
+      },
+      "oneRemote": {
+        "survivors": 0,
+        "meanLife": 298.03125,
+        "meanNet": -0.008926391601562498,
+        "remoteAgreement": 19138,
+        "remoteReadings": 19138
+      },
+      "placebo": {
+        "survivors": 0,
+        "meanLife": 161.09375,
+        "meanNet": -0.008911387125651038,
+        "remoteAgreement": 7611,
+        "remoteReadings": 10374
+      },
+      "full": {
+        "survivors": 64,
+        "meanLife": 3072,
+        "meanNet": 0.09855397542317708,
+        "remoteAgreement": 0,
+        "remoteReadings": 0
+      },
+      "timeRamp": {
+        "survivors": 0,
+        "meanLife": 232.671875
+      },
+      "oracle": {
+        "survivors": 64,
+        "meanLife": 3072
+      }
+    },
+    "local": {
+      "survival": {
+        "mean": 0,
+        "lo": 0,
+        "hi": 0
+      },
+      "onlyRemote": 0,
+      "onlyOther": 0,
+      "lifetime": {
+        "mean": 0.03963216145833333,
+        "lo": 0.033099520301997816,
+        "hi": 0.04616480261466884
+      },
+      "net": {
+        "mean": -1.4495849609375e-05,
+        "lo": -4.2859407336079665e-05,
+        "hi": 1.3867708117329667e-05
+      }
+    },
+    "placebo": {
+      "survival": {
+        "mean": 0,
+        "lo": 0,
+        "hi": 0
+      },
+      "onlyRemote": 0,
+      "onlyOther": 0,
+      "lifetime": {
+        "mean": 0.04457600911458334,
+        "lo": 0.0368067158583149,
+        "hi": 0.05234530237085178
+      },
+      "net": {
+        "mean": -1.5004475911458338e-05,
+        "lo": -3.9668948007044204e-05,
+        "hi": 9.659996184127529e-06
+      }
+    }
+  }
+}

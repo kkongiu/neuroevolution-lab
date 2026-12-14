@@ -1,0 +1,5 @@
+# LIFE157 archival verification
+
+See the [original LIFE157 report](../../docs/BAI_LIFE157_PARTIAL_STOCK_RESULT.md). Verified the CI job and ZIP checksum, then independently checked 384 paired worlds, 1,920 causal ledgers, 64 coin streams and all 36 paired intervals. The recorded tape hashes match across costs; this audit validates summaries and ledgers, not a simulator replay.
+
+**4/5 gates, no promotion.** In clustered cost 45, a genuine remote reading plus local observation lengthened viable time to 298.03 ticks on average, vs 176.28 local only and 161.09 placebo, but none of those arms survived the full 3,072 ticks. The full view survived in 64/64. At clustered cost 30, the same remote arm survived in 62/64 vs zero for local and placebo; that cell is descriptive. The primary lifetime fraction gain vs local was +.03963 [+.03310,+.04616]. The net-per-scheduled-tick noninferiority passed, but it does not establish fuel efficiency because death truncates accrual. The finding pertains to fixed policies in discrete simulated worlds. LIFE158, already launched separately, addresses memory and selection without granting more readings.
