@@ -1,0 +1,25 @@
+name: BioMatter LIFE167 Maturation Shift
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life167_maturation_shift.js
+      - .github/workflows/bai-life167-maturation-shift.yml
+permissions:
+  contents: read
+jobs:
+  adaptation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node neuroevolution/bai_life167_maturation_shift.js test
+      - run: node neuroevolution/bai_life167_maturation_shift.js run life167-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life167-maturation-shift
+          path: life167-output
+          if-no-files-found: error
