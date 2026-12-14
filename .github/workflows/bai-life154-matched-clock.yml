@@ -1,0 +1,25 @@
+name: BioMatter LIFE154 Matched Clock
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life154_matched_clock.js
+      - .github/workflows/bai-life154-matched-clock.yml
+permissions:
+  contents: read
+jobs:
+  matched-clock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node neuroevolution/bai_life154_matched_clock.js test
+      - run: node neuroevolution/bai_life154_matched_clock.js run life154-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life154-matched-clock
+          path: life154-output
+          if-no-files-found: error
