@@ -1,0 +1,26 @@
+name: BioMatter LIFE158 Active Memory
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life158_active_memory.js
+      - .github/workflows/bai-life158-active-memory.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node neuroevolution/bai_life158_active_memory.js test
+      - run: node neuroevolution/bai_life158_active_memory.js run life158-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life158-active-memory
+          path: life158-output
+          if-no-files-found: error
