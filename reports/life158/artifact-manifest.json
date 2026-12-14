@@ -1,0 +1,11 @@
+{
+  "stage": 158,
+  "artifact": 16725098631,
+  "run": 49231023805,
+  "job": 151454746700,
+  "validation": 49231023653,
+  "source": "ef2a06c4b2bb823d8974e770439ab4324b68d01c",
+  "bytes": 69576,
+  "sha256": "80518ed17c6ea2334b7a598f976165baafc603c2d848381a0379935f23fd7cfd",
+  "local_replay": "worlds.json and summary.json byte-identical"
+}

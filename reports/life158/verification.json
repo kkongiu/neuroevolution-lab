@@ -1,0 +1,120 @@
+{
+  "worlds": 384,
+  "arms": 3072,
+  "ledger_checks": 2304,
+  "streams": 64,
+  "paired_intervals": 54,
+  "gates": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "primary": {
+    "arms": {
+      "oneRemote": {
+        "survivors": 0,
+        "meanLife": 268.953125,
+        "meanNet": -0.008910624186197914,
+        "brier": 0.2728796870785877
+      },
+      "memoryRandom": {
+        "survivors": 57,
+        "meanLife": 2879.375,
+        "meanNet": 0.009920501708984378,
+        "brier": 0.1629975332844293
+      },
+      "activeNoMemory": {
+        "survivors": 0,
+        "meanLife": 268.953125,
+        "meanNet": -0.008910624186197914,
+        "brier": 0.2728796870785877
+      },
+      "memoryActive": {
+        "survivors": 64,
+        "meanLife": 3072,
+        "meanNet": 0.061381785074869785,
+        "brier": 0.19197626877395244
+      },
+      "local": {
+        "survivors": 0,
+        "meanLife": 168.78125,
+        "meanNet": -0.008914184570312504
+      },
+      "full": {
+        "survivors": 64,
+        "meanLife": 3072,
+        "meanNet": 0.09686737060546875
+      },
+      "timeRamp": {
+        "survivors": 0,
+        "meanLife": 259.875
+      },
+      "oracle": {
+        "survivors": 64,
+        "meanLife": 3072
+      }
+    },
+    "comparisons": {
+      "oneRemote": {
+        "lifetime": {
+          "mean": 0.9124501546223954,
+          "lo": 0.9016602259544743,
+          "hi": 0.9232400832903166
+        },
+        "survival": {
+          "mean": 1,
+          "lo": 1,
+          "hi": 1
+        },
+        "onlyCandidate": 64,
+        "onlyOther": 0,
+        "net": {
+          "mean": 0.07029240926106768,
+          "lo": 0.0684418034432813,
+          "hi": 0.07214301507885407
+        }
+      },
+      "memoryRandom": {
+        "lifetime": {
+          "mean": 0.06270345052083334,
+          "lo": 0.015199933070600705,
+          "hi": 0.11020696797106598
+        },
+        "survival": {
+          "mean": 0.109375,
+          "lo": 0.030796144576454576,
+          "hi": 0.18795385542354542
+        },
+        "onlyCandidate": 7,
+        "onlyOther": 0,
+        "net": {
+          "mean": 0.05146128336588539,
+          "lo": 0.05009150036458096,
+          "hi": 0.052831066367189816
+        }
+      },
+      "activeNoMemory": {
+        "lifetime": {
+          "mean": 0.9124501546223954,
+          "lo": 0.9016602259544743,
+          "hi": 0.9232400832903166
+        },
+        "survival": {
+          "mean": 1,
+          "lo": 1,
+          "hi": 1
+        },
+        "onlyCandidate": 64,
+        "onlyOther": 0,
+        "net": {
+          "mean": 0.07029240926106768,
+          "lo": 0.0684418034432813,
+          "hi": 0.07214301507885407
+        }
+      }
+    }
+  }
+}
