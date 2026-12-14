@@ -1,0 +1,25 @@
+name: BioMatter LIFE166 Payoff Decision
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life166_payoff_decision.js
+      - .github/workflows/bai-life166-payoff-decision.yml
+permissions:
+  contents: read
+jobs:
+  decisions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node neuroevolution/bai_life166_payoff_decision.js test
+      - run: node neuroevolution/bai_life166_payoff_decision.js run life166-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life166-payoff-decision
+          path: life166-output
+          if-no-files-found: error
