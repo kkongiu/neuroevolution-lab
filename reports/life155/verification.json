@@ -1,0 +1,62 @@
+{
+  "replayed": 384,
+  "actions": 1179648,
+  "distinct_tapes": 128,
+  "aggregate_matches": true,
+  "stats": {
+    "null/15": {
+      "feasible": 64,
+      "onlineSurvivors": 64,
+      "meanOracleLife": 3072,
+      "meanOnlineLife": 3072,
+      "avgWitnessFood": 2172.46875,
+      "avgWitnessMoves": 1591.328125,
+      "capImpossible": 0
+    },
+    "null/30": {
+      "feasible": 64,
+      "onlineSurvivors": 64,
+      "meanOracleLife": 3072,
+      "meanOnlineLife": 3072,
+      "avgWitnessFood": 2177.109375,
+      "avgWitnessMoves": 1567.640625,
+      "capImpossible": 0
+    },
+    "null/45": {
+      "feasible": 64,
+      "onlineSurvivors": 34,
+      "meanOracleLife": 3072,
+      "meanOnlineLife": 2326.953125,
+      "avgWitnessFood": 2190.203125,
+      "avgWitnessMoves": 1498.171875,
+      "capImpossible": 0
+    },
+    "burst/15": {
+      "feasible": 64,
+      "onlineSurvivors": 63,
+      "meanOracleLife": 3072,
+      "meanOnlineLife": 3044.890625,
+      "avgWitnessFood": 1940.578125,
+      "avgWitnessMoves": 1265.234375,
+      "capImpossible": 0
+    },
+    "burst/30": {
+      "feasible": 64,
+      "onlineSurvivors": 5,
+      "meanOracleLife": 3072,
+      "meanOnlineLife": 968.640625,
+      "avgWitnessFood": 1951.890625,
+      "avgWitnessMoves": 1252.4375,
+      "capImpossible": 0
+    },
+    "burst/45": {
+      "feasible": 64,
+      "onlineSurvivors": 0,
+      "meanOracleLife": 3072,
+      "meanOnlineLife": 239.796875,
+      "avgWitnessFood": 1949.953125,
+      "avgWitnessMoves": 1182.578125,
+      "capImpossible": 0
+    }
+  }
+}
