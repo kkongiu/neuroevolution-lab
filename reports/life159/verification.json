@@ -1,0 +1,157 @@
+{
+  "worlds": 256,
+  "ledgers": 1536,
+  "coin_streams": 64,
+  "expiry_streams": 64,
+  "intervals": 60,
+  "gates": {
+    "feasible": true,
+    "visible": true,
+    "awareViable": true,
+    "awareBetterThanFrozen": false,
+    "awarenessStillBenefitsFromActive": true,
+    "awarenessBeatsNoMemory": true,
+    "netNotWorseThanFrozen": true
+  },
+  "frozenRetainsBenefit": true,
+  "primary": {
+    "oracle": 64,
+    "arms": {
+      "oneRemote": {
+        "survivors": 0,
+        "meanLife": 275.5625,
+        "meanNet": -0.008905537923177083,
+        "expired": 91,
+        "queriedOldPositive": 1773,
+        "queriedOldPositiveEmpty": 19
+      },
+      "memoryRandom": {
+        "survivors": 55,
+        "meanLife": 2873.890625,
+        "meanNet": 0.010650634765625,
+        "expired": 1215,
+        "queriedOldPositive": 21175,
+        "queriedOldPositiveEmpty": 204
+      },
+      "memoryActive": {
+        "survivors": 64,
+        "meanLife": 3072,
+        "meanNet": 0.062103525797526045,
+        "expired": 1455,
+        "queriedOldPositive": 23574,
+        "queriedOldPositiveEmpty": 216
+      },
+      "awareRandom": {
+        "survivors": 57,
+        "meanLife": 2931.34375,
+        "meanNet": 0.011487325032552084,
+        "expired": 1207,
+        "queriedOldPositive": 21620,
+        "queriedOldPositiveEmpty": 202
+      },
+      "awareActive": {
+        "survivors": 64,
+        "meanLife": 3072,
+        "meanNet": 0.062204233805338544,
+        "expired": 1443,
+        "queriedOldPositive": 25088,
+        "queriedOldPositiveEmpty": 248
+      },
+      "full": {
+        "survivors": 64,
+        "meanLife": 3072,
+        "meanNet": 0.09864273071289062,
+        "expired": 950,
+        "queriedOldPositive": 0,
+        "queriedOldPositiveEmpty": 0
+      }
+    },
+    "contrasts": {
+      "frozenVsNoMemory": {
+        "lifetime": {
+          "mean": 0.9102986653645834,
+          "lo": 0.899980643441992,
+          "hi": 0.9206166872871747
+        },
+        "survival": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0
+        },
+        "net": {
+          "mean": 0.07100906372070312,
+          "lo": 0.06911955472740812,
+          "hi": 0.07289857271399812
+        }
+      },
+      "frozenVsRandom": {
+        "lifetime": {
+          "mean": 0.06448872884114583,
+          "lo": 0.016450466203427244,
+          "hi": 0.11252699147886441
+        },
+        "survival": {
+          "mean": 0.140625,
+          "lo": 0.05310206956759374,
+          "hi": 0.22814793043240628
+        },
+        "net": {
+          "mean": 0.051452891031901045,
+          "lo": 0.04981116469077078,
+          "hi": 0.05309461737303131
+        }
+      },
+      "awareVsFrozen": {
+        "lifetime": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "survival": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "net": {
+          "mean": 0.00010070800781250002,
+          "lo": -0.00068246680564455,
+          "hi": 0.0008838828212695501
+        }
+      },
+      "awareVsRandom": {
+        "lifetime": {
+          "mean": 0.04578653971354167,
+          "lo": 0.008465351045208312,
+          "hi": 0.08310772838187502
+        },
+        "survival": {
+          "mean": 0.109375,
+          "lo": 0.030796144576454576,
+          "hi": 0.18795385542354542
+        },
+        "net": {
+          "mean": 0.05071690877278646,
+          "lo": 0.049146102665917464,
+          "hi": 0.05228771487965545
+        }
+      },
+      "awareVsNoMemory": {
+        "lifetime": {
+          "mean": 0.9102986653645834,
+          "lo": 0.899980643441992,
+          "hi": 0.9206166872871747
+        },
+        "survival": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0
+        },
+        "net": {
+          "mean": 0.07110977172851562,
+          "lo": 0.0693891235063216,
+          "hi": 0.07283041995070964
+        }
+      }
+    }
+  }
+}
