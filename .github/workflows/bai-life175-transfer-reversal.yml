@@ -1,0 +1,25 @@
+name: BioMatter LIFE175 Transfer Reversal
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life175_transfer_reversal.js
+      - .github/workflows/bai-life175-transfer-reversal.yml
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node neuroevolution/bai_life175_transfer_reversal.js test
+      - run: node neuroevolution/bai_life175_transfer_reversal.js run life175-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life175-transfer-reversal
+          path: life175-output
+          if-no-files-found: error
