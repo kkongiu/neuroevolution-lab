@@ -1,0 +1,25 @@
+name: BioMatter LIFE183 Sham Site Controls
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life183_sham_site_controls.js
+      - .github/workflows/bai-life183-sham-site-controls.yml
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node neuroevolution/bai_life183_sham_site_controls.js test
+      - run: node neuroevolution/bai_life183_sham_site_controls.js run life183-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life183-sham-site-controls
+          path: life183-output
+          if-no-files-found: error
