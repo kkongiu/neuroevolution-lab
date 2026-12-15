@@ -1,0 +1,63 @@
+{
+  "stage": 189,
+  "groups": {
+    "stable": {
+      "n": 64,
+      "alive": 64,
+      "coverage": 20,
+      "probes": 4698,
+      "pooledMinusLocal": {
+        "mean": 0.005724158993773771,
+        "lo": 0.005412163940576404,
+        "hi": 0.006036154046971137
+      },
+      "shamMinusLocal": {
+        "mean": 0.0006281260387043216,
+        "lo": 0.0003758669397628281,
+        "hi": 0.000880385137645815
+      }
+    },
+    "reversed": {
+      "n": 64,
+      "alive": 64,
+      "coverage": 20,
+      "probes": 4699,
+      "pooledMinusLocal": {
+        "mean": 0.005802314409052606,
+        "lo": 0.005462073266265162,
+        "hi": 0.00614255555184005
+      },
+      "shamMinusLocal": {
+        "mean": 0.0008110282274108522,
+        "lo": 0.000520001722563784,
+        "hi": 0.0011020547322579204
+      }
+    },
+    "null": {
+      "n": 64,
+      "alive": 64,
+      "coverage": 20,
+      "probes": 4698,
+      "pooledMinusLocal": {
+        "mean": 0.006037457432855186,
+        "lo": 0.005767930521255812,
+        "hi": 0.00630698434445456
+      },
+      "shamMinusLocal": {
+        "mean": 0.0007065793143424144,
+        "lo": 0.0005741452066451493,
+        "hi": 0.0008390134220396796
+      }
+    }
+  },
+  "gates": {
+    "fixture": true,
+    "coverage": false,
+    "stable/pooledMinusLocal": true,
+    "stable/shamMinusLocal": false,
+    "reversed/pooledMinusLocal": true,
+    "reversed/shamMinusLocal": false,
+    "null": true
+  },
+  "promotion": false
+}

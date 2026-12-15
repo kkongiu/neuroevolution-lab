@@ -1,0 +1,25 @@
+name: BioMatter LIFE190 Balanced Direct Probes
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life190_balanced_direct_probes.js
+      - .github/workflows/bai-life190-balanced-direct-probes.yml
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node neuroevolution/bai_life190_balanced_direct_probes.js test
+      - run: node neuroevolution/bai_life190_balanced_direct_probes.js run life190-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life190-balanced-direct-probes
+          path: life190-output
+          if-no-files-found: error
