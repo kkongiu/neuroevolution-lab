@@ -1,0 +1,25 @@
+name: BioMatter LIFE192 Trip Continuation
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life192_trip_continuation.js
+      - .github/workflows/bai-life192-trip-continuation.yml
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node neuroevolution/bai_life192_trip_continuation.js test
+      - run: node neuroevolution/bai_life192_trip_continuation.js run life192-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life192-trip-continuation
+          path: life192-output
+          if-no-files-found: error
