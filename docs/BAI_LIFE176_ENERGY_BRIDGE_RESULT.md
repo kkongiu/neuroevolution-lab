@@ -1,0 +1,7 @@
+# LIFE176 — Finite-energy bridge
+
+Checkpoint 15 December 2026 04:28 Europe/Rome. Run 49444164080 and Validation 49444164079 successful, source 4714bbdc3f3fcd7af912fee19b5467bcdf16dc96. Original ZIP verified; world ledgers and summary rerun byte-for-byte. 64 new paired seeds 204000–204063, eight cells, 512 worlds and 131,072 scheduled opportunities.
+
+**3/8 preregistered checks**, no promotion. The adaptive variant improved post-change net energy over the fixed mixture by +0.647 per scheduled tick [0.045, 1.249], but not against discounted neutral (+0.114 [−0.294, 0.522]) or the conservative rule (−0.098 [−0.656, 0.460]). Ledger and null gate also pass; shared early extinction makes tight null performance uninformative. Survival, terminal reserve, conventional superiority, stationary and feasibility checks failed.
+
+In the regular forward-to-reverse scenario, adaptive survived 31/64 vs conservative 38/64. In tight informative cells the unforced myopic reference with access to the true probabilities survived only 14/64, 18/64 and 19/64. This is not a mathematical feasibility bound: it optimizes immediate return, not survival over the remaining horizon. Before retuning memory, LIFE177 computes the sequential survival optimum with known probabilities and separately measures how forcing exploration changes that optimum. The experiment is discrete and touches neither the continuous simulator nor F65.

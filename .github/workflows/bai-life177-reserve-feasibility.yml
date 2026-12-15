@@ -1,0 +1,25 @@
+name: BioMatter LIFE177 Reserve Feasibility
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life177_reserve_feasibility.js
+      - .github/workflows/bai-life177-reserve-feasibility.yml
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node neuroevolution/bai_life177_reserve_feasibility.js test
+      - run: node neuroevolution/bai_life177_reserve_feasibility.js run life177-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life177-reserve-feasibility
+          path: life177-output
+          if-no-files-found: error
