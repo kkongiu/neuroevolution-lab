@@ -1,0 +1,7 @@
+# LIFE180 — Delayed commitment result
+
+15 December 2026, 08:28 Europe/Rome slot. Source `f9ef58c67cdab4dce7b381240817b2e63cb3b7f2`. GitHub Actions run 49476697570/job 152309909617 and validation 49476697456/job 152309909278 succeeded. The original ZIP SHA-256 was verified; both JSON files reproduced byte-for-byte from pinned code. 64 fresh seeds, 1,024 worlds and 262,144 scheduled waves.
+
+**5/8; no promotion.** Immediate positive control, regular commitment viability, conventional-risk safety margin, terminal energy and bookkeeping passed. Survival benefit under variable commitment did not: +5.47 pp [−0.47,+11.41] pooled vs immediate-price old decision policy under the same commitment environment. In forward→reverse, the delay-aware policy survived 64/64 vs 63/64 for both the same-learner policy without the delay charge and the matched neutral. In reverse→forward it survived 54/64 vs 58/64 and 57/64, respectively, and failed both predeclared non-inferiority gates. Greedy true-probability reference survived 61/64 and 59/64 in these two regular cells; this does not certify high-cost feasibility. Delay, metabolism and unavailability for another decision are bundled. No demonstration of robust memory advantage or of locomotion.
+
+The next diagnostic adds explicit movement and local observation, not another delay-charge fit. It asks whether enough usable repeat-visit evidence exists to justify a stronger spatial-learning controller.

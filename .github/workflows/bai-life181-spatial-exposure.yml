@@ -1,0 +1,25 @@
+name: BioMatter LIFE181 Spatial Exposure
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life181_spatial_exposure.js
+      - .github/workflows/bai-life181-spatial-exposure.yml
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node neuroevolution/bai_life181_spatial_exposure.js test
+      - run: node neuroevolution/bai_life181_spatial_exposure.js run life181-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life181-spatial-exposure
+          path: life181-output
+          if-no-files-found: error
