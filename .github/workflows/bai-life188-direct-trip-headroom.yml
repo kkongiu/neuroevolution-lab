@@ -1,0 +1,25 @@
+name: BioMatter LIFE188 Direct Trip Headroom
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life188_direct_trip_headroom.js
+      - .github/workflows/bai-life188-direct-trip-headroom.yml
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node neuroevolution/bai_life188_direct_trip_headroom.js test
+      - run: node neuroevolution/bai_life188_direct_trip_headroom.js run life188-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life188-direct-trip-headroom
+          path: life188-output
+          if-no-files-found: error

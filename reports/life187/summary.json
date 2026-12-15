@@ -1,0 +1,45 @@
+{
+  "stage": 187,
+  "groups": {
+    "stable": {
+      "seeds": 64,
+      "windows": 426,
+      "coverage": 17,
+      "nearChoices": 231,
+      "openPositive": 57,
+      "nearPositive": 12,
+      "firstOldGap": 2.4618675595238098,
+      "nearGap": 0.9527281746031745,
+      "continuationGap": 6.59264632936508
+    },
+    "reversed": {
+      "seeds": 64,
+      "windows": 423,
+      "coverage": 19,
+      "nearChoices": 211,
+      "openPositive": 65,
+      "nearPositive": 12,
+      "firstOldGap": 3.0324156746031745,
+      "nearGap": 0.9311011904761906,
+      "continuationGap": 7.24530009920635
+    },
+    "null": {
+      "seeds": 64,
+      "windows": 419,
+      "coverage": 17,
+      "nearChoices": 193,
+      "openPositive": 47,
+      "nearPositive": 8,
+      "firstOldGap": 1.9185019841269844,
+      "nearGap": 0.6036830357142857,
+      "continuationGap": 2.6437748015873015
+    }
+  },
+  "gates": {
+    "accounting": true,
+    "coverage": false,
+    "openHeadroom": false,
+    "nearHeadroom": false
+  },
+  "promotion": false
+}

@@ -1,0 +1,7 @@
+# LIFE187 — Decision headroom on the hub-return route
+
+15 December 2026. Source aef8c15a87188b1123f65a90ecc8003270d9984d, Actions 49547257480 and Validation 49547257414 succeeded. Artifact 16882942570, 10832 bytes, SHA-256 7dcfdc7a0865baba8cf82cdcaee23dd11d6538832390b82810f237142396a038; original aggregate and per-world files replayed byte-for-byte.
+
+**1/4, no promotion** (192 worlds, 1268 sampled windows). Only 17/64 stable, 19/64 switched, and 17/64 equal-delay seeds yield eight windows (minimum 56); aggregate results are descriptive. Under optimal, clairvoyant continuation, changing the first choice gives a positive difference in 57/426 stationary and 65/423 switched windows (13.38% and 15.37%, below 20%). Among the original near-tied shortlist, positive in 12/426 and 12/423 (2.82% and 2.84%, below 10%). Mean per-seed unrestricted first-choice headroom +2.46 and +3.03 units over 36 ticks; near-tie +.95 and +.93. A different later continuation with the same first action had larger descriptive headroom (+6.59/+7.25). Windows overlap and come from trajectories of one comparator: this does not demonstrate absence of learnable value, or a global bound.
+
+Decision: no more cutoff tuning on this fixed-return setup. Test geometry with direct travel from the current site and asymmetric distances before designing another learner; separate finite clairvoyant gains and information available to a real policy.
