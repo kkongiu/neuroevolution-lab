@@ -1,0 +1,26 @@
+name: BioMatter LIFE191 Closed Loop Direct Trips
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life191_closed_loop_direct_trips.js
+      - .github/workflows/bai-life191-closed-loop-direct-trips.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node neuroevolution/bai_life191_closed_loop_direct_trips.js test
+      - run: node neuroevolution/bai_life191_closed_loop_direct_trips.js run life191-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life191-closed-loop-direct-trips
+          path: life191-output
+          if-no-files-found: error
