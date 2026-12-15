@@ -1,0 +1,25 @@
+name: BioMatter LIFE182 Matched Site Forecasts
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life182_matched_site_forecasts.js
+      - .github/workflows/bai-life182-matched-site-forecasts.yml
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node neuroevolution/bai_life182_matched_site_forecasts.js test
+      - run: node neuroevolution/bai_life182_matched_site_forecasts.js run life182-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life182-matched-site-forecasts
+          path: life182-output
+          if-no-files-found: error

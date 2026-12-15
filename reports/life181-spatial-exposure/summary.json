@@ -1,0 +1,188 @@
+{
+  "stage": 181,
+  "worlds": 384,
+  "horizon": 300,
+  "groups": {
+    "stable1": {
+      "spatial": {
+        "alive": 64,
+        "foodMean": 45.0625,
+        "exposed": 64
+      },
+      "shared": {
+        "alive": 64,
+        "foodMean": 26.921875,
+        "exposed": 0
+      },
+      "cyclic": {
+        "alive": 64,
+        "foodMean": 48.484375,
+        "exposed": 64
+      },
+      "stockReference": {
+        "alive": 64,
+        "foodMean": 46,
+        "exposed": 64
+      }
+    },
+    "stable3": {
+      "spatial": {
+        "alive": 64,
+        "foodMean": 45.0625,
+        "exposed": 64
+      },
+      "shared": {
+        "alive": 64,
+        "foodMean": 26.921875,
+        "exposed": 0
+      },
+      "cyclic": {
+        "alive": 64,
+        "foodMean": 48.484375,
+        "exposed": 64
+      },
+      "stockReference": {
+        "alive": 64,
+        "foodMean": 46,
+        "exposed": 64
+      }
+    },
+    "reversed1": {
+      "spatial": {
+        "alive": 64,
+        "foodMean": 42.109375,
+        "exposed": 64
+      },
+      "shared": {
+        "alive": 64,
+        "foodMean": 24.546875,
+        "exposed": 0
+      },
+      "cyclic": {
+        "alive": 64,
+        "foodMean": 46.625,
+        "exposed": 64
+      },
+      "stockReference": {
+        "alive": 64,
+        "foodMean": 45.296875,
+        "exposed": 64
+      }
+    },
+    "reversed3": {
+      "spatial": {
+        "alive": 64,
+        "foodMean": 42.109375,
+        "exposed": 64
+      },
+      "shared": {
+        "alive": 64,
+        "foodMean": 24.546875,
+        "exposed": 0
+      },
+      "cyclic": {
+        "alive": 64,
+        "foodMean": 46.625,
+        "exposed": 64
+      },
+      "stockReference": {
+        "alive": 64,
+        "foodMean": 45.296875,
+        "exposed": 64
+      }
+    },
+    "null1": {
+      "spatial": {
+        "alive": 64,
+        "foodMean": 43.3125,
+        "exposed": 64
+      },
+      "shared": {
+        "alive": 64,
+        "foodMean": 21.859375,
+        "exposed": 0
+      },
+      "cyclic": {
+        "alive": 64,
+        "foodMean": 48,
+        "exposed": 64
+      },
+      "stockReference": {
+        "alive": 64,
+        "foodMean": 44.234375,
+        "exposed": 64
+      }
+    },
+    "null3": {
+      "spatial": {
+        "alive": 64,
+        "foodMean": 43.3125,
+        "exposed": 64
+      },
+      "shared": {
+        "alive": 64,
+        "foodMean": 21.859375,
+        "exposed": 0
+      },
+      "cyclic": {
+        "alive": 64,
+        "foodMean": 48,
+        "exposed": 64
+      },
+      "stockReference": {
+        "alive": 64,
+        "foodMean": 44.234375,
+        "exposed": 64
+      }
+    }
+  },
+  "metrics": {
+    "shared": {
+      "food": {
+        "m": 0.059505208333333316,
+        "lo": 0.0573493555051043,
+        "hi": 0.06166106116156233
+      },
+      "survival": [
+        {
+          "m": 0,
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "m": 0,
+          "lo": 0,
+          "hi": 0
+        }
+      ]
+    },
+    "cyclic": {
+      "food": {
+        "m": -0.013229166666666669,
+        "lo": -0.016330355917376107,
+        "hi": -0.01012797741595723
+      },
+      "survival": [
+        {
+          "m": 0,
+          "lo": 0,
+          "hi": 0
+        },
+        {
+          "m": 0,
+          "lo": 0,
+          "hi": 0
+        }
+      ]
+    }
+  },
+  "gates": {
+    "ledger": true,
+    "viable": true,
+    "exposed": false,
+    "foodVsShared": true,
+    "foodVsCyclic": false,
+    "survival": true
+  },
+  "promotion": false
+}

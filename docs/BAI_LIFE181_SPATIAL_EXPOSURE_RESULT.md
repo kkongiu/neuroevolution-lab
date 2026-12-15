@@ -1,0 +1,7 @@
+# LIFE181 — Minimal spatial return and exposure: result
+
+15 December 2026, 09:28 Europe/Rome slot. Source `96e7a3285fc01eb1c179adfa4cb4a9b98677b524`, run 49485348240 / job 152338577233 and validation 49485347986 / job 152338576656 green. Original ZIP digest verified; pinned replay recreated both JSON files byte for byte. 384 worlds, 64 fresh seeds, 300 scheduled ticks per world.
+
+**4/6, no promotion.** All arms survived both reserve costs because this setup was generous enough; survival non-inferiority does not demonstrate resilience to scarcity. The shared timestamp arm never reached eight repeat arrivals in any regular stationary or shift world (site-specific and cyclic 64/64 in both). It tends to stay where it ate because removing the address makes the shared timestamp reset all options. Its large loss is not evidence that learning a site-specific refill interval helps. Against the simple cyclic sweep, site recency collected 45.06 vs 48.48 in stationary worlds, and 42.11 vs 46.63 after including the reversal. Pooled difference −0.01323 food units per scheduled tick [−0.01633,−0.01013], or −3.97 per 300 ticks. The null similarly favors the sweep descriptively. The stock reference is myopic and not an upper bound.
+
+Next separate **what the agent can learn** from **which places its route lets it see**. Compare forecasts at equal repeat visits on a common moving route, then only use a forecast for decisions if it passes an independent policy test.

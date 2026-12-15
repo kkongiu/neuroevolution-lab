@@ -1,0 +1,13 @@
+{
+  "source": "96e7a3285fc01eb1c179adfa4cb4a9b98677b524",
+  "run": 49485348240,
+  "job": 152338577233,
+  "validationRun": 49485347986,
+  "artifact": 16852474003,
+  "bytes": 15979,
+  "sha256": "b9427fabe536d11a084afb06ebe8eb495db8d0560463d99102b8c702177724ca",
+  "exactReplay": [
+    "summary.json",
+    "world-ledgers.json"
+  ]
+}
