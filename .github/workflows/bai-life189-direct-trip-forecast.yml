@@ -1,0 +1,25 @@
+name: BioMatter LIFE189 Direct Trip Forecast
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life189_direct_trip_forecast.js
+      - .github/workflows/bai-life189-direct-trip-forecast.yml
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node neuroevolution/bai_life189_direct_trip_forecast.js test
+      - run: node neuroevolution/bai_life189_direct_trip_forecast.js run life189-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life189-direct-trip-forecast
+          path: life189-output
+          if-no-files-found: error

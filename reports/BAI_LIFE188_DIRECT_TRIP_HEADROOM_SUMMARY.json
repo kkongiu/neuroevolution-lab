@@ -1,0 +1,59 @@
+{
+  "stage": 188,
+  "groups": {
+    "stable/oldest": {
+      "worlds": 64,
+      "alive": 64,
+      "coverage": 64,
+      "windows": 1472,
+      "positive": 713,
+      "firstMean": 8.260190217391303
+    },
+    "stable/rate": {
+      "worlds": 64,
+      "alive": 64,
+      "coverage": 64,
+      "windows": 1472,
+      "positive": 713,
+      "firstMean": 8.260190217391303
+    },
+    "reversed/oldest": {
+      "worlds": 64,
+      "alive": 64,
+      "coverage": 64,
+      "windows": 1472,
+      "positive": 687,
+      "firstMean": 7.84578804347826
+    },
+    "reversed/rate": {
+      "worlds": 64,
+      "alive": 64,
+      "coverage": 64,
+      "windows": 1472,
+      "positive": 687,
+      "firstMean": 7.84578804347826
+    },
+    "null/oldest": {
+      "worlds": 64,
+      "alive": 64,
+      "coverage": 64,
+      "windows": 1472,
+      "positive": 307,
+      "firstMean": 1.300271739130434
+    },
+    "null/rate": {
+      "worlds": 64,
+      "alive": 64,
+      "coverage": 64,
+      "windows": 1472,
+      "positive": 307,
+      "firstMean": 1.300271739130434
+    }
+  },
+  "gates": {
+    "conservation": true,
+    "coverage": true,
+    "headroom": true
+  },
+  "promotion": false
+}
