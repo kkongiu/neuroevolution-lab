@@ -1,0 +1,9 @@
+{
+  "artifact": 16904072888,
+  "run": 49591142255,
+  "validation": 49591142566,
+  "source": "89a31bc28466f744f97b4499a000488b4400db32",
+  "sha256": "285a98b8116624d7c6cf7bcd43801c368a0dee24d310fdce686fd651e20f1a57",
+  "bytes": 64485,
+  "replay": "summary.json and world-ledgers.json byte-identical"
+}
