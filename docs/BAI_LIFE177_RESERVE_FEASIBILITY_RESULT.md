@@ -1,0 +1,7 @@
+# LIFE177 — What the finite reserve allows
+
+Checkpoint 15 December 2026, 05:28 Europe/Rome. Run 49452502076 and Validation 49452501953 successful. Source fbc944326c38c3ca0dd640bacaf270efe0db8f50. The original ZIP was verified against its digest; both JSON files reproduced byte-for-byte. 64 new seeds, four regimes crossed with two reserve levels, 512 paired worlds and 131,072 opportunities.
+
+The regular positive control passes. In the tight informative cases, even a planner with the true probabilities and change time reaches only **63.39%, 55.86%, 74.57%** optimal survival without mandatory exploration. With 20% mandatory investments when affordable the optima fall to **15.26%, 12.11%, 36.29%**. Thus both tight feasibility gates fail and the penalty of mandatory exploration passes its diagnostic threshold. On held-out tight tapes the unforced planner beat the myopic rule by 50.0, 64.1 and 60.9 percentage points respectively (paired descriptive intervals positive). The tape-clairvoyant policy survived 64/64 in all cells but knows future outcomes and is not attainable by a causal learner.
+
+Regular optimal survival without mandatory exploration is at least 99.49% across informative cells. These results identify a feasibility ceiling under the known transition law of this simulated reserve task, not a ceiling for another arena. No learner promotion. LIFE178 tests cheaper, reserve-gated exploration in the regular arena; the tight arena remains a stress diagnostic rather than a promotion target.
