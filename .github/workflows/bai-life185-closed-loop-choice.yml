@@ -1,0 +1,25 @@
+name: BioMatter LIFE185 Closed Loop Spatial Choice
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life185_closed_loop_choice.js
+      - .github/workflows/bai-life185-closed-loop-choice.yml
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node neuroevolution/bai_life185_closed_loop_choice.js test
+      - run: node neuroevolution/bai_life185_closed_loop_choice.js run life185-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life185-closed-loop-choice
+          path: life185-output
+          if-no-files-found: error
