@@ -1,0 +1,25 @@
+name: BioMatter LIFE186 Bounded Spatial Residual
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life186_bounded_spatial_residual.js
+      - .github/workflows/bai-life186-bounded-spatial-residual.yml
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node neuroevolution/bai_life186_bounded_spatial_residual.js test
+      - run: node neuroevolution/bai_life186_bounded_spatial_residual.js run life186-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life186-bounded-spatial-residual
+          path: life186-output
+          if-no-files-found: error

@@ -1,0 +1,7 @@
+# LIFE185 — Closed-loop site forecasts: result
+
+15 December 2026. Source d4a2b7c86499e80c320ee7efd7918577c4bd1bae. Experiment 49525941557 and Validation 49525941317 passed. Original artifact 16871815292 (23424 bytes), SHA-256 9e59960904ce140caeb8bc662133e3ca3cc2c5cf0d6a3fe58a16371e7260b7d1; both archived JSON files reproduced byte-for-byte.
+
+**4/6, no promotion** in 1152 worlds (64 seeds, three conditions, six arms). Local forecasts versus randomized-site labels improved net energy/tick by .1340 [.1035,.1644] stationary and .0701 [.0446,.0957] in the reversal regime (whole-run metric). The late post-change meals contrast against sham did not clear zero. The cost-aware oldest rule remained stronger: local-minus-oldest net −.0376 [−.0596,−.0157] stable and −.1121 [−.1318,−.0923] in reversal. Late meals/tick versus oldest −.00264 [−.00373,−.00155] in reversal; local also moved more (+.02257 steps/tick), not proof of causal attribution to extra movement. In the equal-delay control local-minus-sham net .0080 [−.0024,.0184]. Everyone survived: no survival advantage can be inferred. Targets were not changed. Same minimal arena, not F65, not a complete BioMatter controller.
+
+Decision: use the simple rule as anchor; test spatial forecasts only as a decision aid among similarly good options, against matched alternatives and unchanged oldest. Use fresh seeds and count how often that aid changes a decision.
