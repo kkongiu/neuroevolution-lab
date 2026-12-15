@@ -1,0 +1,26 @@
+name: BioMatter LIFE193 Spatial Planning
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life193_spatial_planning.js
+      - .github/workflows/bai-life193-spatial-planning.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node neuroevolution/bai_life193_spatial_planning.js test
+      - run: node neuroevolution/bai_life193_spatial_planning.js run life193-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life193-spatial-planning
+          path: life193-output
+          if-no-files-found: error
