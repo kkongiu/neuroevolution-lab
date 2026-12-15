@@ -1,0 +1,25 @@
+name: BAI LIFE198 2D navigation
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life198_navigation_2d.js
+      - .github/workflows/bai-life198-navigation-2d.yml
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node neuroevolution/bai_life198_navigation_2d.js test
+      - run: node neuroevolution/bai_life198_navigation_2d.js run life198-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life198-navigation-2d
+          path: life198-output/
+          if-no-files-found: error
