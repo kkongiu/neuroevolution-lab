@@ -1,0 +1,25 @@
+name: BioMatter LIFE176 Energy Bridge
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life176_energy_bridge.js
+      - .github/workflows/bai-life176-energy-bridge.yml
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node neuroevolution/bai_life176_energy_bridge.js test
+      - run: node neuroevolution/bai_life176_energy_bridge.js run life176-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life176-energy-bridge
+          path: life176-output
+          if-no-files-found: error

@@ -1,0 +1,7 @@
+# LIFE175 — Quiet reversal during the trial
+
+Checkpoint 15 December 2026 03:28 Europe/Rome. Run 49435731401 and Validation 49435731311 successful. Source 9315d230e815836ceb3579e5284e3b213c3d1e43. Original ZIP digest verified; both JSON files reproduced byte for byte. 64 fresh seeds 202000–202063, 256 paired worlds and 65,536 opportunities.
+
+**8/8 gates**, no promotion. After the unannounced cue reversal, forgetting older evidence improved net payoff relative to the cumulative learner by +4.666 units per opportunity, paired 95% CI [3.961, 5.370]. The gain was +4.795 in forward-to-reverse and +4.536 in reverse-to-forward. This did not demonstrate an advantage over the discounted fixed mixer or discounted neutral predictor in either early reversal window. Relative to discounted neutral the differences were −0.096 [−0.352, 0.159] and −0.012 [−0.196, 0.172]. In stable trials the full-run difference vs cumulative was +0.185 [0.015, 0.355]; null vs discounted neutral −0.001 [−0.087, 0.086]. Discounting the bank counts and the policy evidence together does not identify which change produced the benefit.
+
+Feedback still depends on paid investments with 20% matched forced opportunities. No survival constraints or continuous motor task in LIFE175. LIFE176 keeps the cues but adds a finite reserve, absorbing failure and conventional baselines so decisions have consequences beyond the current offer.
