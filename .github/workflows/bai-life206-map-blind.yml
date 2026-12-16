@@ -1,0 +1,26 @@
+name: BioMatter LIFE206 Map Blind
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life206_map_blind.js
+      - .github/workflows/bai-life206-map-blind.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node neuroevolution/bai_life206_map_blind.js test
+      - run: node neuroevolution/bai_life206_map_blind.js run life206-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life206-map-blind
+          path: life206-output
+          if-no-files-found: error
