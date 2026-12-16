@@ -1,0 +1,26 @@
+name: BioMatter LIFE208 Site Memory
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life208_site_memory.js
+      - .github/workflows/bai-life208-site-memory.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node neuroevolution/bai_life208_site_memory.js test
+      - run: node neuroevolution/bai_life208_site_memory.js run life208-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life208-site-memory
+          path: life208-output
+          if-no-files-found: error
