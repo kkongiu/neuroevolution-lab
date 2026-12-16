@@ -1,0 +1,26 @@
+name: BioMatter LIFE201 Baseline
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life201_baseline.js
+      - .github/workflows/bai-life201-baseline.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node neuroevolution/bai_life201_baseline.js test
+      - run: node neuroevolution/bai_life201_baseline.js run life201-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life201-baseline
+          path: life201-output
+          if-no-files-found: error
