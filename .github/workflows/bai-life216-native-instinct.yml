@@ -1,0 +1,26 @@
+name: BioMatter LIFE216 Native Instinct
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life216_native_instinct.py
+      - .github/workflows/bai-life216-native-instinct.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - run: python -m neuroevolution.bai_life216_native_instinct test
+      - run: python -m neuroevolution.bai_life216_native_instinct run life216-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life216-native-instinct
+          path: life216-output
+          if-no-files-found: error
