@@ -1,0 +1,26 @@
+name: BioMatter LIFE213 Obstacle Feasibility
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life213_obstacles.js
+      - .github/workflows/bai-life213-obstacles.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node neuroevolution/bai_life213_obstacles.js test
+      - run: node neuroevolution/bai_life213_obstacles.js run life213-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life213-obstacles
+          path: life213-output
+          if-no-files-found: error
