@@ -1,0 +1,19 @@
+{
+  "stage": 200,
+  "source_commit": "6441351b4ca250748ce3286d1a89e2b7a7661ff0",
+  "run_id": 49689934278,
+  "artifact_id": 16948414009,
+  "bytes": 259738,
+  "sha256": "197f8881c31bc404b41176740043726a127e264bc2f4c800f60d542514fd9614",
+  "entries": [
+    "summary.json",
+    "world-ledgers.json"
+  ],
+  "paired_intervals_verified": 15,
+  "world_ledger_rows_verified": 5120,
+  "promotion": false,
+  "summary_byte_exact": true,
+  "all_ledger_fields_exact_except_warm_weights": true,
+  "max_warm_weight_delta": 2.7755575615628914e-17,
+  "replay_node": "24.24.0"
+}
