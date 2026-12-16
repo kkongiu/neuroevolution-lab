@@ -1,0 +1,26 @@
+name: BioMatter LIFE214 Coordination
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life214_coordination.js
+      - .github/workflows/bai-life214-coordination.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node neuroevolution/bai_life214_coordination.js test
+      - run: node neuroevolution/bai_life214_coordination.js run life214-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life214-coordination
+          path: life214-output
+          if-no-files-found: error
