@@ -1,0 +1,5 @@
+# LIFE208 — Memory while the local cue drops out
+
+16 December 2026 · source 8e30cd7638e7289c36512e044ba60131cab35c42 · Actions 49828449569. Original ZIP digest matched, deterministic replay verified and metrics independently recomputed for 2,304 trials / 64 seeds. 6/7 preregistered checks; no promotion.
+
+With intermittent sensing, persistent cache vs current-only: +0.906 resources (paired 95% CI +0.783 to +1.029), +5.387 net energy units (+4.646 to +6.128). Vs a two-tick buffer: only +0.0156 resources (−0.0021 to +0.0334), failing the superiority criterion. Pulse collection means persistent/current/short respectively: spread 3.047/1.922/3.047; cluster 3.094/2.078/3.047; edge 3.313/2.734/3.313. Energy still negative. Blackout trajectories conformed to fixed control. Observed-coordinate retention is useful versus instant forgetting, but longer persistence was not shown useful for immediate detours. Short buffer is a parsimonious comparator, not proven equivalent. Test revisits after intervening travel next, including stale locations, rather than tuning this result. No original-ecology inference.
