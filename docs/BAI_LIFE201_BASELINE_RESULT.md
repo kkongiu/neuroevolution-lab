@@ -1,0 +1,9 @@
+# LIFE201 — Frozen direct baseline: replication passed, no promotion
+
+16 December 2026. Source dc3568ef568a6b9f78b22bf0837e4744052835be, [experiment 49752490075](https://github.com/kkongiu/neuroevolution-lab/actions/runs/49752490075). Frozen LIFE200 controller and two known-map geometries, 64 fresh seeds, 512 matched environment cells, 3,584 trial ledgers. All trials survived, so survival is a check, not a demonstrated advantage.
+
+**8/8 preregistered checks passed.** Paired direct-minus-control net score across the three non-null regimes (95% intervals over seeds): integrated +0.01897 [0.01528, 0.02265]; fixed +0.03816 [0.03346, 0.04286]. Descriptive: oldest +0.04037 [0.03426, 0.04647], frozen +0.00835 [0.00517, 0.01152], no cue +0.00395 [0.00134, 0.00657]. Direct versus integrated after shifts: early -0.00597 [-0.02072, 0.00879], inconclusive. Direct was below the privileged heuristic in non-null net score. Tests did not exercise original continuous ecology, unknown maps, or real organisms.
+
+Artifact 16977116270, SHA-256 f5338786ba875afbcc1cdb2b42aee8498598040c00fbfe9a6724c3b39634f068. Archive contains original summary and all trial ledgers. Local pinned-source test and replay passed; summary byte-identical and ledger fields unchanged except warm-up weight rounding (maximum 2.78e-17). Independent Python verification of 48 paired intervals, unique matching, warm-up, physical ledger and survival. Run python reports/life201/verify.py.
+
+Decision: keep direct as provisional comparator, not a promoted model. LIFE202 should compare individual contributions on new seeds with common observations and costs; separate early post-shift from full-horizon outcomes, control for computation and do not re-tune LIFE201. No second experiment launched this slot while generic CI was still running. Main, F65 and original ecology unchanged.
