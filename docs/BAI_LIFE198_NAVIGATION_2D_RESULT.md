@@ -1,0 +1,7 @@
+# LIFE198 — progressive 2-D navigation results
+
+Pinned source 8b942bb22fc125297cbd43ad58582adb965f9eb9; experiment 49670692070 and repository Validation 49670691722 succeeded. The original ZIP (artifact 16941033972, SHA-256 7000ba17cf4a0076fbe7ef75d834d0dc4ef5837b73278043242617b2a638aaaf) contains the summary and per-world ledgers. Replayed source that matched the pinned Git object and compared both JSON files byte for byte. Independently checked 1,280 unique records, energy and movement bounds, common initial histories, and the four paired confidence intervals.
+
+**6 of 7 gates.** In mixed worlds, the learned planner beat oldest (+0.12370 net energy per scheduled tick, paired 95% CI +0.10910 to +0.13829) but did not establish an advantage over the learned direct policy (+0.00029, CI −0.00259 to +0.00316). Its counted evaluations were roughly threefold greater. With privileged cooldowns the oracle had headroom over learned direct (+0.01741, +0.01270 to +0.02212); this contrast changes information as well as policy and does not show that planning caused the improvement. The planned and oldest arms tied in the equal regime. All runs survived; no evidence here of a survival gain.
+
+No adoption. This was continuous-coordinate navigation by progressive steps toward known positions in two fixed layouts, not full original FlyLoop ecology or motor learning. LIFE199 should test whether a small integrated policy adds anything beyond a strong same-information direct comparator when observations, energetic demands and recharge vary.
