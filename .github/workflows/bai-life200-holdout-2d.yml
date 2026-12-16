@@ -1,0 +1,25 @@
+name: BAI LIFE200 2D final holdout
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life200_holdout_2d.js
+      - .github/workflows/bai-life200-holdout-2d.yml
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node neuroevolution/bai_life200_holdout_2d.js test
+      - run: node neuroevolution/bai_life200_holdout_2d.js run life200-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life200-holdout-2d
+          path: life200-output/
+          if-no-files-found: error
