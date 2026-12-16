@@ -1,0 +1,26 @@
+name: BioMatter LIFE212 Motor Gain
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life212_motor_gain.js
+      - .github/workflows/bai-life212-motor-gain.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node neuroevolution/bai_life212_motor_gain.js test
+      - run: node neuroevolution/bai_life212_motor_gain.js run life212-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life212-motor-gain
+          path: life212-output
+          if-no-files-found: error
