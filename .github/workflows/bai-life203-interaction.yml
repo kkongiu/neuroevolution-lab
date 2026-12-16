@@ -1,0 +1,26 @@
+name: BioMatter LIFE203 Interaction
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life203_interaction.js
+      - .github/workflows/bai-life203-interaction.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node neuroevolution/bai_life203_interaction.js test
+      - run: node neuroevolution/bai_life203_interaction.js run life203-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life203-interaction
+          path: life203-output
+          if-no-files-found: error
