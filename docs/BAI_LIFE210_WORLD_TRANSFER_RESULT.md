@@ -1,0 +1,5 @@
+# LIFE210 — Transfer to unseen spatial layouts
+
+16 December 2026 · source e8215891f93cc745062aedc037e0a389e3cbc654 · Actions 49854990202. Original ZIP digest matched; exact replay and independent paired metrics verified for 4,608 trials / 64 seeds. 8/8 preregistered checks. No promotion.
+
+On stationary resources, recall collected 1.870/4 across the three new layouts and 1.531/4 in contemporaneous reference layouts. The predeclared contrast (holdout minus 85% of reference) was +0.568 sites (95% CI +0.404,+0.733). Held-out stable advantage vs blank was +1.802 sites (+1.659,+1.945) and +11.044 net energy units (+10.149,+11.938); vs rotated placebo +1.729 sites (+1.583,+1.875). The three new layouts were easier on aggregate for recall than the references; transfer is not universal or evidence of improved strategy. When sites shifted, recall collected only 0.104 more than blank and showed no advantage vs rotated placebo (+0.010, CI −0.065 to +0.086). Energy costs and exact pose/turning remain artificial, no foraging sustainability established. Move to isolated directional control under turn limits before changing ecology.
