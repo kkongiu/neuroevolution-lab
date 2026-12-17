@@ -1,0 +1,44 @@
+{
+  "artifact_id": 17068738766,
+  "workflow_run": 49947873933,
+  "head_sha": "7e5be7ca27523ae211c48e0fe6e8f9fef8708040",
+  "sha256": "e876f4cc8ec05c76d32a97012ed147dc2a1a9c45d77b622919e2ee495324920e",
+  "bytes": 2448406,
+  "parts": [
+    {
+      "file": "source.zip.part-00",
+      "bytes": 400000,
+      "sha256": "6255a55602a2a1af7578d2e711e4b147b2dab9d4e9b2e7946e91e4ba288f66b9"
+    },
+    {
+      "file": "source.zip.part-01",
+      "bytes": 400000,
+      "sha256": "540a573abad8ba4119bda8c688e8de4defa24b19e183ab17d85b4f71d1f97636"
+    },
+    {
+      "file": "source.zip.part-02",
+      "bytes": 400000,
+      "sha256": "38721b21be7e046401d721b7d356dad83a7a3254f27a6df8602fe194875d274a"
+    },
+    {
+      "file": "source.zip.part-03",
+      "bytes": 400000,
+      "sha256": "60af4c6bc1b1cf7b7add65b68b636827d129164ea48d07f221d76b158492c4b6"
+    },
+    {
+      "file": "source.zip.part-04",
+      "bytes": 400000,
+      "sha256": "049edca61b2331d6b987fba38a72cd9b4f5951127caa76cf24add2b910406005"
+    },
+    {
+      "file": "source.zip.part-05",
+      "bytes": 400000,
+      "sha256": "b8a99d5c13bfad819b18239943db51a4e7104dd040167e56ae6d767b46e5d376"
+    },
+    {
+      "file": "source.zip.part-06",
+      "bytes": 48406,
+      "sha256": "95af4d687f6217acfa57ea4b71d5f2e78e914e77e13591ef9976cb7a5ed3f2ce"
+    }
+  ]
+}
