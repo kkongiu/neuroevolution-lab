@@ -1,0 +1,26 @@
+name: BioMatter LIFE220 V7 Holdout
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life220_v7_holdout.py
+      - .github/workflows/bai-life220-v7-holdout.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - run: python -m neuroevolution.bai_life220_v7_holdout test
+      - run: python -m neuroevolution.bai_life220_v7_holdout run life220-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life220-v7-holdout
+          path: life220-output
+          if-no-files-found: error
