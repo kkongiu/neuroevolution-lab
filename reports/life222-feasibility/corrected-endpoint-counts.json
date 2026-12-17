@@ -1,0 +1,110 @@
+{
+  "49157/1/native": {
+    "episodes": 12,
+    "full_horizon": 11,
+    "balanced": 0,
+    "impossible_bound": 12
+  },
+  "49157/1/local": {
+    "episodes": 12,
+    "full_horizon": 10,
+    "balanced": 0,
+    "impossible_bound": 12
+  },
+  "49157/1/witness": {
+    "episodes": 12,
+    "full_horizon": 12,
+    "balanced": 0,
+    "impossible_bound": 12
+  },
+  "49157/5/native": {
+    "episodes": 12,
+    "full_horizon": 12,
+    "balanced": 5,
+    "impossible_bound": 0
+  },
+  "49157/5/local": {
+    "episodes": 12,
+    "full_horizon": 12,
+    "balanced": 7,
+    "impossible_bound": 0
+  },
+  "49157/5/witness": {
+    "episodes": 12,
+    "full_horizon": 12,
+    "balanced": 3,
+    "impossible_bound": 0
+  },
+  "49157/12/native": {
+    "episodes": 12,
+    "full_horizon": 12,
+    "balanced": 1,
+    "impossible_bound": 0
+  },
+  "49157/12/local": {
+    "episodes": 12,
+    "full_horizon": 12,
+    "balanced": 5,
+    "impossible_bound": 0
+  },
+  "49157/12/witness": {
+    "episodes": 12,
+    "full_horizon": 12,
+    "balanced": 5,
+    "impossible_bound": 0
+  },
+  "49271/1/native": {
+    "episodes": 12,
+    "full_horizon": 11,
+    "balanced": 0,
+    "impossible_bound": 12
+  },
+  "49271/1/local": {
+    "episodes": 12,
+    "full_horizon": 12,
+    "balanced": 0,
+    "impossible_bound": 12
+  },
+  "49271/1/witness": {
+    "episodes": 12,
+    "full_horizon": 11,
+    "balanced": 0,
+    "impossible_bound": 12
+  },
+  "49271/5/native": {
+    "episodes": 12,
+    "full_horizon": 12,
+    "balanced": 0,
+    "impossible_bound": 0
+  },
+  "49271/5/local": {
+    "episodes": 12,
+    "full_horizon": 12,
+    "balanced": 5,
+    "impossible_bound": 0
+  },
+  "49271/5/witness": {
+    "episodes": 12,
+    "full_horizon": 12,
+    "balanced": 3,
+    "impossible_bound": 0
+  },
+  "49271/12/native": {
+    "episodes": 12,
+    "full_horizon": 12,
+    "balanced": 1,
+    "impossible_bound": 0
+  },
+  "49271/12/local": {
+    "episodes": 12,
+    "full_horizon": 11,
+    "balanced": 5,
+    "impossible_bound": 0
+  },
+  "49271/12/witness": {
+    "episodes": 12,
+    "full_horizon": 12,
+    "balanced": 8,
+    "impossible_bound": 0
+  }
+}
