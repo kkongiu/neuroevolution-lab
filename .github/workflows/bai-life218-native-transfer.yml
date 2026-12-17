@@ -1,0 +1,26 @@
+name: BioMatter LIFE218 Native Transfer
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life218_native_transfer.py
+      - .github/workflows/bai-life218-native-transfer.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - run: python -m neuroevolution.bai_life218_native_transfer test
+      - run: python -m neuroevolution.bai_life218_native_transfer run life218-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life218-native-transfer
+          path: life218-output
+          if-no-files-found: error
