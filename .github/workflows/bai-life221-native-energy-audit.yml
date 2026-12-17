@@ -1,0 +1,26 @@
+name: BioMatter LIFE221 Native Energy Audit
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life221_native_energy_audit.py
+      - .github/workflows/bai-life221-native-energy-audit.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.11.18'
+      - run: python -m neuroevolution.bai_life221_native_energy_audit test
+      - run: python -m neuroevolution.bai_life221_native_energy_audit run life221-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life221-native-energy-audit
+          path: life221-output
+          if-no-files-found: error
