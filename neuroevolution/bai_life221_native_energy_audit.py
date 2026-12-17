@@ -97,7 +97,7 @@ def summarize(rows,elapsed):
             all(close(90-p['cost']+p['gain'],p['energy'],1e-6) for p in r['records']) for r in rows),
         decomposition=all(close(sum(r['audit'][k] for k in ('basal','rest','linear','yaw'))-r['audit']['clipped'],r['cost'],1e-6) for r in rows),
         schedule=all(r['pulses']==ix[r['seed'],r['env'],'steady','native',r['horizon']]['pulses'] for r in rows),
-        intact=all(physical(ix[s,e,'steady','native',h'])==physical(ix[s,e,'steady','recall',h]) for s in SEEDS for e in ENVS for h in HORIZONS),
+        intact=all(physical(ix[s,e,'steady','native',h])==physical(ix[s,e,'steady','recall',h]) for s in SEEDS for e in ENVS for h in HORIZONS),
         contact=all(0<=r['peer_onsets']<=r['contacts'] and all(0<=r['audit'][k]<=r['cost']+1e-6 for k in ('wall_cost','previous_contact_cost','peer_cost')) for r in rows))
     return dict(stage=221,records=len(rows),means=means,effects=effects,gates=gates,
         compute=dict(seconds=elapsed,python=platform.python_version(),libc=platform.libc_ver(),platform=platform.platform()),promotion=False)
