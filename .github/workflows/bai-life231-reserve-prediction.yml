@@ -1,0 +1,25 @@
+name: BioMatter LIFE231 Reserve Prediction
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life231_reserve_prediction.py
+      - .github/workflows/bai-life231-reserve-prediction.yml
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.11.18'
+      - run: python -m neuroevolution.bai_life231_reserve_prediction test
+      - run: python -m neuroevolution.bai_life231_reserve_prediction run life231-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life231-reserve-prediction
+          path: life231-output
+          if-no-files-found: error
