@@ -1,0 +1,26 @@
+name: BioMatter LIFE217 Online RL
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life217_online_rl.py
+      - .github/workflows/bai-life217-online-rl.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - run: python -m neuroevolution.bai_life217_online_rl test
+      - run: python -m neuroevolution.bai_life217_online_rl run life217-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life217-online-rl
+          path: life217-output
+          if-no-files-found: error

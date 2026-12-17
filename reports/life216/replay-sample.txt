@@ -1,0 +1,7 @@
+3.12.16 Linux-6.18.64-x86_64-with-glibc2.41 ('glibc', '2.41')
+256000 48200 steady native []
+256004 48200 steady short []
+256008 48200 steady recall []
+256012 48200 flicker native [('cost', 109.53222540818587, 109.48313097873563), ('contacts', 2, 0), ('peer_onsets', 2, 0)]
+256016 48200 flicker short [('cost', 112.28275035254984, 112.28274694269163)]
+256020 48200 flicker recall []
