@@ -1,0 +1,25 @@
+name: BioMatter LIFE230 V8 Holdout
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life230_v8_holdout.py
+      - .github/workflows/bai-life230-v8-holdout.yml
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.11.18'
+      - run: python -m neuroevolution.bai_life230_v8_holdout test
+      - run: python -m neuroevolution.bai_life230_v8_holdout run life230-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life230-v8-holdout
+          path: life230-output
+          if-no-files-found: error
