@@ -1,0 +1,25 @@
+name: BioMatter LIFE228 Founder Endurance
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life228_endurance.py
+      - .github/workflows/bai-life228-founder-endurance.yml
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.11.18'
+      - run: python -m neuroevolution.bai_life228_endurance test
+      - run: python -m neuroevolution.bai_life228_endurance run life228-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life228-founder-endurance
+          path: life228-output
+          if-no-files-found: error
