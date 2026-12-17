@@ -1,0 +1,25 @@
+name: BioMatter LIFE227 Food Timing
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life227_food_timing.py
+      - .github/workflows/bai-life227-food-timing.yml
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.11.18'
+      - run: python -m neuroevolution.bai_life227_food_timing test
+      - run: python -m neuroevolution.bai_life227_food_timing run life227-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life227-food-timing
+          path: life227-output
+          if-no-files-found: error
