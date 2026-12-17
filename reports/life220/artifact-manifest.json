@@ -1,0 +1,50 @@
+{
+  "run_id": 49965010344,
+  "artifact_id": 17076443396,
+  "source_commit": "52cc4a097f8e250f8728d1bc3355b5ffc4150f65",
+  "sha256": "df48b50eac96c4d10b9befbf20d9447463b35367b2d1bfb1ace469ca7b7e4041",
+  "bytes": 3013826,
+  "parts": [
+    {
+      "path": "source.zip.part-00",
+      "bytes": 400000,
+      "git_blob": "6096567243913506e278b7256f861c48fa16961a"
+    },
+    {
+      "path": "source.zip.part-01",
+      "bytes": 400000,
+      "git_blob": "2627b86e6bdd194185483c3a812bba9efac278d0"
+    },
+    {
+      "path": "source.zip.part-02",
+      "bytes": 400000,
+      "git_blob": "c4e567f389de551390bf59f92ed6343ddee5d922"
+    },
+    {
+      "path": "source.zip.part-03",
+      "bytes": 400000,
+      "git_blob": "ce8fdea2dd27bb46609463755e101b15dd7a1ae6"
+    },
+    {
+      "path": "source.zip.part-04",
+      "bytes": 400000,
+      "git_blob": "c873160d167f1a00c1767743d1b060eb6b9944c3"
+    },
+    {
+      "path": "source.zip.part-05",
+      "bytes": 400000,
+      "git_blob": "25b836cb3700cae5d94dd1d6222bd0b023efbf07"
+    },
+    {
+      "path": "source.zip.part-06",
+      "bytes": 400000,
+      "git_blob": "8b87472c22426fbd8db94e0451b0cfbdbbfa8d39"
+    },
+    {
+      "path": "source.zip.part-07",
+      "bytes": 213826,
+      "git_blob": "8e12fa6d1431acfac4ffafd03021e9306f68323b"
+    }
+  ],
+  "restore": "cat source.zip.part-* > source.zip; verify SHA-256; unzip into a new directory; python verify.py <directory>"
+}
