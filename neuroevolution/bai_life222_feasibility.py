@@ -17,6 +17,10 @@ def steering(angle):
     err=math.atan2(math.sin(angle),math.cos(angle))
     return max(0.,math.cos(err)),math.tanh(3*err)
 
+def balanced_at_horizon(r,seconds):
+    return (r['reason']=='horizon' and abs(r['seconds']-seconds)<=TOL
+            and all(p['alive'] and p['energy']>=90-TOL for p in r['records']))
+
 def trial(seed,world,dose,arm,seconds=SECONDS):
     pulses=[]
     founders=None
@@ -66,8 +70,7 @@ def trial(seed,world,dose,arm,seconds=SECONDS):
     ticks=round(seconds/sim.DT)
     cost_floor=2*ticks*(BASE+REST)
     upper=12*r['scheduled_food_units']
-    balanced=(r['reason']=='horizon' and abs(r['seconds']-(ticks-1)*sim.DT)<=TOL
-              and all(p['alive'] and p['energy']>=90-TOL for p in r['records']))
+    balanced=balanced_at_horizon(r,seconds)
     assert not (balanced and upper<cost_floor-TOL)
     return dict(seed=seed,world=world,dose=dose,arm=arm,pulses=pulses,founders=founders,
                 intake_upper=upper,cost_floor=cost_floor,impossible_bound=upper<cost_floor-TOL,
@@ -97,6 +100,11 @@ def summarize(rows,elapsed):
                 libc=platform.libc_ver(),platform=platform.platform()))
 
 def test():
+    endpoint=dict(reason='horizon',seconds=240.,records=[dict(alive=True,energy=90.),dict(alive=True,energy=91.)])
+    assert balanced_at_horizon(endpoint,240.)
+    assert not balanced_at_horizon(dict(endpoint,seconds=239.95),240.)
+    assert not balanced_at_horizon(dict(endpoint,records=[dict(alive=True,energy=89.),dict(alive=True,energy=91.)]),240.)
+    assert not balanced_at_horizon(dict(endpoint,reason='extinction'),240.)
     assert steering(0.)==(1.,0.)
     assert steering(math.pi)[0]==0.
     fixed=[trial(262900,WORLDS[0],5,a,24) for a in ARMS]
