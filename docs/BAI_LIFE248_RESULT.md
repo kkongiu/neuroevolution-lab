@@ -1,0 +1,5 @@
+# LIFE248 · Spatial meal-anchor audit
+
+Archived 18 December 2026, 15:28 Europe/Rome slot. Commit 89805782a9ebe5c777ea5e01ade6ef9213f7a85b; Actions run 50301864292/job 155157628662 succeeded. Original artifact 17229101485 SHA-256 741d826e6d1b3de867a6407bfc31afa8f78fa1417abb5063a5734f32e8002f55. Independent reconstruction of each vector to 1e-12, coverage, confidence intervals, energy accounting and matched setup; compact per-world ledger retained. Exact rates and truth vectors remain in the original ZIP.
+
+144 episodes, 1,440 scheduled windows, 194 supported across 12 seeds (77 native, 117 local); the other 1,246 lacked an anchor of eligible age. Quantized body speed+yaw improves mean distance error over speed only by .07994 units [95% .06025,.09962], over zero displacement by .27145 [.21383,.32906]. Quantized error P90 .12196 units (limit .30). Gate passes; no promotion and no benefit proven for foraging, energy or survival. The label is the first sampled body position after a meal, not the food itself. LIFE249 asks whether there is still exploitable food near the inferred target, before altering behavior.

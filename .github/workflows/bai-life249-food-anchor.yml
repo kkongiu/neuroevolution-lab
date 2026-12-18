@@ -1,0 +1,25 @@
+name: BioMatter LIFE249 Food Anchor
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life249_food_anchor.py
+      - .github/workflows/bai-life249-food-anchor.yml
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.11.18'
+      - run: python -m neuroevolution.bai_life249_food_anchor test
+      - run: python -m neuroevolution.bai_life249_food_anchor run
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life249-food-anchor
+          path: life249-output
+          if-no-files-found: error
