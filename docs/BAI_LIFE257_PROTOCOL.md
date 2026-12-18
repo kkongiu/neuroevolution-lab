@@ -1,0 +1,7 @@
+# LIFE257 — Can access explain the energy gap? (preregistered 19 December 2026)
+
+LIFE256: no arm/dose attained readiness; at dose 9 local had 26/36 endpoint-neutral pairs, yet 10/36 did not finish with both alive. Supply upper bounds were never below the cost floor, so insufficient food in absolute terms is not by itself established. Do not select easy worlds or tune a controller.
+
+48 matched triples, 144 12-minute episodes on seeds 297100–297111, layouts 55307/55331, doses 3/9. Paired within seed/layout/dose with identical founders and resource schedule. Existing LIFE222 witness steers toward the nearest actual food location when protective priorities permit. It uses privileged information unavailable to real policies in this simulation, and is one diagnostic strategy, not an optimal ceiling. Keep original food layout, physiological costs, protections, zero topups and disabled reproduction/predation.
+
+Primary diagnostic per dose: witness vs local, final energy of the lower-energy founder (dead assigned zero). Gate: mean advantage ≥10 units and paired seed-level 95% t-interval lower >0; positive meal increment lower >0; both-alive lower ≥−.05. Aggregate two matched maps before intervals over 12 seeds. Compare native descriptively with same criteria. Report both-neutral endpoint, maintained neutrality in last three minutes, and pair net energy; no adaptation/promotion. Even a negative oracle comparison cannot prove inaccessibility, as nearest-site steering can be suboptimal.
