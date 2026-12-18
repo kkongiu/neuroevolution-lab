@@ -1,0 +1,25 @@
+name: BioMatter LIFE245 Debit Control
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life245_debit_control.py
+      - .github/workflows/bai-life245-debit-control.yml
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.11.18'
+      - run: python -m neuroevolution.bai_life245_debit_control test
+      - run: python -m neuroevolution.bai_life245_debit_control run
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life245-debit-control
+          path: life245-output
+          if-no-files-found: error
