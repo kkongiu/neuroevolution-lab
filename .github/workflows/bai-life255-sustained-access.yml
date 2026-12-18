@@ -1,0 +1,25 @@
+name: BioMatter LIFE255 Sustained Access
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life255_sustained_access.py
+      - .github/workflows/bai-life255-sustained-access.yml
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.11.18'
+      - run: python -m neuroevolution.bai_life255_sustained_access test
+      - run: python -m neuroevolution.bai_life255_sustained_access run
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life255-sustained-access
+          path: life255-output
+          if-no-files-found: error
