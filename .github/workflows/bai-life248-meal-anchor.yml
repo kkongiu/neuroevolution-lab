@@ -1,0 +1,25 @@
+name: BioMatter LIFE248 Meal Anchor
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life248_meal_anchor.py
+      - .github/workflows/bai-life248-meal-anchor.yml
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.11.18'
+      - run: python -m neuroevolution.bai_life248_meal_anchor test
+      - run: python -m neuroevolution.bai_life248_meal_anchor run
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life248-meal-anchor
+          path: life248-output
+          if-no-files-found: error
