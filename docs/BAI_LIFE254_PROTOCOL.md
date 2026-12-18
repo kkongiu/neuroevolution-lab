@@ -1,0 +1,5 @@
+# LIFE254: split each pulse over two sites
+
+18 December 2026. New seeds 294100–294115, layouts 55001/55021/55049, native/local, 120 s. 96 matched triples, 288 episodes. Compare a five-unit single source, a 3+2 split (three at the scheduled source, two at the source opposite by fixed ordinal in the four-source pulse cycle), and the unchanged four-source 2+1+1+1 arm. Scheduled pulse time, total units, founders, simulator and all policies are held fixed. No nearest-neighbour adaptation: ordinal selection rotates exposure with the scheduled pulse. Verify actual emitted packets and pair identity.
+
+Primary split vs clustered: at least 5 seconds reduction in capped time until both have first eaten, positive lower t interval over 16 seed means; no weakening of LIFE253 guards (lower bounds meals ≥−.25, energy ≥−2, both alive ≥−.05). Use 120 seconds if at least one never ate. Four-site vs cluster and split vs four-site are diagnostics, not alternative routes to pass. No promotion; no inference to living animals.
