@@ -1,0 +1,25 @@
+name: BioMatter LIFE234 Odor Amplitude
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life234_amplitude.py
+      - .github/workflows/bai-life234-odor-amplitude.yml
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.11.18'
+      - run: python -m neuroevolution.bai_life234_amplitude test
+      - run: python -m neuroevolution.bai_life234_amplitude run life234-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life234-odor-amplitude
+          path: life234-output
+          if-no-files-found: error
