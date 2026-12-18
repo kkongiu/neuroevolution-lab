@@ -1,0 +1,25 @@
+name: BioMatter LIFE246 Local Risk Shadow
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life246_local_risk_shadow.py
+      - .github/workflows/bai-life246-local-risk-shadow.yml
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.11.18'
+      - run: python -m neuroevolution.bai_life246_local_risk_shadow test reports/life242/frozen.json d23a179518b91cb18f0de84df4a9891e0b7f93112dbf5110e3a1dec46072bdaa
+      - run: python -m neuroevolution.bai_life246_local_risk_shadow run reports/life242/frozen.json d23a179518b91cb18f0de84df4a9891e0b7f93112dbf5110e3a1dec46072bdaa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life246-local-risk-shadow
+          path: life246-output
+          if-no-files-found: error
