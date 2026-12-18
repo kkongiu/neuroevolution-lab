@@ -1,0 +1,3 @@
+# LIFE250 · Sparse output counters
+
+The original run 50323022982/job 155230553971 at 90446d5921dde872c2e1024d3f69d850b966b39a passed its fixture and reached aggregation, but failed with `KeyError: 'applied'` before exporting any artifact. No scientific result is available from that attempt. Plain-dict serialization of sparse counters omits keys at zero: aggregation now interprets missing `applied` and `focal_meals8` entries as zero. A synthetic regression checks both all-zero and nonzero data. Inputs, simulation dynamics, fixed seeds, arms, periods, thresholds, metrics and criteria remain unchanged. The rerun is a technical recovery of the preregistered trial, not a fresh hypothesis or a test of modified behavior.

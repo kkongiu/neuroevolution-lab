@@ -91,13 +91,13 @@ def summarize(rows):
     for r in rows:
         t=r['memory'];w=t['world'];s=w['seed'];offered+=t['time'] is not None
         for n in ('memory','sham'):
-            ticks=r[n]['counts']['applied'];applied[n]+=ticks
+            ticks=r[n]['counts'].get('applied',0);applied[n]+=ticks
             if ticks:exposure[n].add((s,w['world'],w['dose'],w['arm']))
         for n in ('intact','sham'):
             c=r[n];x=c['world']
             for f,v in dict(pair_net=(w['gain']-w['cost'])-(x['gain']-x['cost']),
                     meals=w['meals']-x['meals'],both=int(w['alive']==2)-int(x['alive']==2),
-                    contact_rate=t['contact_rate']-c['contact_rate'],focal_meals8=t['counts']['focal_meals8']-c['counts']['focal_meals8']).items():a[n,f,s].append(v)
+                    contact_rate=t['contact_rate']-c['contact_rate'],focal_meals8=t['counts'].get('focal_meals8',0)-c['counts'].get('focal_meals8',0)).items():a[n,f,s].append(v)
     e={}
     for n in ('intact','sham'):
         e[n]={}
@@ -118,7 +118,19 @@ def test():
         eligible=[w['t'] for w in windows if w['id']==FOCAL and w['status']=='supported' and math.hypot(*anchor.predict(w['rates'],'quantized'))>=.10]
         assert x['time']==min(eligible,default=None)
         if arm=='local':assert rows['memory']['counts']['applied']>0
-    print('LIFE250 estimator and intact identity fixtures passed')
+    # Plain dicts omit counters for absent or fully blocked interventions.
+    reg=[]
+    for seed in SEEDS:
+        w=dict(seed=seed,world=1,dose=3,arm='local',gain=0,cost=0,meals=0,alive=2)
+        r={n:dict(world=w,time=None,counts={},contact_rate=0.) for n in VARIANTS}
+        reg.append(r)
+    z=summarize(reg)
+    assert z['active']==dict(memory=0,sham=0) and not z['gate']
+    reg[0]['memory']['counts']={'applied':1,'focal_meals8':1}
+    z=summarize(reg)
+    assert z['active']==dict(memory=1,sham=0) and not z['gate']
+    assert z['effects']['intact']['focal_meals8']['mean']==1/len(SEEDS)
+    print('LIFE250 estimator, intact identity and sparse-counter fixtures passed')
 
 def run(out):
     data=[]
