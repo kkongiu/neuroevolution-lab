@@ -1,0 +1,5 @@
+# LIFE253: does food placement change access for the pair?
+
+18 December 2026. Matched 120 s worlds, seeds 293100–293111, layouts 54907/54917/54941, native/local, 72 pairs/144 episodes. Same founders, agents, genetics, calorie budget, five units per pulse, coordinates of the four original sources and pulse schedule. Compare all five units at the scheduled source with the built-in distributed rule (two there, one at each of the other three sites). Isolated packet wrapper reuses the built-in rule without updating the production simulator. Record actual packets through identity-checked observer replay.
+
+Primary: clustered minus distributed time until both founders have eaten; use 120 s when one or both have not eaten by then, including deaths. Average each seed equally. Secondary guards: distributed minus clustered total meals, total terminal energy and proportion with both alive. Success requires advantage at least 5 seconds and positive lower 95% t bound by seed; lower bounds for guards at least −0.25 meals, −2 energy, −0.05 both alive. This tests the whole placement contrast, not active social competition or adaptation. No adoption on a single result.

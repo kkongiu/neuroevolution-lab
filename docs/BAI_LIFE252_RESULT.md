@@ -1,0 +1,5 @@
+# LIFE252: early meal recipients cluster in time
+
+18 December 2026. [Run 50356978880](https://github.com/kkongiu/neuroevolution-lab/actions/runs/50356978880), job 155348789681, commit b917858880ff37aa79933e833e8017f8730deffb. Artifact 17254885378, SHA-256 0d984e76eab38df7c36a0ce18ca37cc6a22cf05414977f443df08df95be89550.
+
+144 simulated episodes, 124 with unambiguous first two meals. In all 124 the same founder received both early meals. Excess over within-episode random order of the realized recipients: +51.35 percentage points [49.90, 52.79] across seeds. Both founders eventually ate in 121 of 144 episodes. Independent checks reconstructed eligibility, meal counts, energy ledgers and interval. The result is a statement about temporal clustering, not competition: multiple units share a site, consecutive bites can occur almost immediately, and stable individual differences can influence arrivals. No controller change. LIFE253 varies only packet placement to test whether spreading the food shortens time to both eating.
