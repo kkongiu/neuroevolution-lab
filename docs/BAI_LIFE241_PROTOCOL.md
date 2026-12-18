@@ -1,0 +1,9 @@
+# LIFE241 — Does recent odor change predict a food opportunity?
+
+The earlier instantaneous amplitude was inconclusive on later held-out anchors. Test whether the time course adds information at fixed current amplitude and recent feeding. This passive predictive test does not introduce LIFE240 odometry or change either strategy.
+
+128 native episodes, 120 s, two toy food doses (5, 12); fit 281000–281015 on layouts 53711/53719; independent holdout 281100–281115 on layouts 53731/53759. At 35, 65 and 95 s, include every founder alive at the anchor, including ones dying before the horizon ends. Outcome is at least one meal in the next 20 s, assessed from the meal counter at the horizon or terminal counter after death. Store each reachable window and matched world ledger; enumerate unavailable anchors from the ledger.
+
+Use only reserve (30-unit bins), previous eight seconds' meal indicator, anchor and current max odor (above fit median) for the baseline. Add one bit: max odor now exceeds mean max odor 4 and 8 s earlier. Split cells only when at least three examples occur on each side in fit; otherwise exact baseline fallback. Shrink baseline toward fit global rate and both augmented and sham toward baseline with pseudocount 8. Sham permutes the fit trend bit within the exact baseline cells with fixed seed 241009. No test tuning, no simulator location, no objective/controller changes and no predictions used during the run.
+
+Primary Brier-score reduction from baseline, averaged first within seed then across 16 holdout seeds. Preregistered gate: at least 192 windows, at least 25% supported, all 16 seeds, mean reduction at least 0.01 and interval lower bound above zero both against baseline and (no minimum effect) against shuffled fit labels. Use paired seed means with conservative t multiplier 2.200985. Report counts and missingness; no promotion even if passed.
