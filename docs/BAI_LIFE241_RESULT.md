@@ -1,0 +1,5 @@
+# LIFE241 — Odor trend did not improve meal forecasting
+
+[Run 50245590343](https://github.com/kkongiu/neuroevolution-lab/actions/runs/50245590343) job 154968328367 passed on 18 Dec 2026 at `c0139f23b83a275d9f534704ee813c840d3c62ed`. Artifact 17204535621, SHA-256 `72a3d9962b7e8f704bfb6d55040ed5b79cb3f52a0a9b624d1b9858d620b5492c`. Both partitions had 64 episodes and 384 eligible windows each; holdout 147 events, 326/384 supported, 230 rising. Independent audit checked ledgers and reconstructed fit and all forecasts from exported window observations; not a replay of unexported world events.
+
+Mean Brier-score reduction from adding the recent signed odor trend: −0.00591 [−0.01525, +0.00344] versus current-odor baseline, −0.00578 [−0.01589, +0.00433] versus within-cell sham. Gate not met; no promotion or tuning. This does not refute all odor history representations. LIFE242 instead probes crisis prediction from simulated contact history beyond reserve and reserve trend; no consumption, control or real-world claims.
