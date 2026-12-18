@@ -1,0 +1,25 @@
+name: BioMatter LIFE237 Turn History
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life237_turn_history.py
+      - .github/workflows/bai-life237-turn-history.yml
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.11.18'
+      - run: python -m neuroevolution.bai_life237_turn_history test
+      - run: python -m neuroevolution.bai_life237_turn_history run life237-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life237-turn-history
+          path: life237-output
+          if-no-files-found: error
