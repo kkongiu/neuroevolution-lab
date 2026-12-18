@@ -1,0 +1,25 @@
+name: BioMatter LIFE240 Body Feedback
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life240_body_feedback.py
+      - .github/workflows/bai-life240-body-feedback.yml
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.11.18'
+      - run: python -m neuroevolution.bai_life240_body_feedback test
+      - run: python -m neuroevolution.bai_life240_body_feedback run life240-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life240-body-feedback
+          path: life240-output
+          if-no-files-found: error
