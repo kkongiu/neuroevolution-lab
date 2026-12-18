@@ -1,0 +1,7 @@
+# LIFE238 — Planned turns did not improve short displacement reconstruction
+
+[Run 50222344861](https://github.com/kkongiu/neuroevolution-lab/actions/runs/50222344861), job 154892627676, green on 18 December 2026 at `4607d6c1c2f6cbb7f73944d4dc7c3f0be2c8d6f9`. Artifact 17193323440; SHA-256 `599c570723008533913ac78bc5d726af338d71b1883bbf8ab1cbb4af7b924d8b`. Original ZIP preserved in the user's Library. Compact world ledgers and independent reanalysis script in the repository. The audit reconstructs predictions from the exported commands and target vectors, not those vectors or simulation contacts from raw positions.
+
+192 episodes, 1,536 fit and 1,536 holdout windows, none incomplete. All six calibrations and 4,608 holdout errors recomputed. Mean error in simulated distance units: chronological 0.29002, straight 0.28216, reversed 0.29165. Improvement relative to straight −0.00786 [−0.01313,−0.00260], i.e. about 2.8% worse. Relative to reversed +0.00163 [−0.00120,+0.00446]. The 10% and uncertainty gates are not met; both curve arms selected the smallest preregistered turn scale (0.5). No retune or promotion.
+
+A planned turn is sampled *before* existing protection and capacity transforms, so this does not establish that the actually applied command has no spatial information. LIFE239 compares those two channels within identical unchanged episodes and asks whether the signed sequence helps beyond applied forward intent alone. No estimate of savings or control benefit.

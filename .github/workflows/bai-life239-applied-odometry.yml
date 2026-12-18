@@ -1,0 +1,25 @@
+name: BioMatter LIFE239 Applied Odometry
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life239_applied_odometry.py
+      - .github/workflows/bai-life239-applied-odometry.yml
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.11.18'
+      - run: python -m neuroevolution.bai_life239_applied_odometry test
+      - run: python -m neuroevolution.bai_life239_applied_odometry run life239-output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life239-applied-odometry
+          path: life239-output
+          if-no-files-found: error
