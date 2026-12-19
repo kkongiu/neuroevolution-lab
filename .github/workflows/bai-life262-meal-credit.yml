@@ -1,0 +1,29 @@
+name: BioMatter LIFE262 Meal Credit Audit
+
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life262_meal_credit.py
+      - .github/workflows/bai-life262-meal-credit.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m neuroevolution.bai_life262_meal_credit test
+      - run: python -m neuroevolution.bai_life262_meal_credit run
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life262-meal-credit
+          path: life262-output/
+          if-no-files-found: error
