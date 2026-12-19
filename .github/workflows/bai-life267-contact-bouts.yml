@@ -1,0 +1,29 @@
+name: BioMatter LIFE267 Contact Bouts Audit
+
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life267_contact_bouts.py
+      - .github/workflows/bai-life267-contact-bouts.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m neuroevolution.bai_life267_contact_bouts test
+      - run: python -m neuroevolution.bai_life267_contact_bouts run
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life267-contact-bouts
+          path: life267-output/
+          if-no-files-found: error
