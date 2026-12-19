@@ -1,0 +1,25 @@
+name: BioMatter LIFE258 Bounded Access
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life258_bounded_access.py
+      - .github/workflows/bai-life258-bounded-access.yml
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.11.18'
+      - run: python -m neuroevolution.bai_life258_bounded_access test
+      - run: python -m neuroevolution.bai_life258_bounded_access run
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life258-bounded-access
+          path: life258-output
+          if-no-files-found: error
