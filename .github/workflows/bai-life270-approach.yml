@@ -1,0 +1,29 @@
+name: BioMatter LIFE270 Post-Clearance Approach
+
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life270_approach.py
+      - .github/workflows/bai-life270-approach.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m neuroevolution.bai_life270_approach test
+      - run: python -m neuroevolution.bai_life270_approach run
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life270-peer-approach
+          path: life270-output/
+          if-no-files-found: error
