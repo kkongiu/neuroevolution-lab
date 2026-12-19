@@ -1,0 +1,30 @@
+name: BioMatter LIFE264 Low Energy Gate
+
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life264_energy_gate.py
+      - experiments/bai_life264/life263-frozen.json
+      - .github/workflows/bai-life264-energy-gate.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m neuroevolution.bai_life264_energy_gate test
+      - run: python -m neuroevolution.bai_life264_energy_gate run
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life264-energy-gate
+          path: life264-output/
+          if-no-files-found: error
