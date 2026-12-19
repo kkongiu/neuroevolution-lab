@@ -1,0 +1,29 @@
+name: BioMatter LIFE266 Odor Direction Audit
+
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life266_odor_direction.py
+      - .github/workflows/bai-life266-odor-direction.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m neuroevolution.bai_life266_odor_direction test
+      - run: python -m neuroevolution.bai_life266_odor_direction run
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life266-odor-direction
+          path: life266-output/
+          if-no-files-found: error
