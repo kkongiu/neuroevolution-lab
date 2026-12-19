@@ -1,0 +1,25 @@
+name: BioMatter LIFE260 Pulse Transfer
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life260_pulse_transfer.py
+      - .github/workflows/bai-life260-pulse-transfer.yml
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.11.18'
+      - run: python -m neuroevolution.bai_life260_pulse_transfer test
+      - run: python -m neuroevolution.bai_life260_pulse_transfer run
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life260-pulse-transfer
+          path: life260-output
+          if-no-files-found: error
