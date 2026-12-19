@@ -1,0 +1,25 @@
+name: BioMatter LIFE261 Energy Audit
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life261_energy_audit.py
+      - .github/workflows/bai-life261-energy-audit.yml
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m neuroevolution.bai_life261_energy_audit test
+      - run: python -m neuroevolution.bai_life261_energy_audit run
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life261-energy-audit
+          path: life261-output
+          if-no-files-found: error
