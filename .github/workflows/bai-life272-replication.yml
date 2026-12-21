@@ -1,0 +1,49 @@
+name: BioMatter LIFE272 Motion Replication
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life272_replication.py
+      - .github/workflows/bai-life272-replication.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replicate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        batch: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m neuroevolution.bai_life272_replication test
+      - run: python -m neuroevolution.bai_life272_replication run --batch ${{ matrix.batch }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life272-part-${{ matrix.batch }}
+          path: life272-parts/
+          if-no-files-found: error
+  combine:
+    runs-on: ubuntu-latest
+    needs: replicate
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: life272-part-*
+          path: life272-parts
+      - run: python -m neuroevolution.bai_life272_replication combine
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life272-motion-replication
+          path: life272-output/
+          if-no-files-found: error
