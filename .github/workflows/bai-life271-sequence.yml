@@ -1,0 +1,29 @@
+name: BioMatter LIFE271 Motion Prefix
+
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life271_sequence.py
+      - .github/workflows/bai-life271-sequence.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m neuroevolution.bai_life271_sequence test
+      - run: python -m neuroevolution.bai_life271_sequence run
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life271-motion-prefix
+          path: life271-output/
+          if-no-files-found: error
