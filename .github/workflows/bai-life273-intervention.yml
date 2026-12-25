@@ -1,0 +1,49 @@
+name: BioMatter LIFE273 Clearance Intervention
+on:
+  push:
+    branches: [experiment/bai-life01-fly-brain]
+    paths:
+      - neuroevolution/bai_life273_clearance_intervention.py
+      - .github/workflows/bai-life273-intervention.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        batch: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m neuroevolution.bai_life273_clearance_intervention test
+      - run: python -m neuroevolution.bai_life273_clearance_intervention run --batch ${{ matrix.batch }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life273-part-${{ matrix.batch }}
+          path: life273-parts/
+          if-no-files-found: error
+  combine:
+    runs-on: ubuntu-latest
+    needs: experiment
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: life273-part-*
+          path: life273-parts
+      - run: python -m neuroevolution.bai_life273_clearance_intervention combine
+      - uses: actions/upload-artifact@v4
+        with:
+          name: life273-clearance-intervention
+          path: life273-output/
+          if-no-files-found: error
